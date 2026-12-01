@@ -111,6 +111,7 @@ namespace Pulumi.Linode
         /// The endpoint for the bucket used for s3 connections.
         /// </summary>
         [Output("endpoint")]
+        [Obsolete(@"Use `S3Endpoint` instead")]
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
@@ -345,6 +346,7 @@ namespace Pulumi.Linode
         /// The endpoint for the bucket used for s3 connections.
         /// </summary>
         [Input("endpoint")]
+        [Obsolete(@"Use `S3Endpoint` instead")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>

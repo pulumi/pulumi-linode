@@ -458,6 +458,7 @@ namespace Pulumi.Linode
         /// The secondary/private host for the managed database.
         /// </summary>
         [Output("hostSecondary")]
+        [Obsolete(@"Use HostStandby instead.")]
         public Output<string> HostSecondary { get; private set; } = null!;
 
         /// <summary>
@@ -1134,6 +1135,7 @@ namespace Pulumi.Linode
         /// The secondary/private host for the managed database.
         /// </summary>
         [Input("hostSecondary")]
+        [Obsolete(@"Use HostStandby instead.")]
         public Input<string>? HostSecondary { get; set; }
 
         /// <summary>

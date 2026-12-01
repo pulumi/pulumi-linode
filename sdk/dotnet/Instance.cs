@@ -323,6 +323,7 @@ namespace Pulumi.Linode
         /// Configuration profiles define the VM settings and boot behavior of the Linode Instance.
         /// </summary>
         [Output("configs")]
+        [Obsolete(@"The embedded config is deprecated and scheduled to be removed in the next major version.Please consider migrating it  to linode.InstanceConfig resource.")]
         public Output<ImmutableArray<Outputs.InstanceConfig>> Configs { get; private set; } = null!;
 
         /// <summary>
@@ -332,6 +333,7 @@ namespace Pulumi.Linode
         public Output<string> DiskEncryption { get; private set; } = null!;
 
         [Output("disks")]
+        [Obsolete(@"The embedded disk block in linode.Instance resource is deprecated and scheduled to be removed in the next major version. Please consider migrating it to be the linode.InstanceDisk resource.")]
         public Output<ImmutableArray<Outputs.InstanceDisk>> Disks { get; private set; } = null!;
 
         /// <summary>
@@ -376,6 +378,7 @@ namespace Pulumi.Linode
         /// A string containing the Linode's public IP address.
         /// </summary>
         [Output("ipAddress")]
+        [Obsolete(@"The `IpAddress` attribute in linode.Instance resource is deprecated. Please consider using the `Ipv4` set attribute in the same resource or a `linode.getInstanceNetworking` data source instead.")]
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
@@ -1107,6 +1110,7 @@ namespace Pulumi.Linode
         /// A string containing the Linode's public IP address.
         /// </summary>
         [Input("ipAddress")]
+        [Obsolete(@"The `IpAddress` attribute in linode.Instance resource is deprecated. Please consider using the `Ipv4` set attribute in the same resource or a `linode.getInstanceNetworking` data source instead.")]
         public Input<string>? IpAddress { get; set; }
 
         [Input("ipv4s")]

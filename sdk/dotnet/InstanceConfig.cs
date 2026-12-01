@@ -205,6 +205,7 @@ namespace Pulumi.Linode
         /// A dictionary of device disks to use as a device map in a Linode's configuration profile.
         /// </summary>
         [Output("devices")]
+        [Obsolete(@"Devices attribute is deprecated in favor of `Device`.")]
         public Output<Outputs.InstanceConfigDevices> Devices { get; private set; } = null!;
 
         /// <summary>
@@ -345,6 +346,7 @@ namespace Pulumi.Linode
         /// A dictionary of device disks to use as a device map in a Linode's configuration profile.
         /// </summary>
         [Input("devices")]
+        [Obsolete(@"Devices attribute is deprecated in favor of `Device`.")]
         public Input<Inputs.InstanceConfigDevicesArgs>? Devices { get; set; }
 
         [Input("helpers")]
@@ -459,6 +461,7 @@ namespace Pulumi.Linode
         /// A dictionary of device disks to use as a device map in a Linode's configuration profile.
         /// </summary>
         [Input("devices")]
+        [Obsolete(@"Devices attribute is deprecated in favor of `Device`.")]
         public Input<Inputs.InstanceConfigDevicesGetArgs>? Devices { get; set; }
 
         [Input("helpers")]
