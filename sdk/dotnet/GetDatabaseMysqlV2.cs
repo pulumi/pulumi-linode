@@ -371,6 +371,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// The secondary/private host for the managed database.
         /// </summary>
+        [Obsolete(@"Use HostStandby instead.")]
         public readonly string HostSecondary;
         public readonly string HostStandby;
         public readonly string Id;
@@ -584,7 +585,9 @@ namespace Pulumi.Linode
             ForkRestoreTime = forkRestoreTime;
             ForkSource = forkSource;
             HostPrimary = hostPrimary;
+#pragma warning disable CS0618
             HostSecondary = hostSecondary;
+#pragma warning restore CS0618
             HostStandby = hostStandby;
             Id = id;
             Label = label;
