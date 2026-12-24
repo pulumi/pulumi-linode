@@ -205,21 +205,21 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts.0.cpu`).
+     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts[0].cpu`).
      *
-     * * `alerts.0.cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
+     * * `alerts[0].cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
      *
-     * * `alerts.0.network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
+     * * `alerts[0].io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
      *
-     * * `alerts.0.system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      *
-     * * `alerts.0.user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      */
     declare public readonly alerts: pulumi.Output<outputs.InstanceAlerts>;
     /**
@@ -235,7 +235,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly backupId: pulumi.Output<number | undefined>;
     /**
-     * (Read-Only Object List) Information about this Linode's backups status. Referenced with an index (e.g. `backups.0.enabled`).
+     * (Read-Only Object List) Information about this Linode's backups status. Referenced with an index (e.g. `backups[0].enabled`).
      */
     declare public /*out*/ readonly backups: pulumi.Output<outputs.InstanceBackup[]>;
     /**
@@ -339,9 +339,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly maintenancePolicy: pulumi.Output<string>;
     /**
-     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata.0.user_data`).
+     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata[0].user_data`).
      *
-     * * `metadata.0.user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
+     * * `metadata[0].user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
      */
     declare public readonly metadatas: pulumi.Output<outputs.InstanceMetadata[] | undefined>;
     /**
@@ -357,9 +357,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly networkHelper: pulumi.Output<boolean | undefined>;
     /**
-     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group.0.id`).
+     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group[0].id`).
      *
-     * * `placement_group.0.id` - (Optional) The ID of the Placement Group to assign this Linode to.
+     * * `placement_group[0].id` - (Optional) The ID of the Placement Group to assign this Linode to.
      */
     declare public readonly placementGroup: pulumi.Output<outputs.InstancePlacementGroup | undefined>;
     /**
@@ -391,7 +391,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sharedIpv4s: pulumi.Output<string[]>;
     /**
-     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
      */
     declare public /*out*/ readonly specs: pulumi.Output<outputs.InstanceSpec[]>;
     /**
@@ -550,21 +550,21 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts.0.cpu`).
+     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts[0].cpu`).
      *
-     * * `alerts.0.cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
+     * * `alerts[0].cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
      *
-     * * `alerts.0.network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
+     * * `alerts[0].io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
      *
-     * * `alerts.0.system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      *
-     * * `alerts.0.user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      */
     alerts?: pulumi.Input<inputs.InstanceAlerts | undefined>;
     /**
@@ -580,7 +580,7 @@ export interface InstanceState {
      */
     backupId?: pulumi.Input<number | undefined>;
     /**
-     * (Read-Only Object List) Information about this Linode's backups status. Referenced with an index (e.g. `backups.0.enabled`).
+     * (Read-Only Object List) Information about this Linode's backups status. Referenced with an index (e.g. `backups[0].enabled`).
      */
     backups?: pulumi.Input<pulumi.Input<inputs.InstanceBackup>[] | undefined>;
     /**
@@ -684,9 +684,9 @@ export interface InstanceState {
      */
     maintenancePolicy?: pulumi.Input<string | undefined>;
     /**
-     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata.0.user_data`).
+     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata[0].user_data`).
      *
-     * * `metadata.0.user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
+     * * `metadata[0].user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
      */
     metadatas?: pulumi.Input<pulumi.Input<inputs.InstanceMetadata>[] | undefined>;
     /**
@@ -702,9 +702,9 @@ export interface InstanceState {
      */
     networkHelper?: pulumi.Input<boolean | undefined>;
     /**
-     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group.0.id`).
+     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group[0].id`).
      *
-     * * `placement_group.0.id` - (Optional) The ID of the Placement Group to assign this Linode to.
+     * * `placement_group[0].id` - (Optional) The ID of the Placement Group to assign this Linode to.
      */
     placementGroup?: pulumi.Input<inputs.InstancePlacementGroup | undefined>;
     /**
@@ -736,7 +736,7 @@ export interface InstanceState {
      */
     sharedIpv4s?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
      */
     specs?: pulumi.Input<pulumi.Input<inputs.InstanceSpec>[] | undefined>;
     /**
@@ -776,21 +776,21 @@ export interface InstanceState {
  */
 export interface InstanceArgs {
     /**
-     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts.0.cpu`).
+     * The alert thresholds for this Linode. Declared as `alerts { ... }` and referenced with an index (e.g. `alerts[0].cpu`).
      *
-     * * `alerts.0.cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
+     * * `alerts[0].cpu` - (Optional) (Update-Only) The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
      *
-     * * `alerts.0.network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_in` - (Optional) (Update-Only) The amount of incoming traffic, in Mbit/s, required to trigger an alert. If the average incoming traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].network_out` - (Optional) (Update-Only) The amount of outbound traffic, in Mbit/s, required to trigger an alert. If the average outbound traffic over two hours exceeds this value, we'll send you an alert. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
+     * * `alerts[0].transfer_quota` - (Optional) (Update-Only) The percentage of network transfer that may be used before an alert is triggered. When this value is exceeded, we'll alert you. If this is set to 0 (zero), the alert is disabled.
      *
-     * * `alerts.0.io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
+     * * `alerts[0].io` - (Optional) (Update-Only) The amount of disk IO operation per second required to trigger an alert. If the average disk IO over two hours exceeds this value, we'll send you an alert. If set to 0, this alert is disabled.
      *
-     * * `alerts.0.system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].system_alerts` - (Optional) A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      *
-     * * `alerts.0.user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * * `alerts[0].user_alerts` - (Optional) A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
      */
     alerts?: pulumi.Input<inputs.InstanceAlerts | undefined>;
     /**
@@ -876,9 +876,9 @@ export interface InstanceArgs {
      */
     maintenancePolicy?: pulumi.Input<string | undefined>;
     /**
-     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata.0.user_data`).
+     * Various fields related to the Linode Metadata service. Declared as `metadata { ... }` and referenced with an index (e.g. `metadata[0].user_data`).
      *
-     * * `metadata.0.user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
+     * * `metadata[0].user_data` - (Optional) The base64-encoded user-defined data exposed to this instance through the Linode Metadata service. Refer to the base64encode(...) function for information on encoding content for this field.
      */
     metadatas?: pulumi.Input<pulumi.Input<inputs.InstanceMetadata>[] | undefined>;
     /**
@@ -894,9 +894,9 @@ export interface InstanceArgs {
      */
     networkHelper?: pulumi.Input<boolean | undefined>;
     /**
-     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group.0.id`).
+     * Fields related to the Placement Group this Linode is assigned to. Declared as `placementGroup { ... }` and referenced with an index (e.g. `placement_group[0].id`).
      *
-     * * `placement_group.0.id` - (Optional) The ID of the Placement Group to assign this Linode to.
+     * * `placement_group[0].id` - (Optional) The ID of the Placement Group to assign this Linode to.
      */
     placementGroup?: pulumi.Input<inputs.InstancePlacementGroup | undefined>;
     /**

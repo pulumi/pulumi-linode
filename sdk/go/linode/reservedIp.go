@@ -88,7 +88,7 @@ type ReservedIp struct {
 
 	// The reserved IPv4 address.
 	Address pulumi.StringOutput `pulumi:"address"`
-	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
 	AssignedEntities ReservedIpAssignedEntityArrayOutput `pulumi:"assignedEntities"`
 	// The default gateway for this address.
 	Gateway pulumi.StringOutput `pulumi:"gateway"`
@@ -110,7 +110,7 @@ type ReservedIp struct {
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The type of the assigned entity (e.g. `linode`).
 	Type pulumi.StringOutput `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s ReservedIpVpcNat11ArrayOutput `pulumi:"vpcNat11s"`
 }
 
@@ -149,7 +149,7 @@ func GetReservedIp(ctx *pulumi.Context,
 type reservedIpState struct {
 	// The reserved IPv4 address.
 	Address *string `pulumi:"address"`
-	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
 	AssignedEntities []ReservedIpAssignedEntity `pulumi:"assignedEntities"`
 	// The default gateway for this address.
 	Gateway *string `pulumi:"gateway"`
@@ -171,14 +171,14 @@ type reservedIpState struct {
 	Tags []string `pulumi:"tags"`
 	// The type of the assigned entity (e.g. `linode`).
 	Type *string `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s []ReservedIpVpcNat11 `pulumi:"vpcNat11s"`
 }
 
 type ReservedIpState struct {
 	// The reserved IPv4 address.
 	Address pulumi.StringPtrInput
-	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+	// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
 	AssignedEntities ReservedIpAssignedEntityArrayInput
 	// The default gateway for this address.
 	Gateway pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type ReservedIpState struct {
 	Tags pulumi.StringArrayInput
 	// The type of the assigned entity (e.g. `linode`).
 	Type pulumi.StringPtrInput
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s ReservedIpVpcNat11ArrayInput
 }
 
@@ -321,7 +321,7 @@ func (o ReservedIpOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedIp) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
 func (o ReservedIpOutput) AssignedEntities() ReservedIpAssignedEntityArrayOutput {
 	return o.ApplyT(func(v *ReservedIp) ReservedIpAssignedEntityArrayOutput { return v.AssignedEntities }).(ReservedIpAssignedEntityArrayOutput)
 }
@@ -376,7 +376,7 @@ func (o ReservedIpOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedIp) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 func (o ReservedIpOutput) VpcNat11s() ReservedIpVpcNat11ArrayOutput {
 	return o.ApplyT(func(v *ReservedIp) ReservedIpVpcNat11ArrayOutput { return v.VpcNat11s }).(ReservedIpVpcNat11ArrayOutput)
 }

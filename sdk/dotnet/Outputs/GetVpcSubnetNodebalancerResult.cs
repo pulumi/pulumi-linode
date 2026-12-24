@@ -22,7 +22,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Ipv4Range;
         /// <summary>
-        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcSubnetNodebalancerIpv6RangeResult> Ipv6Ranges;
 

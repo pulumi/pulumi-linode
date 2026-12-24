@@ -241,7 +241,7 @@ namespace Pulumi.Linode
     {
         public readonly ImmutableArray<Outputs.GetVpcSubnetsFilterResult> Filters;
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         public readonly string Id;
         public readonly int VpcId;

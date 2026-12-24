@@ -110,13 +110,17 @@ namespace Pulumi.Linode
         /// </summary>
         public readonly string LishAuthMethod;
         /// <summary>
-        /// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+        /// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProfileReferralResult> Referrals;
         /// <summary>
         /// If true, the user has restrictions on what can be accessed on the Account.
         /// </summary>
         public readonly bool Restricted;
+        /// <summary>
+        /// Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+        /// </summary>
+        public readonly bool TfaEnforced;
         /// <summary>
         /// The profile's preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.
         /// </summary>
@@ -148,6 +152,8 @@ namespace Pulumi.Linode
 
             bool restricted,
 
+            bool tfaEnforced,
+
             string timezone,
 
             bool twoFactorAuth,
@@ -162,6 +168,7 @@ namespace Pulumi.Linode
             LishAuthMethod = lishAuthMethod;
             Referrals = referrals;
             Restricted = restricted;
+            TfaEnforced = tfaEnforced;
             Timezone = timezone;
             TwoFactorAuth = twoFactorAuth;
             Username = username;

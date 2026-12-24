@@ -26,6 +26,10 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.InterfaceVpcIpv4AssignedRange> AssignedRanges;
         /// <summary>
+        /// (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+        /// </summary>
+        public readonly Outputs.InterfaceVpcIpv4Natgateway? Natgateway;
+        /// <summary>
         /// IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.InterfaceVpcIpv4Range> Ranges;
@@ -38,11 +42,14 @@ namespace Pulumi.Linode.Outputs
 
             ImmutableArray<Outputs.InterfaceVpcIpv4AssignedRange> assignedRanges,
 
+            Outputs.InterfaceVpcIpv4Natgateway? natgateway,
+
             ImmutableArray<Outputs.InterfaceVpcIpv4Range> ranges)
         {
             Addresses = addresses;
             AssignedAddresses = assignedAddresses;
             AssignedRanges = assignedRanges;
+            Natgateway = natgateway;
             Ranges = ranges;
         }
     }

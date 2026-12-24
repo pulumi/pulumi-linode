@@ -88,7 +88,7 @@ type GetVpcSubnetsArgs struct {
 // A collection of values returned by getVpcSubnets.
 type GetVpcSubnetsResult struct {
 	Filters []GetVpcSubnetsFilter `pulumi:"filters"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id    string `pulumi:"id"`
 	VpcId int    `pulumi:"vpcId"`
 	// (Nested Attribute List) The returned list of subnets under a VPC. Referenced by index (e.g. `vpc_subnets[0].id`).
@@ -132,7 +132,7 @@ func (o GetVpcSubnetsResultOutput) Filters() GetVpcSubnetsFilterArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsResult) []GetVpcSubnetsFilter { return v.Filters }).(GetVpcSubnetsFilterArrayOutput)
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetsResult) string { return v.Id }).(pulumi.StringOutput)
 }

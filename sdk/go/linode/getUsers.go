@@ -60,7 +60,9 @@ import (
 //
 // * `tfaEnabled`
 //
-// * `verfiedPhoneNumber`
+// * `tfaEnforced`
+//
+// * `verifiedPhoneNumber`
 func GetUsers(ctx *pulumi.Context, args *GetUsersArgs, opts ...pulumi.InvokeOption) (*GetUsersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetUsersResult

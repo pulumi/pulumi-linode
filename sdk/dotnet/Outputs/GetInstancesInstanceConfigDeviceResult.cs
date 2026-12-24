@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInstancesInstanceConfigDeviceResult
     {
         /// <summary>
-        /// ... `Sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `Sda`-`Sdz`, `Sdaa`-`Sdaz`, `Sdba`-`Sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `DiskLabel` or `VolumeId`. Referenced with an index (e.g. `sda.0.disk_label`).
+        /// ... `Sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `Sda`-`Sdz`, `Sdaa`-`Sdaz`, `Sdba`-`Sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `DiskLabel` or `VolumeId`. Referenced with an index (e.g. `sda[0].disk_label`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceConfigDeviceSdaResult> Sda;
         /// <summary>

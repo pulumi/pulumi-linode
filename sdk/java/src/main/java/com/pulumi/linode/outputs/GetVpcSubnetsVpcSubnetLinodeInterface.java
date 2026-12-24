@@ -22,7 +22,7 @@ public final class GetVpcSubnetsVpcSubnetLinodeInterface {
      */
     private Integer configId;
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private Integer id;
@@ -43,7 +43,7 @@ public final class GetVpcSubnetsVpcSubnetLinodeInterface {
         return this.configId;
     }
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Integer id() {

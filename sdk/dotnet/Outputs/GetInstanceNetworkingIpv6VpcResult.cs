@@ -38,7 +38,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly int InterfaceId;
         /// <summary>
-        /// (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4.0.vpc.0.ipv6_addresses.0.slaac_address`).
+        /// (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4[0].vpc[0].ipv6_addresses[0].slaac_address`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceNetworkingIpv6VpcIpv6AddressResult> Ipv6Addresses;
         /// <summary>

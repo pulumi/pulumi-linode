@@ -80,6 +80,12 @@ import (
 // * `region`
 //
 // * `s3Endpoint`
+//
+// * `country`
+//
+// * `regionLabel`
+//
+// * `supportedKeyClasses`
 func GetObjectStorageEndpoints(ctx *pulumi.Context, args *GetObjectStorageEndpointsArgs, opts ...pulumi.InvokeOption) (*GetObjectStorageEndpointsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetObjectStorageEndpointsResult

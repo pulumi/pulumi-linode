@@ -73,18 +73,20 @@ type LookupVpcSubnetArgs struct {
 type LookupVpcSubnetResult struct {
 	// The date and time when the VPC Subnet was created.
 	Created string `pulumi:"created"`
-	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
 	Databases []GetVpcSubnetDatabase `pulumi:"databases"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id string `pulumi:"id"`
 	// The IPv4 range of this subnet in CIDR format.
 	Ipv4  string             `pulumi:"ipv4"`
 	Ipv6s []GetVpcSubnetIpv6 `pulumi:"ipv6s"`
-	// The label of the VPC subnet.
+	// The label of the assigned NAT Gateway.
 	Label string `pulumi:"label"`
-	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
 	Linodes []GetVpcSubnetLinode `pulumi:"linodes"`
-	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+	// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+	Natgateway GetVpcSubnetNatgateway `pulumi:"natgateway"`
+	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
 	Nodebalancers []GetVpcSubnetNodebalancer `pulumi:"nodebalancers"`
 	// The date and time when the VPC Subnet was last updated.
 	Updated string `pulumi:"updated"`
@@ -130,12 +132,12 @@ func (o LookupVpcSubnetResultOutput) Created() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) string { return v.Created }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
 func (o LookupVpcSubnetResultOutput) Databases() GetVpcSubnetDatabaseArrayOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) []GetVpcSubnetDatabase { return v.Databases }).(GetVpcSubnetDatabaseArrayOutput)
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o LookupVpcSubnetResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -149,17 +151,22 @@ func (o LookupVpcSubnetResultOutput) Ipv6s() GetVpcSubnetIpv6ArrayOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) []GetVpcSubnetIpv6 { return v.Ipv6s }).(GetVpcSubnetIpv6ArrayOutput)
 }
 
-// The label of the VPC subnet.
+// The label of the assigned NAT Gateway.
 func (o LookupVpcSubnetResultOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
 func (o LookupVpcSubnetResultOutput) Linodes() GetVpcSubnetLinodeArrayOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) []GetVpcSubnetLinode { return v.Linodes }).(GetVpcSubnetLinodeArrayOutput)
 }
 
-// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+func (o LookupVpcSubnetResultOutput) Natgateway() GetVpcSubnetNatgatewayOutput {
+	return o.ApplyT(func(v LookupVpcSubnetResult) GetVpcSubnetNatgateway { return v.Natgateway }).(GetVpcSubnetNatgatewayOutput)
+}
+
+// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
 func (o LookupVpcSubnetResultOutput) Nodebalancers() GetVpcSubnetNodebalancerArrayOutput {
 	return o.ApplyT(func(v LookupVpcSubnetResult) []GetVpcSubnetNodebalancer { return v.Nodebalancers }).(GetVpcSubnetNodebalancerArrayOutput)
 }

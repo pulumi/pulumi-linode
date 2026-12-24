@@ -46,14 +46,14 @@ public final class VpcSubnetLinodeInterfaceArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      * 
      */
     @Import(name="id", required=true)
     private Output<Integer> id;
 
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Output<Integer> id() {
@@ -129,7 +129,7 @@ public final class VpcSubnetLinodeInterfaceArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param id ID of a NodeBalancer assigned to the VPC Subnet.
+         * @param id The ID of the assigned NAT Gateway.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class VpcSubnetLinodeInterfaceArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param id ID of a NodeBalancer assigned to the VPC Subnet.
+         * @param id The ID of the assigned NAT Gateway.
          * 
          * @return builder
          * 

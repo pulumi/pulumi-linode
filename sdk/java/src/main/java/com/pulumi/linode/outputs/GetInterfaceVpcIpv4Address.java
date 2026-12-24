@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpcIpv4Address {
     /**
-     * @return The VPC IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     private String address;
@@ -22,14 +22,14 @@ public final class GetInterfaceVpcIpv4Address {
      */
     private String nat11Address;
     /**
-     * @return Whether this is the primary VPC IPv4 address.
+     * @return Whether this is the primary IPv4 address.
      * 
      */
     private Boolean primary;
 
     private GetInterfaceVpcIpv4Address() {}
     /**
-     * @return The VPC IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     public String address() {
@@ -43,7 +43,7 @@ public final class GetInterfaceVpcIpv4Address {
         return this.nat11Address;
     }
     /**
-     * @return Whether this is the primary VPC IPv4 address.
+     * @return Whether this is the primary IPv4 address.
      * 
      */
     public Boolean primary() {

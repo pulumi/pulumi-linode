@@ -64,11 +64,11 @@ export interface GetVpcSubnetResult {
      */
     readonly created: string;
     /**
-     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      */
     readonly databases: outputs.GetVpcSubnetDatabase[];
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     readonly id: string;
     /**
@@ -77,15 +77,19 @@ export interface GetVpcSubnetResult {
     readonly ipv4: string;
     readonly ipv6s: outputs.GetVpcSubnetIpv6[];
     /**
-     * The label of the VPC subnet.
+     * The label of the assigned NAT Gateway.
      */
     readonly label: string;
     /**
-     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      */
     readonly linodes: outputs.GetVpcSubnetLinode[];
     /**
-     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     */
+    readonly natgateway: outputs.GetVpcSubnetNatgateway;
+    /**
+     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      */
     readonly nodebalancers: outputs.GetVpcSubnetNodebalancer[];
     /**

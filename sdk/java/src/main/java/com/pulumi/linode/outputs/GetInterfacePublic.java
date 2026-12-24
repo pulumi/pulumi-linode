@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublic {
     /**
-     * @return The public IPv4 configuration for the interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     private GetInterfacePublicIpv4 ipv4;
     /**
-     * @return The public IPv6 configuration for the interface.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     private GetInterfacePublicIpv6 ipv6;
 
     private GetInterfacePublic() {}
     /**
-     * @return The public IPv4 configuration for the interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     public GetInterfacePublicIpv4 ipv4() {
         return this.ipv4;
     }
     /**
-     * @return The public IPv6 configuration for the interface.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     public GetInterfacePublicIpv6 ipv6() {

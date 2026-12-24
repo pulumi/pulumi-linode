@@ -94,6 +94,10 @@ export class AccountSettings extends pulumi.CustomResource {
      * A string describing the status of this account's Object Storage service enrollment.
      */
     declare public /*out*/ readonly objectStorage: pulumi.Output<string>;
+    /**
+     * Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     */
+    declare public readonly tfaEnforced: pulumi.Output<boolean>;
 
     /**
      * Create a AccountSettings resource with the given unique name, arguments, and options.
@@ -115,12 +119,14 @@ export class AccountSettings extends pulumi.CustomResource {
             resourceInputs["managed"] = state?.managed;
             resourceInputs["networkHelper"] = state?.networkHelper;
             resourceInputs["objectStorage"] = state?.objectStorage;
+            resourceInputs["tfaEnforced"] = state?.tfaEnforced;
         } else {
             const args = argsOrState as AccountSettingsArgs | undefined;
             resourceInputs["backupsEnabled"] = args?.backupsEnabled;
             resourceInputs["interfacesForNewLinodes"] = args?.interfacesForNewLinodes;
             resourceInputs["maintenancePolicy"] = args?.maintenancePolicy;
             resourceInputs["networkHelper"] = args?.networkHelper;
+            resourceInputs["tfaEnforced"] = args?.tfaEnforced;
             resourceInputs["longviewSubscription"] = undefined /*out*/;
             resourceInputs["managed"] = undefined /*out*/;
             resourceInputs["objectStorage"] = undefined /*out*/;
@@ -162,6 +168,10 @@ export interface AccountSettingsState {
      * A string describing the status of this account's Object Storage service enrollment.
      */
     objectStorage?: pulumi.Input<string | undefined>;
+    /**
+     * Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     */
+    tfaEnforced?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -184,4 +194,8 @@ export interface AccountSettingsArgs {
      * Enables network helper across all users by default for new Linodes and Linode Configs.
      */
     networkHelper?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     */
+    tfaEnforced?: pulumi.Input<boolean | undefined>;
 }

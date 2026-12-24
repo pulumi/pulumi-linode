@@ -28,7 +28,7 @@ class GetUserResult:
     """
     A collection of values returned by getUser.
     """
-    def __init__(__self__, database_grants=None, domain_grants=None, email=None, firewall_grants=None, global_grants=None, id=None, image_grants=None, linode_grants=None, longview_grants=None, nodebalancer_grants=None, password_created=None, restricted=None, ssh_keys=None, stackscript_grants=None, tfa_enabled=None, user_type=None, username=None, verified_phone_number=None, volume_grants=None, vpc_grants=None):
+    def __init__(__self__, database_grants=None, domain_grants=None, email=None, firewall_grants=None, global_grants=None, id=None, image_grants=None, linode_grants=None, longview_grants=None, nodebalancer_grants=None, password_created=None, restricted=None, ssh_keys=None, stackscript_grants=None, tfa_enabled=None, tfa_enforced=None, user_type=None, username=None, verified_phone_number=None, volume_grants=None, vpc_grants=None):
         if database_grants and not isinstance(database_grants, list):
             raise TypeError("Expected argument 'database_grants' to be a list")
         pulumi.set(__self__, "database_grants", database_grants)
@@ -74,6 +74,9 @@ class GetUserResult:
         if tfa_enabled and not isinstance(tfa_enabled, bool):
             raise TypeError("Expected argument 'tfa_enabled' to be a bool")
         pulumi.set(__self__, "tfa_enabled", tfa_enabled)
+        if tfa_enforced and not isinstance(tfa_enforced, bool):
+            raise TypeError("Expected argument 'tfa_enforced' to be a bool")
+        pulumi.set(__self__, "tfa_enforced", tfa_enforced)
         if user_type and not isinstance(user_type, str):
             raise TypeError("Expected argument 'user_type' to be a str")
         pulumi.set(__self__, "user_type", user_type)
@@ -184,6 +187,14 @@ class GetUserResult:
         return pulumi.get(self, "tfa_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> _builtins.bool:
+        """
+        Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+        """
+        return pulumi.get(self, "tfa_enforced")
+
+    @_builtins.property
     @pulumi.getter(name="userType")
     def user_type(self) -> _builtins.str:
         """
@@ -236,6 +247,7 @@ class AwaitableGetUserResult(GetUserResult):
             ssh_keys=self.ssh_keys,
             stackscript_grants=self.stackscript_grants,
             tfa_enabled=self.tfa_enabled,
+            tfa_enforced=self.tfa_enforced,
             user_type=self.user_type,
             username=self.username,
             verified_phone_number=self.verified_phone_number,
@@ -306,6 +318,7 @@ def get_user(database_grants: Optional[Sequence[Union['GetUserDatabaseGrantArgs'
         ssh_keys=pulumi.get(__ret__, 'ssh_keys'),
         stackscript_grants=pulumi.get(__ret__, 'stackscript_grants'),
         tfa_enabled=pulumi.get(__ret__, 'tfa_enabled'),
+        tfa_enforced=pulumi.get(__ret__, 'tfa_enforced'),
         user_type=pulumi.get(__ret__, 'user_type'),
         username=pulumi.get(__ret__, 'username'),
         verified_phone_number=pulumi.get(__ret__, 'verified_phone_number'),
@@ -373,6 +386,7 @@ def get_user_output(database_grants: pulumi.Input[Optional[Sequence[pulumi.Input
         ssh_keys=pulumi.get(__response__, 'ssh_keys'),
         stackscript_grants=pulumi.get(__response__, 'stackscript_grants'),
         tfa_enabled=pulumi.get(__response__, 'tfa_enabled'),
+        tfa_enforced=pulumi.get(__response__, 'tfa_enforced'),
         user_type=pulumi.get(__response__, 'user_type'),
         username=pulumi.get(__response__, 'username'),
         verified_phone_number=pulumi.get(__response__, 'verified_phone_number'),

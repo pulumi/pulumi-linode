@@ -24,12 +24,12 @@ public final class GetReservedIpTypesType {
      */
     private String label;
     /**
-     * @return (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+     * @return (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
      * 
      */
     private List<GetReservedIpTypesTypePrice> prices;
     /**
-     * @return (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+     * @return (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
      * 
      */
     private List<GetReservedIpTypesTypeRegionPrice> regionPrices;
@@ -50,14 +50,14 @@ public final class GetReservedIpTypesType {
         return this.label;
     }
     /**
-     * @return (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+     * @return (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
      * 
      */
     public List<GetReservedIpTypesTypePrice> prices() {
         return this.prices;
     }
     /**
-     * @return (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+     * @return (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
      * 
      */
     public List<GetReservedIpTypesTypeRegionPrice> regionPrices() {

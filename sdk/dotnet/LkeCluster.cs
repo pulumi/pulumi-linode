@@ -597,7 +597,7 @@ namespace Pulumi.Linode
         /// 
         /// * `Pool` - (Required, Block List) The Node Pool specifications for the Kubernetes cluster. At least one Node Pool is required.
         /// 
-        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane.0.high_availability`).
+        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane[0].high_availability`).
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
@@ -605,7 +605,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// The networking stack type of the Kubernetes cluster.
         /// 
-        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking.0.routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
+        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking[0].routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
         /// </summary>
         [Output("stackType")]
         public Output<string> StackType { get; private set; } = null!;
@@ -635,7 +635,7 @@ namespace Pulumi.Linode
         public Output<string> Tier { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking.0.routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
+        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking[0].routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
         /// </summary>
         [Output("vpcId")]
         public Output<int> VpcId { get; private set; } = null!;
@@ -749,7 +749,7 @@ namespace Pulumi.Linode
         /// 
         /// * `Pool` - (Required, Block List) The Node Pool specifications for the Kubernetes cluster. At least one Node Pool is required.
         /// 
-        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane.0.high_availability`).
+        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane[0].high_availability`).
         /// </summary>
         [Input("region", required: true)]
         public Input<string> Region { get; set; } = null!;
@@ -757,7 +757,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// The networking stack type of the Kubernetes cluster.
         /// 
-        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking.0.routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
+        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking[0].routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
         /// </summary>
         [Input("stackType")]
         public Input<string>? StackType { get; set; }
@@ -787,7 +787,7 @@ namespace Pulumi.Linode
         public Input<string>? Tier { get; set; }
 
         /// <summary>
-        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking.0.routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
+        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking[0].routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
         /// </summary>
         [Input("vpcId")]
         public Input<int>? VpcId { get; set; }
@@ -887,7 +887,7 @@ namespace Pulumi.Linode
         /// 
         /// * `Pool` - (Required, Block List) The Node Pool specifications for the Kubernetes cluster. At least one Node Pool is required.
         /// 
-        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane.0.high_availability`).
+        /// * `ControlPlane` - (Optional, Block) Defines settings for the Kubernetes Control Plane. Referenced with an index (e.g. `control_plane[0].high_availability`).
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -895,7 +895,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// The networking stack type of the Kubernetes cluster.
         /// 
-        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking.0.routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
+        /// * `Networking` - (Optional, Block) The pod network routing mode and network configuration of an LKE Enterprise cluster. Changing any of these values will cause the cluster to be replaced. Referenced with an index (e.g. `networking[0].routing_mode`). **NOTE: This field may not be available to all users and is only accepted and populated when ApiVersion is set to `V4beta`.**
         /// </summary>
         [Input("stackType")]
         public Input<string>? StackType { get; set; }
@@ -931,7 +931,7 @@ namespace Pulumi.Linode
         public Input<string>? Tier { get; set; }
 
         /// <summary>
-        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking.0.routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
+        /// The ID of the VPC to use for the Kubernetes cluster. If `VpcId` is set without `SubnetId`, the API allocates a workload subnet for the cluster from the `10.0.0.0/8` range of the VPC: a `/13` for the default `Native` routing mode, or a `/19` when `networking[0].routing_mode` is `Vxlan`. In this case the VPC's IPv4 ranges must include `10.0.0.0/8`, otherwise the cluster creation is rejected. A VPC created without custom `Ipv4` ranges already includes `10.0.0.0/8`. This requirement does not apply when `SubnetId` is set.
         /// </summary>
         [Input("vpcId")]
         public Input<int>? VpcId { get; set; }

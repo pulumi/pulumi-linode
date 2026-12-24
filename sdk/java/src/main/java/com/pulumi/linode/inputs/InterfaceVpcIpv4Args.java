@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.linode.inputs.InterfaceVpcIpv4AddressArgs;
 import com.pulumi.linode.inputs.InterfaceVpcIpv4AssignedAddressArgs;
 import com.pulumi.linode.inputs.InterfaceVpcIpv4AssignedRangeArgs;
+import com.pulumi.linode.inputs.InterfaceVpcIpv4NatgatewayArgs;
 import com.pulumi.linode.inputs.InterfaceVpcIpv4RangeArgs;
 import java.util.List;
 import java.util.Objects;
@@ -65,6 +66,21 @@ public final class InterfaceVpcIpv4Args extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    @Import(name="natgateway")
+    private @Nullable Output<InterfaceVpcIpv4NatgatewayArgs> natgateway;
+
+    /**
+     * @return (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    public Optional<Output<InterfaceVpcIpv4NatgatewayArgs>> natgateway() {
+        return Optional.ofNullable(this.natgateway);
+    }
+
+    /**
      * IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
      * 
      */
@@ -85,6 +101,7 @@ public final class InterfaceVpcIpv4Args extends com.pulumi.resources.ResourceArg
         this.addresses = $.addresses;
         this.assignedAddresses = $.assignedAddresses;
         this.assignedRanges = $.assignedRanges;
+        this.natgateway = $.natgateway;
         this.ranges = $.ranges;
     }
 
@@ -197,6 +214,27 @@ public final class InterfaceVpcIpv4Args extends com.pulumi.resources.ResourceArg
          */
         public Builder assignedRanges(InterfaceVpcIpv4AssignedRangeArgs... assignedRanges) {
             return assignedRanges(List.of(assignedRanges));
+        }
+
+        /**
+         * @param natgateway (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder natgateway(@Nullable Output<InterfaceVpcIpv4NatgatewayArgs> natgateway) {
+            $.natgateway = natgateway;
+            return this;
+        }
+
+        /**
+         * @param natgateway (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder natgateway(InterfaceVpcIpv4NatgatewayArgs natgateway) {
+            return natgateway(Output.of(natgateway));
         }
 
         /**

@@ -198,7 +198,7 @@ type InstanceConfig struct {
 	Booted pulumi.BoolOutput `pulumi:"booted"`
 	// Optional field for arbitrary User comments on this Config.
 	//
-	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 	//
 	// * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	//
@@ -274,7 +274,7 @@ type instanceConfigState struct {
 	Booted *bool `pulumi:"booted"`
 	// Optional field for arbitrary User comments on this Config.
 	//
-	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 	//
 	// * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	//
@@ -315,7 +315,7 @@ type InstanceConfigState struct {
 	Booted pulumi.BoolPtrInput
 	// Optional field for arbitrary User comments on this Config.
 	//
-	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 	//
 	// * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	//
@@ -366,7 +366,7 @@ type instanceConfigArgs struct {
 	Booted *bool `pulumi:"booted"`
 	// Optional field for arbitrary User comments on this Config.
 	//
-	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 	//
 	// * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	//
@@ -408,7 +408,7 @@ type InstanceConfigArgs struct {
 	Booted pulumi.BoolPtrInput
 	// Optional field for arbitrary User comments on this Config.
 	//
-	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+	// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 	//
 	// * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	//
@@ -538,7 +538,7 @@ func (o InstanceConfigOutput) Booted() pulumi.BoolOutput {
 
 // Optional field for arbitrary User comments on this Config.
 //
-// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+// * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
 //
 // * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 //

@@ -50,6 +50,12 @@ import * as utilities from "./utilities";
  * * `region`
  *
  * * `s3Endpoint`
+ *
+ * * `country`
+ *
+ * * `regionLabel`
+ *
+ * * `supportedKeyClasses`
  */
 export function getObjectStorageEndpoints(args?: GetObjectStorageEndpointsArgs, opts?: pulumi.InvokeOptions): Promise<GetObjectStorageEndpointsResult> {
     args = args || {};
@@ -133,6 +139,12 @@ export interface GetObjectStorageEndpointsResult {
  * * `region`
  *
  * * `s3Endpoint`
+ *
+ * * `country`
+ *
+ * * `regionLabel`
+ *
+ * * `supportedKeyClasses`
  */
 export function getObjectStorageEndpointsOutput(args?: GetObjectStorageEndpointsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetObjectStorageEndpointsResult> {
     args = args || {};

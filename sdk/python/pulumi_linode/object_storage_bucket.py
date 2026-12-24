@@ -53,7 +53,7 @@ class ObjectStorageBucketArgs:
                
                * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
                
-               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "region", region)
@@ -208,7 +208,7 @@ class ObjectStorageBucketArgs:
 
         * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
 
-        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         return pulumi.get(self, "versioning")
 
@@ -256,7 +256,7 @@ class _ObjectStorageBucketState:
                
                * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
                
-               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         if access_key is not None:
             pulumi.set(__self__, "access_key", access_key)
@@ -445,7 +445,7 @@ class _ObjectStorageBucketState:
 
         * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
 
-        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         return pulumi.get(self, "versioning")
 
@@ -537,7 +537,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
                
                * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
                
-               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         ...
     @overload
@@ -694,7 +694,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
                
                * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
                
-               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+               * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -856,7 +856,7 @@ class ObjectStorageBucket(pulumi.CustomResource):
 
         * `lifecycle_rule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `access_key` and `secret_key`)
 
-        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         """
         return pulumi.get(self, "versioning")
 

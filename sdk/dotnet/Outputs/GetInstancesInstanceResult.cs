@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts.0.cpu`).
+        /// (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts[0].cpu`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceAlertResult> Alerts;
         /// <summary>
-        /// (Read-Only Object List) Information about the Linode's backup status. Referenced with an index (e.g. `backups.0.enabled`).
+        /// (Read-Only Object List) Information about the Linode's backup status. Referenced with an index (e.g. `backups[0].enabled`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceBackupResult> Backups;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Capabilities;
         /// <summary>
-        /// (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config.0.label`).
+        /// (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config[0].label`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceConfigResult> Configs;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string DiskEncryption;
         /// <summary>
-        /// (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk.0.label`).
+        /// (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk[0].label`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceDiskResult> Disks;
         /// <summary>
@@ -90,7 +90,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string MaintenancePolicy;
         /// <summary>
-        /// (Read-Only Object List) Information about the Linode's Placement Groups. Referenced with an index (e.g. `placement_group.0.id`).
+        /// (Read-Only Object List) Information about the Linode's Placement Groups. Referenced with an index (e.g. `placement_group[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstancePlacementGroupResult> PlacementGroups;
         /// <summary>
@@ -102,7 +102,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+        /// (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceSpecResult> Specs;
         /// <summary>

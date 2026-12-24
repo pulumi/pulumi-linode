@@ -40,14 +40,14 @@ public final class GetConsumerImageShareGroupTokensArgs extends com.pulumi.resou
     }
 
     /**
-     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      * 
      */
     @Import(name="tokens")
     private @Nullable Output<List<GetConsumerImageShareGroupTokensTokenArgs>> tokens;
 
     /**
-     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      * 
      */
     public Optional<Output<List<GetConsumerImageShareGroupTokensTokenArgs>>> tokens() {
@@ -113,7 +113,7 @@ public final class GetConsumerImageShareGroupTokensArgs extends com.pulumi.resou
         }
 
         /**
-         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class GetConsumerImageShareGroupTokensArgs extends com.pulumi.resou
         }
 
         /**
-         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class GetConsumerImageShareGroupTokensArgs extends com.pulumi.resou
         }
 
         /**
-         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+         * @param tokens (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
          * 
          * @return builder
          * 

@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetVpcSubnetsResult {
     private @Nullable List<GetVpcSubnetsFilter> filters;
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private String id;
@@ -33,7 +33,7 @@ public final class GetVpcSubnetsResult {
         return this.filters == null ? List.of() : this.filters;
     }
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public String id() {

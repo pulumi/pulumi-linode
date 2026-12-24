@@ -184,7 +184,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// Optional field for arbitrary User comments on this Config.
         /// 
-        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
         /// 
         /// * `Device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `Devices` block. Set elements can't be referenced by index; use a `For` expression or `tolist(...)` to access them.
         /// 
@@ -319,7 +319,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// Optional field for arbitrary User comments on this Config.
         /// 
-        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
         /// 
         /// * `Device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `Devices` block. Set elements can't be referenced by index; use a `For` expression or `tolist(...)` to access them.
         /// 
@@ -434,7 +434,7 @@ namespace Pulumi.Linode
         /// <summary>
         /// Optional field for arbitrary User comments on this Config.
         /// 
-        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+        /// * `Devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
         /// 
         /// * `Device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `Devices` block. Set elements can't be referenced by index; use a `For` expression or `tolist(...)` to access them.
         /// 

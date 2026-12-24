@@ -6,6 +6,7 @@ package com.pulumi.linode.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.linode.outputs.GetInterfaceVpcIpv4Address;
+import com.pulumi.linode.outputs.GetInterfaceVpcIpv4Natgateway;
 import com.pulumi.linode.outputs.GetInterfaceVpcIpv4Range;
 import java.util.List;
 import java.util.Objects;
@@ -13,26 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpcIpv4 {
     /**
-     * @return IPv4 addresses assigned to this VPC interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     private List<GetInterfaceVpcIpv4Address> addresses;
     /**
-     * @return IPv4 ranges assigned to this VPC interface.
+     * @return (Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    private GetInterfaceVpcIpv4Natgateway natgateway;
+    /**
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     private List<GetInterfaceVpcIpv4Range> ranges;
 
     private GetInterfaceVpcIpv4() {}
     /**
-     * @return IPv4 addresses assigned to this VPC interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     public List<GetInterfaceVpcIpv4Address> addresses() {
         return this.addresses;
     }
     /**
-     * @return IPv4 ranges assigned to this VPC interface.
+     * @return (Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    public GetInterfaceVpcIpv4Natgateway natgateway() {
+        return this.natgateway;
+    }
+    /**
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     public List<GetInterfaceVpcIpv4Range> ranges() {
@@ -49,11 +62,13 @@ public final class GetInterfaceVpcIpv4 {
     @CustomType.Builder
     public static final class Builder {
         private List<GetInterfaceVpcIpv4Address> addresses;
+        private GetInterfaceVpcIpv4Natgateway natgateway;
         private List<GetInterfaceVpcIpv4Range> ranges;
         public Builder() {}
         public Builder(GetInterfaceVpcIpv4 defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.addresses = defaults.addresses;
+    	      this.natgateway = defaults.natgateway;
     	      this.ranges = defaults.ranges;
         }
 
@@ -69,6 +84,14 @@ public final class GetInterfaceVpcIpv4 {
             return addresses(List.of(addresses));
         }
         @CustomType.Setter
+        public Builder natgateway(GetInterfaceVpcIpv4Natgateway natgateway) {
+            if (natgateway == null) {
+              throw new MissingRequiredPropertyException("GetInterfaceVpcIpv4", "natgateway");
+            }
+            this.natgateway = natgateway;
+            return this;
+        }
+        @CustomType.Setter
         public Builder ranges(List<GetInterfaceVpcIpv4Range> ranges) {
             if (ranges == null) {
               throw new MissingRequiredPropertyException("GetInterfaceVpcIpv4", "ranges");
@@ -82,6 +105,7 @@ public final class GetInterfaceVpcIpv4 {
         public GetInterfaceVpcIpv4 build() {
             final var _resultValue = new GetInterfaceVpcIpv4();
             _resultValue.addresses = addresses;
+            _resultValue.natgateway = natgateway;
             _resultValue.ranges = ranges;
             return _resultValue;
         }

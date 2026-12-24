@@ -14,6 +14,10 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetObjectStorageEndpointsEndpointResult
     {
         /// <summary>
+        /// The country of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+        /// </summary>
+        public readonly string Country;
+        /// <summary>
         /// The type of `S3Endpoint` available to the active `User`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
         /// </summary>
         public readonly string EndpointType;
@@ -22,21 +26,38 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Region;
         /// <summary>
+        /// The display label of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+        /// </summary>
+        public readonly string RegionLabel;
+        /// <summary>
         /// Your s3 endpoint URL, based on the `EndpointType` and `Region`. Output as null if you haven't assigned an endpoint for your user in this region with the specific endpoint type.
         /// </summary>
         public readonly string S3Endpoint;
+        /// <summary>
+        /// The key classes (`E`, `IA`) that can be created in this endpoint's region. Output as null if the account has no access to Infrequent Access.
+        /// </summary>
+        public readonly ImmutableArray<string> SupportedKeyClasses;
 
         [OutputConstructor]
         private GetObjectStorageEndpointsEndpointResult(
+            string country,
+
             string endpointType,
 
             string region,
 
-            string s3Endpoint)
+            string regionLabel,
+
+            string s3Endpoint,
+
+            ImmutableArray<string> supportedKeyClasses)
         {
+            Country = country;
             EndpointType = endpointType;
             Region = region;
+            RegionLabel = regionLabel;
             S3Endpoint = s3Endpoint;
+            SupportedKeyClasses = supportedKeyClasses;
         }
     }
 }

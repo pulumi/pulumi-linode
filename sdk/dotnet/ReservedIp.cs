@@ -77,7 +77,7 @@ namespace Pulumi.Linode
         public Output<string> Address { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        /// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         /// </summary>
         [Output("assignedEntities")]
         public Output<ImmutableArray<Outputs.ReservedIpAssignedEntity>> AssignedEntities { get; private set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.Linode
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        /// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         /// </summary>
         [Output("vpcNat11s")]
         public Output<ImmutableArray<Outputs.ReservedIpVpcNat11>> VpcNat11s { get; private set; } = null!;
@@ -230,7 +230,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.ReservedIpAssignedEntityGetArgs>? _assignedEntities;
 
         /// <summary>
-        /// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        /// (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         /// </summary>
         public InputList<Inputs.ReservedIpAssignedEntityGetArgs> AssignedEntities
         {
@@ -308,7 +308,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.ReservedIpVpcNat11GetArgs>? _vpcNat11s;
 
         /// <summary>
-        /// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        /// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         /// </summary>
         public InputList<Inputs.ReservedIpVpcNat11GetArgs> VpcNat11s
         {

@@ -74,7 +74,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceConfigDevice {
     /**
-     * @return ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type&#39;s RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda.0.disk_label`).
+     * @return ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type&#39;s RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda[0].disk_label`).
      * 
      */
     private List<GetInstancesInstanceConfigDeviceSda> sda;
@@ -396,7 +396,7 @@ public final class GetInstancesInstanceConfigDevice {
 
     private GetInstancesInstanceConfigDevice() {}
     /**
-     * @return ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type&#39;s RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda.0.disk_label`).
+     * @return ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type&#39;s RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda[0].disk_label`).
      * 
      */
     public List<GetInstancesInstanceConfigDeviceSda> sda() {

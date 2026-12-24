@@ -73,6 +73,12 @@ namespace Pulumi.Linode
         /// * `Region`
         /// 
         /// * `S3Endpoint`
+        /// 
+        /// * `Country`
+        /// 
+        /// * `RegionLabel`
+        /// 
+        /// * `SupportedKeyClasses`
         /// </summary>
         public static Task<GetObjectStorageEndpointsResult> InvokeAsync(GetObjectStorageEndpointsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetObjectStorageEndpointsResult>("linode:index/getObjectStorageEndpoints:getObjectStorageEndpoints", args ?? new GetObjectStorageEndpointsArgs(), options.WithDefaults());
@@ -139,6 +145,12 @@ namespace Pulumi.Linode
         /// * `Region`
         /// 
         /// * `S3Endpoint`
+        /// 
+        /// * `Country`
+        /// 
+        /// * `RegionLabel`
+        /// 
+        /// * `SupportedKeyClasses`
         /// </summary>
         public static Output<GetObjectStorageEndpointsResult> Invoke(GetObjectStorageEndpointsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetObjectStorageEndpointsResult>("linode:index/getObjectStorageEndpoints:getObjectStorageEndpoints", args ?? new GetObjectStorageEndpointsInvokeArgs(), options.WithDefaults());
@@ -205,6 +217,12 @@ namespace Pulumi.Linode
         /// * `Region`
         /// 
         /// * `S3Endpoint`
+        /// 
+        /// * `Country`
+        /// 
+        /// * `RegionLabel`
+        /// 
+        /// * `SupportedKeyClasses`
         /// </summary>
         public static Output<GetObjectStorageEndpointsResult> Invoke(GetObjectStorageEndpointsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetObjectStorageEndpointsResult>("linode:index/getObjectStorageEndpoints:getObjectStorageEndpoints", args ?? new GetObjectStorageEndpointsInvokeArgs(), options.WithDefaults());

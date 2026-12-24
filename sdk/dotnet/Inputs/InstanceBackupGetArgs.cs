@@ -28,7 +28,7 @@ namespace Pulumi.Linode.Inputs
         private InputList<Inputs.InstanceBackupScheduleGetArgs>? _schedules;
 
         /// <summary>
-        /// (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+        /// (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
         /// </summary>
         public InputList<Inputs.InstanceBackupScheduleGetArgs> Schedules
         {

@@ -123,7 +123,9 @@ def get_users(filters: Optional[Sequence[Union['GetUsersFilterArgs', 'GetUsersFi
 
     * `tfa_enabled`
 
-    * `verfied_phone_number`
+    * `tfa_enforced`
+
+    * `verified_phone_number`
 
 
     :param _builtins.str order: The order in which results should be returned. (`asc`, `desc`; default `desc`)
@@ -175,7 +177,9 @@ def get_users_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union[
 
     * `tfa_enabled`
 
-    * `verfied_phone_number`
+    * `tfa_enforced`
+
+    * `verified_phone_number`
 
 
     :param _builtins.str order: The order in which results should be returned. (`asc`, `desc`; default `desc`)

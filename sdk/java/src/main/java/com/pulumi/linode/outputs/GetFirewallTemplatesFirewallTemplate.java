@@ -19,7 +19,7 @@ public final class GetFirewallTemplatesFirewallTemplate {
      */
     private String inboundPolicy;
     /**
-     * @return (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound.0.action`).
+     * @return (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound[0].action`).
      * 
      */
     private List<GetFirewallTemplatesFirewallTemplateInbound> inbounds;
@@ -29,7 +29,7 @@ public final class GetFirewallTemplatesFirewallTemplate {
      */
     private String outboundPolicy;
     /**
-     * @return (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound.0.action`).
+     * @return (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound[0].action`).
      * 
      */
     private List<GetFirewallTemplatesFirewallTemplateOutbound> outbounds;
@@ -48,7 +48,7 @@ public final class GetFirewallTemplatesFirewallTemplate {
         return this.inboundPolicy;
     }
     /**
-     * @return (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound.0.action`).
+     * @return (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound[0].action`).
      * 
      */
     public List<GetFirewallTemplatesFirewallTemplateInbound> inbounds() {
@@ -62,7 +62,7 @@ public final class GetFirewallTemplatesFirewallTemplate {
         return this.outboundPolicy;
     }
     /**
-     * @return (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound.0.action`).
+     * @return (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound[0].action`).
      * 
      */
     public List<GetFirewallTemplatesFirewallTemplateOutbound> outbounds() {

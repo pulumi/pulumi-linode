@@ -33,6 +33,14 @@ __all__ = [
     'DatabasePostgresqlV2TimeoutsArgsDict',
     'DatabasePostgresqlV2UpdatesArgs',
     'DatabasePostgresqlV2UpdatesArgsDict',
+    'DatabaseValkeyV2PendingUpdateArgs',
+    'DatabaseValkeyV2PendingUpdateArgsDict',
+    'DatabaseValkeyV2PrivateNetworkArgs',
+    'DatabaseValkeyV2PrivateNetworkArgsDict',
+    'DatabaseValkeyV2TimeoutsArgs',
+    'DatabaseValkeyV2TimeoutsArgsDict',
+    'DatabaseValkeyV2UpdatesArgs',
+    'DatabaseValkeyV2UpdatesArgsDict',
     'FirewallDeviceArgs',
     'FirewallDeviceArgsDict',
     'FirewallInboundArgs',
@@ -299,6 +307,12 @@ __all__ = [
     'InterfaceVpcIpv4AssignedAddressArgsDict',
     'InterfaceVpcIpv4AssignedRangeArgs',
     'InterfaceVpcIpv4AssignedRangeArgsDict',
+    'InterfaceVpcIpv4NatgatewayArgs',
+    'InterfaceVpcIpv4NatgatewayArgsDict',
+    'InterfaceVpcIpv4NatgatewayPortsetArgs',
+    'InterfaceVpcIpv4NatgatewayPortsetArgsDict',
+    'InterfaceVpcIpv4NatgatewayPortsetPortArgs',
+    'InterfaceVpcIpv4NatgatewayPortsetPortArgsDict',
     'InterfaceVpcIpv4RangeArgs',
     'InterfaceVpcIpv4RangeArgsDict',
     'InterfaceVpcIpv6Args',
@@ -361,6 +375,10 @@ __all__ = [
     'MonitorLogsDestinationCustomHttpsDetailsCustomHeaderArgsDict',
     'MonitorLogsStreamDetailsArgs',
     'MonitorLogsStreamDetailsArgsDict',
+    'NatgatewayAddressArgs',
+    'NatgatewayAddressArgsDict',
+    'NatgatewayVpcSubnetArgs',
+    'NatgatewayVpcSubnetArgsDict',
     'NetworkingIpAssignedEntityArgs',
     'NetworkingIpAssignedEntityArgsDict',
     'NetworkingIpAssignmentAssignmentArgs',
@@ -369,6 +387,26 @@ __all__ = [
     'NetworkingIpAssignmentAssignmentAssignedEntityArgsDict',
     'NetworkingIpVpcNat11Args',
     'NetworkingIpVpcNat11ArgsDict',
+    'NfsFilesystemAccessPolicyLinodeAclArgs',
+    'NfsFilesystemAccessPolicyLinodeAclArgsDict',
+    'NfsFilesystemStatsArgs',
+    'NfsFilesystemStatsArgsDict',
+    'NfsQuotaUserGroupConfigArgs',
+    'NfsQuotaUserGroupConfigArgsDict',
+    'NfsQuotaUserGroupConfigDefaultGroupLimitArgs',
+    'NfsQuotaUserGroupConfigDefaultGroupLimitArgsDict',
+    'NfsQuotaUserGroupConfigDefaultUserLimitArgs',
+    'NfsQuotaUserGroupConfigDefaultUserLimitArgsDict',
+    'NfsQuotaUserGroupConfigGroupLimitArgs',
+    'NfsQuotaUserGroupConfigGroupLimitArgsDict',
+    'NfsQuotaUserGroupConfigUserLimitArgs',
+    'NfsQuotaUserGroupConfigUserLimitArgsDict',
+    'NfsSpaceAccessPolicyVpcArgs',
+    'NfsSpaceAccessPolicyVpcArgsDict',
+    'NfsSpaceAccessPolicyVpcAclArgs',
+    'NfsSpaceAccessPolicyVpcAclArgsDict',
+    'NfsSpaceAccessPolicyVpcAclSubnetArgs',
+    'NfsSpaceAccessPolicyVpcAclSubnetArgsDict',
     'NodeBalancerConfigNodeStatusArgs',
     'NodeBalancerConfigNodeStatusArgsDict',
     'NodeBalancerFirewallArgs',
@@ -449,6 +487,12 @@ __all__ = [
     'VpcSubnetLinodeArgsDict',
     'VpcSubnetLinodeInterfaceArgs',
     'VpcSubnetLinodeInterfaceArgsDict',
+    'VpcSubnetNatgatewayDetailsArgs',
+    'VpcSubnetNatgatewayDetailsArgsDict',
+    'VpcSubnetNatgatewayDetailsPortsetArgs',
+    'VpcSubnetNatgatewayDetailsPortsetArgsDict',
+    'VpcSubnetNatgatewayDetailsPortsetPortArgs',
+    'VpcSubnetNatgatewayDetailsPortsetPortArgsDict',
     'VpcSubnetNodebalancerArgs',
     'VpcSubnetNodebalancerArgsDict',
     'VpcSubnetNodebalancerIpv6RangeArgs',
@@ -515,12 +559,24 @@ __all__ = [
     'GetMonitorLogsDestinationsFilterArgsDict',
     'GetMonitorLogsStreamsFilterArgs',
     'GetMonitorLogsStreamsFilterArgsDict',
+    'GetNatgatewayAddressesFilterArgs',
+    'GetNatgatewayAddressesFilterArgsDict',
+    'GetNatgatewayTypesFilterArgs',
+    'GetNatgatewayTypesFilterArgsDict',
+    'GetNatgatewaysFilterArgs',
+    'GetNatgatewaysFilterArgsDict',
     'GetNbTypesFilterArgs',
     'GetNbTypesFilterArgsDict',
     'GetNetworkTransferPricesFilterArgs',
     'GetNetworkTransferPricesFilterArgsDict',
     'GetNetworkingIpsFilterArgs',
     'GetNetworkingIpsFilterArgsDict',
+    'GetNfsFilesystemsFilterArgs',
+    'GetNfsFilesystemsFilterArgsDict',
+    'GetNfsQuotasFilterArgs',
+    'GetNfsQuotasFilterArgsDict',
+    'GetNfsSpacesFilterArgs',
+    'GetNfsSpacesFilterArgsDict',
     'GetNodebalancerConfigsFilterArgs',
     'GetNodebalancerConfigsFilterArgsDict',
     'GetNodebalancerVpcsFilterArgs',
@@ -1185,6 +1241,300 @@ class DatabasePostgresqlV2UpdatesArgsDict(TypedDict):
 
 @pulumi.input_type
 class DatabasePostgresqlV2UpdatesArgs:
+    def __init__(__self__, *,
+                 day_of_week: pulumi.Input[Optional[_builtins.int]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 hour_of_day: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] day_of_week: The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+        :param pulumi.Input[_builtins.int] duration: The maximum maintenance window time in hours. Currently can only be 4.
+        :param pulumi.Input[_builtins.str] frequency: How frequently maintenance occurs. Currently can only be weekly.
+        :param pulumi.Input[_builtins.int] hour_of_day: How frequently maintenance occurs. Currently can only be weekly.
+        """
+        if day_of_week is not None:
+            pulumi.set(__self__, "day_of_week", day_of_week)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if frequency is not None:
+            pulumi.set(__self__, "frequency", frequency)
+        if hour_of_day is not None:
+            pulumi.set(__self__, "hour_of_day", hour_of_day)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfWeek")
+    def day_of_week(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+        """
+        return pulumi.get(self, "day_of_week")
+
+    @day_of_week.setter
+    def day_of_week(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "day_of_week", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum maintenance window time in hours. Currently can only be 4.
+        """
+        return pulumi.get(self, "duration")
+
+    @duration.setter
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "duration", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How frequently maintenance occurs. Currently can only be weekly.
+        """
+        return pulumi.get(self, "frequency")
+
+    @frequency.setter
+    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "frequency", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hourOfDay")
+    def hour_of_day(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How frequently maintenance occurs. Currently can only be weekly.
+        """
+        return pulumi.get(self, "hour_of_day")
+
+    @hour_of_day.setter
+    def hour_of_day(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "hour_of_day", value)
+
+
+class DatabaseValkeyV2PendingUpdateArgsDict(TypedDict):
+    deadline: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The time when a mandatory update needs to be applied.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A description of the update.
+    """
+    planned_for: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date and time a maintenance update will be applied.
+    """
+
+@pulumi.input_type
+class DatabaseValkeyV2PendingUpdateArgs:
+    def __init__(__self__, *,
+                 deadline: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 planned_for: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] deadline: The time when a mandatory update needs to be applied.
+        :param pulumi.Input[_builtins.str] description: A description of the update.
+        :param pulumi.Input[_builtins.str] planned_for: The date and time a maintenance update will be applied.
+        """
+        if deadline is not None:
+            pulumi.set(__self__, "deadline", deadline)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if planned_for is not None:
+            pulumi.set(__self__, "planned_for", planned_for)
+
+    @_builtins.property
+    @pulumi.getter
+    def deadline(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time when a mandatory update needs to be applied.
+        """
+        return pulumi.get(self, "deadline")
+
+    @deadline.setter
+    def deadline(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "deadline", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A description of the update.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="plannedFor")
+    def planned_for(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date and time a maintenance update will be applied.
+        """
+        return pulumi.get(self, "planned_for")
+
+    @planned_for.setter
+    def planned_for(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "planned_for", value)
+
+
+class DatabaseValkeyV2PrivateNetworkArgsDict(TypedDict):
+    subnet_id: pulumi.Input[_builtins.int]
+    """
+    The ID of the VPC subnet to restrict access to this database using.
+    """
+    vpc_id: pulumi.Input[_builtins.int]
+    """
+    The ID of the virtual private cloud (VPC) to restrict access to this database using.
+    """
+    public_access: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set to `true` to allow clients outside of the VPC to connect to the database using a public IP address.
+    """
+
+@pulumi.input_type
+class DatabaseValkeyV2PrivateNetworkArgs:
+    def __init__(__self__, *,
+                 subnet_id: pulumi.Input[_builtins.int],
+                 vpc_id: pulumi.Input[_builtins.int],
+                 public_access: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.int] subnet_id: The ID of the VPC subnet to restrict access to this database using.
+        :param pulumi.Input[_builtins.int] vpc_id: The ID of the virtual private cloud (VPC) to restrict access to this database using.
+        :param pulumi.Input[_builtins.bool] public_access: Set to `true` to allow clients outside of the VPC to connect to the database using a public IP address.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        if public_access is not None:
+            pulumi.set(__self__, "public_access", public_access)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> pulumi.Input[_builtins.int]:
+        """
+        The ID of the VPC subnet to restrict access to this database using.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @subnet_id.setter
+    def subnet_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "subnet_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[_builtins.int]:
+        """
+        The ID of the virtual private cloud (VPC) to restrict access to this database using.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicAccess")
+    def public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to `true` to allow clients outside of the VPC to connect to the database using a public IP address.
+        """
+        return pulumi.get(self, "public_access")
+
+    @public_access.setter
+    def public_access(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "public_access", value)
+
+
+class DatabaseValkeyV2TimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DatabaseValkeyV2TimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class DatabaseValkeyV2UpdatesArgsDict(TypedDict):
+    day_of_week: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+    """
+    duration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum maintenance window time in hours. Currently can only be 4.
+    """
+    frequency: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How frequently maintenance occurs. Currently can only be weekly.
+    """
+    hour_of_day: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How frequently maintenance occurs. Currently can only be weekly.
+    """
+
+@pulumi.input_type
+class DatabaseValkeyV2UpdatesArgs:
     def __init__(__self__, *,
                  day_of_week: pulumi.Input[Optional[_builtins.int]] = None,
                  duration: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2228,7 +2578,7 @@ class InstanceBackupArgsDict(TypedDict):
     """
     schedules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InstanceBackupScheduleArgsDict']]]]]
     """
-    (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+    (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
     """
 
 @pulumi.input_type
@@ -2240,7 +2590,7 @@ class InstanceBackupArgs:
         """
         :param pulumi.Input[_builtins.bool] available: Whether this Backup is available for restoration.
         :param pulumi.Input[_builtins.bool] enabled: If this Linode has the Backup service enabled.
-        :param pulumi.Input[Sequence[pulumi.Input['InstanceBackupScheduleArgs']]] schedules: (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceBackupScheduleArgs']]] schedules: (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
         """
         if available is not None:
             pulumi.set(__self__, "available", available)
@@ -2277,7 +2627,7 @@ class InstanceBackupArgs:
     @pulumi.getter
     def schedules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceBackupScheduleArgs']]]]:
         """
-        (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+        (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
         """
         return pulumi.get(self, "schedules")
 
@@ -2634,7 +2984,7 @@ class InstanceConfigDeviceArgs:
 class InstanceConfigDevicesArgsDict(TypedDict):
     sda: NotRequired[pulumi.Input[Optional['InstanceConfigDevicesSdaArgsDict']]]
     """
-    ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda.0.disk_id`).
+    ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda[0].disk_id`).
     """
     sdaa: NotRequired[pulumi.Input[Optional['InstanceConfigDevicesSdaaArgsDict']]]
     """
@@ -2957,7 +3307,7 @@ class InstanceConfigDevicesArgs:
                  sdy: pulumi.Input[Optional['InstanceConfigDevicesSdyArgs']] = None,
                  sdz: pulumi.Input[Optional['InstanceConfigDevicesSdzArgs']] = None):
         """
-        :param pulumi.Input['InstanceConfigDevicesSdaArgs'] sda: ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda.0.disk_id`).
+        :param pulumi.Input['InstanceConfigDevicesSdaArgs'] sda: ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda[0].disk_id`).
         :param pulumi.Input['InstanceConfigDevicesSdaaArgs'] sdaa: Device can be either a Disk or Volume identified by disk_id or volume_id. Only one type per slot allowed.
         :param pulumi.Input['InstanceConfigDevicesSdabArgs'] sdab: Device can be either a Disk or Volume identified by disk_id or volume_id. Only one type per slot allowed.
         :param pulumi.Input['InstanceConfigDevicesSdacArgs'] sdac: Device can be either a Disk or Volume identified by disk_id or volume_id. Only one type per slot allowed.
@@ -3155,7 +3505,7 @@ class InstanceConfigDevicesArgs:
     @pulumi.getter
     def sda(self) -> pulumi.Input[Optional['InstanceConfigDevicesSdaArgs']]:
         """
-        ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda.0.disk_id`).
+        ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `disk_id` or `volume_id`. Referenced with an index (e.g. `sda[0].disk_id`).
         """
         return pulumi.get(self, "sda")
 
@@ -7311,9 +7661,9 @@ class InstanceConfigInterfaceArgsDict(TypedDict):
     """
     Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
     """
     subnet_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -7349,9 +7699,9 @@ class InstanceConfigInterfaceArgs:
         :param pulumi.Input[_builtins.str] label: The name of the VLAN to join. This field is only allowed and required for interfaces with the `vlan` purpose.
         :param pulumi.Input[_builtins.bool] primary: Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
                
-               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
                
-               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         :param pulumi.Input[_builtins.int] subnet_id: The name of the VPC Subnet to join. This field is only allowed and required for interfaces with the `vpc` purpose.
         :param pulumi.Input[_builtins.int] vpc_id: The ID of VPC which this interface is attached to.
         """
@@ -7479,9 +7829,9 @@ class InstanceConfigInterfaceArgs:
         """
         Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         return pulumi.get(self, "primary")
 
@@ -8097,9 +8447,9 @@ class InstanceInterfaceArgsDict(TypedDict):
     """
     Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
     """
     subnet_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -8137,9 +8487,9 @@ class InstanceInterfaceArgs:
         :param pulumi.Input[_builtins.str] label: The name of the VLAN to join. This field is only allowed and required for interfaces with the `vlan` purpose.
         :param pulumi.Input[_builtins.bool] primary: Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
                
-               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
                
-               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         :param pulumi.Input[_builtins.int] subnet_id: The name of the VPC Subnet to join. This field is only allowed and required for interfaces with the `vpc` purpose.
         :param pulumi.Input[_builtins.int] vpc_id: The ID of VPC which this interface is attached to.
         """
@@ -8269,9 +8619,9 @@ class InstanceInterfaceArgs:
         """
         Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         return pulumi.get(self, "primary")
 
@@ -8898,9 +9248,9 @@ class InstanceLinodeInterfacePublicIpv4AddressArgsDict(TypedDict):
     """
     Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
     """
 
 @pulumi.input_type
@@ -8912,9 +9262,9 @@ class InstanceLinodeInterfacePublicIpv4AddressArgs:
         :param pulumi.Input[_builtins.str] address: The SLAAC address chosen for this interface.
         :param pulumi.Input[_builtins.bool] primary: Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
                
-               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
                
-               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -8939,9 +9289,9 @@ class InstanceLinodeInterfacePublicIpv4AddressArgs:
         """
         Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         return pulumi.get(self, "primary")
 
@@ -9298,9 +9648,9 @@ class InstanceLinodeInterfaceVpcIpv4AddressArgsDict(TypedDict):
     """
     Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+    * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+    * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
     """
 
 @pulumi.input_type
@@ -9313,9 +9663,9 @@ class InstanceLinodeInterfaceVpcIpv4AddressArgs:
         :param pulumi.Input[_builtins.str] address: The SLAAC address chosen for this interface.
         :param pulumi.Input[_builtins.bool] primary: Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
                
-               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+               * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
                
-               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+               * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -9351,9 +9701,9 @@ class InstanceLinodeInterfaceVpcIpv4AddressArgs:
         """
         Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
 
-        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+        * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
 
-        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+        * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
         """
         return pulumi.get(self, "primary")
 
@@ -9527,7 +9877,7 @@ class InstanceSpecArgsDict(TypedDict):
     """
     disk: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+    The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image without specifying disks.
     """
     gpus: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -9557,7 +9907,7 @@ class InstanceSpecArgs:
                  vcpus: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] accelerated_devices: The number of VPUs this Linode has access to.
-        :param pulumi.Input[_builtins.int] disk: The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+        :param pulumi.Input[_builtins.int] disk: The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image without specifying disks.
         :param pulumi.Input[_builtins.int] gpus: The number of GPUs this Linode has access to.
         :param pulumi.Input[_builtins.int] memory: The amount of RAM, in MB, this Linode has access to. Typically a Linode will choose to boot with all of its available RAM, but this can be configured in a Config profile.
         :param pulumi.Input[_builtins.int] transfer: The amount of network transfer this Linode is allotted each month.
@@ -9592,7 +9942,7 @@ class InstanceSpecArgs:
     @pulumi.getter
     def disk(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+        The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image without specifying disks.
         """
         return pulumi.get(self, "disk")
 
@@ -9868,7 +10218,7 @@ class InterfacePublicIpv4AddressArgs:
 class InterfacePublicIpv4AssignedAddressArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The assigned IPv4 address.
+    The public IP address of the portset.
     """
     primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -9881,7 +10231,7 @@ class InterfacePublicIpv4AssignedAddressArgs:
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  primary: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The assigned IPv4 address.
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
         :param pulumi.Input[_builtins.bool] primary: Whether this address is the primary address for the interface.
         """
         if address is not None:
@@ -9893,7 +10243,7 @@ class InterfacePublicIpv4AssignedAddressArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The assigned IPv4 address.
+        The public IP address of the portset.
         """
         return pulumi.get(self, "address")
 
@@ -9917,7 +10267,7 @@ class InterfacePublicIpv4AssignedAddressArgs:
 class InterfacePublicIpv4SharedArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The assigned IPv4 address.
+    The public IP address of the portset.
     """
     linode_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -9930,7 +10280,7 @@ class InterfacePublicIpv4SharedArgs:
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  linode_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The assigned IPv4 address.
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
         :param pulumi.Input[_builtins.int] linode_id: The ID of the Linode to assign this interface to.
         """
         if address is not None:
@@ -9942,7 +10292,7 @@ class InterfacePublicIpv4SharedArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The assigned IPv4 address.
+        The public IP address of the portset.
         """
         return pulumi.get(self, "address")
 
@@ -10181,7 +10531,7 @@ class InterfacePublicIpv6SharedArgs:
 class InterfacePublicIpv6SlaacArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The assigned IPv4 address.
+    The public IP address of the portset.
     """
     prefix: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -10194,7 +10544,7 @@ class InterfacePublicIpv6SlaacArgs:
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  prefix: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The assigned IPv4 address.
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
         :param pulumi.Input[_builtins.int] prefix: The subnet prefix length.
         """
         if address is not None:
@@ -10206,7 +10556,7 @@ class InterfacePublicIpv6SlaacArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The assigned IPv4 address.
+        The public IP address of the portset.
         """
         return pulumi.get(self, "address")
 
@@ -10502,6 +10852,10 @@ class InterfaceVpcIpv4ArgsDict(TypedDict):
     """
     (Nested Attribute Set) Assigned additional IPv6 ranges to use in the VPC subnet, calculated from `ranges` input. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
     """
+    natgateway: NotRequired[pulumi.Input[Optional['InterfaceVpcIpv4NatgatewayArgsDict']]]
+    """
+    (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+    """
     ranges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4RangeArgsDict']]]]]
     """
     IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
@@ -10513,11 +10867,13 @@ class InterfaceVpcIpv4Args:
                  addresses: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4AddressArgs']]]] = None,
                  assigned_addresses: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4AssignedAddressArgs']]]] = None,
                  assigned_ranges: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4AssignedRangeArgs']]]] = None,
+                 natgateway: pulumi.Input[Optional['InterfaceVpcIpv4NatgatewayArgs']] = None,
                  ranges: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4RangeArgs']]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4AddressArgs']]] addresses: Specifies the IPv4 addresses to use in the VPC subnet. Each object in this list supports:
         :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4AssignedAddressArgs']]] assigned_addresses: (Computed, Nested Attribute Set) The IPv4 addresses assigned for use in the VPC subnet, calculated from the `addresses` input. Each object in this set supports: Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4AssignedRangeArgs']]] assigned_ranges: (Nested Attribute Set) Assigned additional IPv6 ranges to use in the VPC subnet, calculated from `ranges` input. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+        :param pulumi.Input['InterfaceVpcIpv4NatgatewayArgs'] natgateway: (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
         :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4RangeArgs']]] ranges: IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
         """
         if addresses is not None:
@@ -10526,6 +10882,8 @@ class InterfaceVpcIpv4Args:
             pulumi.set(__self__, "assigned_addresses", assigned_addresses)
         if assigned_ranges is not None:
             pulumi.set(__self__, "assigned_ranges", assigned_ranges)
+        if natgateway is not None:
+            pulumi.set(__self__, "natgateway", natgateway)
         if ranges is not None:
             pulumi.set(__self__, "ranges", ranges)
 
@@ -10564,6 +10922,18 @@ class InterfaceVpcIpv4Args:
     @assigned_ranges.setter
     def assigned_ranges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4AssignedRangeArgs']]]]):
         pulumi.set(self, "assigned_ranges", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def natgateway(self) -> pulumi.Input[Optional['InterfaceVpcIpv4NatgatewayArgs']]:
+        """
+        (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+        """
+        return pulumi.get(self, "natgateway")
+
+    @natgateway.setter
+    def natgateway(self, value: pulumi.Input[Optional['InterfaceVpcIpv4NatgatewayArgs']]):
+        pulumi.set(self, "natgateway", value)
 
     @_builtins.property
     @pulumi.getter
@@ -10650,7 +11020,7 @@ class InterfaceVpcIpv4AddressArgs:
 class InterfaceVpcIpv4AssignedAddressArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The assigned IPv4 address.
+    The public IP address of the portset.
     """
     nat11_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10668,7 +11038,7 @@ class InterfaceVpcIpv4AssignedAddressArgs:
                  nat11_address: pulumi.Input[Optional[_builtins.str]] = None,
                  primary: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The assigned IPv4 address.
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
         :param pulumi.Input[_builtins.str] nat11_address: The assigned 1:1 NAT IPv4 address used to associate a public IPv4 address with the interface's VPC subnet IPv4 address.
         :param pulumi.Input[_builtins.bool] primary: Whether this address is the primary address for the interface.
         """
@@ -10683,7 +11053,7 @@ class InterfaceVpcIpv4AssignedAddressArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The assigned IPv4 address.
+        The public IP address of the portset.
         """
         return pulumi.get(self, "address")
 
@@ -10743,6 +11113,233 @@ class InterfaceVpcIpv4AssignedRangeArgs:
     @range.setter
     def range(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "range", value)
+
+
+class InterfaceVpcIpv4NatgatewayArgsDict(TypedDict):
+    addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The public IPv4 addresses of the NAT gateway used by this interface.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the NAT gateway.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the NAT gateway.
+    """
+    portset_assignments: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of portsets currently assigned to the NAT gateway.
+    """
+    portset_capacity: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of portsets the NAT gateway can assign.
+    """
+    portsets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetArgsDict']]]]]
+    """
+    (Nested Attribute List) The portsets assigned to the NAT gateway.
+    """
+
+@pulumi.input_type
+class InterfaceVpcIpv4NatgatewayArgs:
+    def __init__(__self__, *,
+                 addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 portset_assignments: pulumi.Input[Optional[_builtins.int]] = None,
+                 portset_capacity: pulumi.Input[Optional[_builtins.int]] = None,
+                 portsets: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: The public IPv4 addresses of the NAT gateway used by this interface.
+        :param pulumi.Input[_builtins.int] id: The ID of the NAT gateway.
+        :param pulumi.Input[_builtins.str] label: The label of the NAT gateway.
+        :param pulumi.Input[_builtins.int] portset_assignments: The number of portsets currently assigned to the NAT gateway.
+        :param pulumi.Input[_builtins.int] portset_capacity: The maximum number of portsets the NAT gateway can assign.
+        :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetArgs']]] portsets: (Nested Attribute List) The portsets assigned to the NAT gateway.
+        """
+        if addresses is not None:
+            pulumi.set(__self__, "addresses", addresses)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if portset_assignments is not None:
+            pulumi.set(__self__, "portset_assignments", portset_assignments)
+        if portset_capacity is not None:
+            pulumi.set(__self__, "portset_capacity", portset_capacity)
+        if portsets is not None:
+            pulumi.set(__self__, "portsets", portsets)
+
+    @_builtins.property
+    @pulumi.getter
+    def addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The public IPv4 addresses of the NAT gateway used by this interface.
+        """
+        return pulumi.get(self, "addresses")
+
+    @addresses.setter
+    def addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "addresses", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the NAT gateway.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the NAT gateway.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portsetAssignments")
+    def portset_assignments(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of portsets currently assigned to the NAT gateway.
+        """
+        return pulumi.get(self, "portset_assignments")
+
+    @portset_assignments.setter
+    def portset_assignments(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "portset_assignments", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portsetCapacity")
+    def portset_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of portsets the NAT gateway can assign.
+        """
+        return pulumi.get(self, "portset_capacity")
+
+    @portset_capacity.setter
+    def portset_capacity(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "portset_capacity", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def portsets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetArgs']]]]:
+        """
+        (Nested Attribute List) The portsets assigned to the NAT gateway.
+        """
+        return pulumi.get(self, "portsets")
+
+    @portsets.setter
+    def portsets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetArgs']]]]):
+        pulumi.set(self, "portsets", value)
+
+
+class InterfaceVpcIpv4NatgatewayPortsetArgsDict(TypedDict):
+    address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The public IP address of the portset.
+    """
+    ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetPortArgsDict']]]]]
+    """
+    (Nested Attribute List) The port ranges assigned to the portset.
+    """
+
+@pulumi.input_type
+class InterfaceVpcIpv4NatgatewayPortsetArgs:
+    def __init__(__self__, *,
+                 address: pulumi.Input[Optional[_builtins.str]] = None,
+                 ports: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetPortArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
+        :param pulumi.Input[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetPortArgs']]] ports: (Nested Attribute List) The port ranges assigned to the portset.
+        """
+        if address is not None:
+            pulumi.set(__self__, "address", address)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The public IP address of the portset.
+        """
+        return pulumi.get(self, "address")
+
+    @address.setter
+    def address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetPortArgs']]]]:
+        """
+        (Nested Attribute List) The port ranges assigned to the portset.
+        """
+        return pulumi.get(self, "ports")
+
+    @ports.setter
+    def ports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InterfaceVpcIpv4NatgatewayPortsetPortArgs']]]]):
+        pulumi.set(self, "ports", value)
+
+
+class InterfaceVpcIpv4NatgatewayPortsetPortArgsDict(TypedDict):
+    end: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The last port in the range.
+    """
+    start: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The first port in the range.
+    """
+
+@pulumi.input_type
+class InterfaceVpcIpv4NatgatewayPortsetPortArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[Optional[_builtins.int]] = None,
+                 start: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] end: The last port in the range.
+        :param pulumi.Input[_builtins.int] start: The first port in the range.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The last port in the range.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The first port in the range.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "start", value)
 
 
 class InterfaceVpcIpv4RangeArgsDict(TypedDict):
@@ -10914,7 +11511,7 @@ class InterfaceVpcIpv6AssignedRangeArgs:
 class InterfaceVpcIpv6AssignedSlaacArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The assigned IPv4 address.
+    The public IP address of the portset.
     """
     range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10927,7 +11524,7 @@ class InterfaceVpcIpv6AssignedSlaacArgs:
                  address: pulumi.Input[Optional[_builtins.str]] = None,
                  range: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The assigned IPv4 address.
+        :param pulumi.Input[_builtins.str] address: The public IP address of the portset.
         :param pulumi.Input[_builtins.str] range: The IPv6 network range in CIDR notation.
         """
         if address is not None:
@@ -10939,7 +11536,7 @@ class InterfaceVpcIpv6AssignedSlaacArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The assigned IPv4 address.
+        The public IP address of the portset.
         """
         return pulumi.get(self, "address")
 
@@ -11027,7 +11624,7 @@ class LkeClusterControlPlaneArgsDict(TypedDict):
     """
     Enables audit logs on the cluster's control plane.
 
-    * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl.0.enabled`).
+    * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl[0].enabled`).
     """
     high_availability: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -11044,7 +11641,7 @@ class LkeClusterControlPlaneArgs:
         :param pulumi.Input['LkeClusterControlPlaneAclArgs'] acl: Defines the ACL configuration for an LKE cluster's control plane.
         :param pulumi.Input[_builtins.bool] audit_logs_enabled: Enables audit logs on the cluster's control plane.
                
-               * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl.0.enabled`).
+               * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl[0].enabled`).
         :param pulumi.Input[_builtins.bool] high_availability: Defines whether High Availability is enabled for the cluster Control Plane. This is an **irreversible** change.
         """
         if acl is not None:
@@ -11072,7 +11669,7 @@ class LkeClusterControlPlaneArgs:
         """
         Enables audit logs on the cluster's control plane.
 
-        * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl.0.enabled`).
+        * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl[0].enabled`).
         """
         return pulumi.get(self, "audit_logs_enabled")
 
@@ -11101,6 +11698,10 @@ class LkeClusterControlPlaneAclArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Defines default policy. A value of true results in a default policy of DENY. A value of false results in default policy of ALLOW, and has the same effect as delete the ACL configuration.
+    """
+    revision_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The unique identifier of the current revision of the control plane ACL. If not specified, one is generated by the API.
 
     * `addresses` - (Optional, Block List) A list of ip addresses to allow.
     """
@@ -11109,10 +11710,12 @@ class LkeClusterControlPlaneAclArgsDict(TypedDict):
 class LkeClusterControlPlaneAclArgs:
     def __init__(__self__, *,
                  addresses: pulumi.Input[Optional[Sequence[pulumi.Input['LkeClusterControlPlaneAclAddressArgs']]]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 revision_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['LkeClusterControlPlaneAclAddressArgs']]] addresses: A list of ip addresses to allow.
         :param pulumi.Input[_builtins.bool] enabled: Defines default policy. A value of true results in a default policy of DENY. A value of false results in default policy of ALLOW, and has the same effect as delete the ACL configuration.
+        :param pulumi.Input[_builtins.str] revision_id: The unique identifier of the current revision of the control plane ACL. If not specified, one is generated by the API.
                
                * `addresses` - (Optional, Block List) A list of ip addresses to allow.
         """
@@ -11120,6 +11723,8 @@ class LkeClusterControlPlaneAclArgs:
             pulumi.set(__self__, "addresses", addresses)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
+        if revision_id is not None:
+            pulumi.set(__self__, "revision_id", revision_id)
 
     @_builtins.property
     @pulumi.getter
@@ -11138,14 +11743,26 @@ class LkeClusterControlPlaneAclArgs:
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Defines default policy. A value of true results in a default policy of DENY. A value of false results in default policy of ALLOW, and has the same effect as delete the ACL configuration.
-
-        * `addresses` - (Optional, Block List) A list of ip addresses to allow.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
     def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="revisionId")
+    def revision_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The unique identifier of the current revision of the control plane ACL. If not specified, one is generated by the API.
+
+        * `addresses` - (Optional, Block List) A list of ip addresses to allow.
+        """
+        return pulumi.get(self, "revision_id")
+
+    @revision_id.setter
+    def revision_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "revision_id", value)
 
 
 class LkeClusterControlPlaneAclAddressArgsDict(TypedDict):
@@ -11789,7 +12406,7 @@ class LkeClusterPoolTaintArgsDict(TypedDict):
     """
     The Kubernetes taint value.
 
-    * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler.0.min`).
+    * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler[0].min`).
     """
 
 @pulumi.input_type
@@ -11803,7 +12420,7 @@ class LkeClusterPoolTaintArgs:
         :param pulumi.Input[_builtins.str] key: The Kubernetes taint key.
         :param pulumi.Input[_builtins.str] value: The Kubernetes taint value.
                
-               * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler.0.min`).
+               * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler[0].min`).
         """
         pulumi.set(__self__, "effect", effect)
         pulumi.set(__self__, "key", key)
@@ -11839,7 +12456,7 @@ class LkeClusterPoolTaintArgs:
         """
         The Kubernetes taint value.
 
-        * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler.0.min`).
+        * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler[0].min`).
         """
         return pulumi.get(self, "value")
 
@@ -13136,6 +13753,163 @@ class MonitorLogsStreamDetailsArgs:
         pulumi.set(self, "is_auto_add_all_clusters_enabled", value)
 
 
+class NatgatewayAddressArgsDict(TypedDict):
+    address: pulumi.Input[_builtins.str]
+    """
+    The public IP address assigned to this NAT Gateway.
+    """
+
+@pulumi.input_type
+class NatgatewayAddressArgs:
+    def __init__(__self__, *,
+                 address: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] address: The public IP address assigned to this NAT Gateway.
+        """
+        pulumi.set(__self__, "address", address)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> pulumi.Input[_builtins.str]:
+        """
+        The public IP address assigned to this NAT Gateway.
+        """
+        return pulumi.get(self, "address")
+
+    @address.setter
+    def address(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "address", value)
+
+
+class NatgatewayVpcSubnetArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the NAT Gateway.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label for the NAT Gateway.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of the attached vpc_subnet.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The API URL of the attached VPC subnet.
+    """
+    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The unique ID of the parent VPC.
+    """
+    vpc_label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the parent VPC.
+    """
+
+@pulumi.input_type
+class NatgatewayVpcSubnetArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_label: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: The ID of the NAT Gateway.
+        :param pulumi.Input[_builtins.str] label: The label for the NAT Gateway.
+        :param pulumi.Input[_builtins.str] type: The type of the attached vpc_subnet.
+        :param pulumi.Input[_builtins.str] url: The API URL of the attached VPC subnet.
+        :param pulumi.Input[_builtins.str] vpc_id: The unique ID of the parent VPC.
+        :param pulumi.Input[_builtins.str] vpc_label: The label of the parent VPC.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+        if vpc_label is not None:
+            pulumi.set(__self__, "vpc_label", vpc_label)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the NAT Gateway.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label for the NAT Gateway.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of the attached vpc_subnet.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The API URL of the attached VPC subnet.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The unique ID of the parent VPC.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcLabel")
+    def vpc_label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the parent VPC.
+        """
+        return pulumi.get(self, "vpc_label")
+
+    @vpc_label.setter
+    def vpc_label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_label", value)
+
+
 class NetworkingIpAssignedEntityArgsDict(TypedDict):
     id: pulumi.Input[_builtins.int]
     """
@@ -13477,6 +14251,771 @@ class NetworkingIpVpcNat11Args:
     @vpc_id.setter
     def vpc_id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "vpc_id", value)
+
+
+class NfsFilesystemAccessPolicyLinodeAclArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the Linode.
+    """
+    ipv6: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resolved IPv6 address of the Linode.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the Linode.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The relative URL of the Linode.
+    """
+
+@pulumi.input_type
+class NfsFilesystemAccessPolicyLinodeAclArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 ipv6: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] id: The ID of the Linode.
+        :param pulumi.Input[_builtins.str] ipv6: The resolved IPv6 address of the Linode.
+        :param pulumi.Input[_builtins.str] label: The label of the Linode.
+        :param pulumi.Input[_builtins.str] url: The relative URL of the Linode.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if ipv6 is not None:
+            pulumi.set(__self__, "ipv6", ipv6)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the Linode.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ipv6(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resolved IPv6 address of the Linode.
+        """
+        return pulumi.get(self, "ipv6")
+
+    @ipv6.setter
+    def ipv6(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ipv6", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the Linode.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The relative URL of the Linode.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+
+class NfsFilesystemStatsArgsDict(TypedDict):
+    collected_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When these statistics were collected.
+    """
+    used_capacity_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Capacity currently in use, in bytes.
+    """
+    used_file_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of files and directories currently in use.
+    """
+
+@pulumi.input_type
+class NfsFilesystemStatsArgs:
+    def __init__(__self__, *,
+                 collected_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 used_capacity_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 used_file_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] collected_at: When these statistics were collected.
+        :param pulumi.Input[_builtins.int] used_capacity_bytes: Capacity currently in use, in bytes.
+        :param pulumi.Input[_builtins.int] used_file_count: Number of files and directories currently in use.
+        """
+        if collected_at is not None:
+            pulumi.set(__self__, "collected_at", collected_at)
+        if used_capacity_bytes is not None:
+            pulumi.set(__self__, "used_capacity_bytes", used_capacity_bytes)
+        if used_file_count is not None:
+            pulumi.set(__self__, "used_file_count", used_file_count)
+
+    @_builtins.property
+    @pulumi.getter(name="collectedAt")
+    def collected_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When these statistics were collected.
+        """
+        return pulumi.get(self, "collected_at")
+
+    @collected_at.setter
+    def collected_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "collected_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usedCapacityBytes")
+    def used_capacity_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Capacity currently in use, in bytes.
+        """
+        return pulumi.get(self, "used_capacity_bytes")
+
+    @used_capacity_bytes.setter
+    def used_capacity_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "used_capacity_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usedFileCount")
+    def used_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of files and directories currently in use.
+        """
+        return pulumi.get(self, "used_file_count")
+
+    @used_file_count.setter
+    def used_file_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "used_file_count", value)
+
+
+class NfsQuotaUserGroupConfigArgsDict(TypedDict):
+    default_group_limit: NotRequired[pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultGroupLimitArgsDict']]]
+    """
+    The default limit applied to each group.
+    """
+    default_user_limit: NotRequired[pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultUserLimitArgsDict']]]
+    """
+    The default limit applied to each user.
+    """
+    group_limits: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigGroupLimitArgsDict']]]]]
+    """
+    Per-group quota limits.
+    """
+    user_limits: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigUserLimitArgsDict']]]]]
+    """
+    Per-user quota limits.
+    """
+
+@pulumi.input_type
+class NfsQuotaUserGroupConfigArgs:
+    def __init__(__self__, *,
+                 default_group_limit: pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultGroupLimitArgs']] = None,
+                 default_user_limit: pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultUserLimitArgs']] = None,
+                 group_limits: pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigGroupLimitArgs']]]] = None,
+                 user_limits: pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigUserLimitArgs']]]] = None):
+        """
+        :param pulumi.Input['NfsQuotaUserGroupConfigDefaultGroupLimitArgs'] default_group_limit: The default limit applied to each group.
+        :param pulumi.Input['NfsQuotaUserGroupConfigDefaultUserLimitArgs'] default_user_limit: The default limit applied to each user.
+        :param pulumi.Input[Sequence[pulumi.Input['NfsQuotaUserGroupConfigGroupLimitArgs']]] group_limits: Per-group quota limits.
+        :param pulumi.Input[Sequence[pulumi.Input['NfsQuotaUserGroupConfigUserLimitArgs']]] user_limits: Per-user quota limits.
+        """
+        if default_group_limit is not None:
+            pulumi.set(__self__, "default_group_limit", default_group_limit)
+        if default_user_limit is not None:
+            pulumi.set(__self__, "default_user_limit", default_user_limit)
+        if group_limits is not None:
+            pulumi.set(__self__, "group_limits", group_limits)
+        if user_limits is not None:
+            pulumi.set(__self__, "user_limits", user_limits)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultGroupLimit")
+    def default_group_limit(self) -> pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultGroupLimitArgs']]:
+        """
+        The default limit applied to each group.
+        """
+        return pulumi.get(self, "default_group_limit")
+
+    @default_group_limit.setter
+    def default_group_limit(self, value: pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultGroupLimitArgs']]):
+        pulumi.set(self, "default_group_limit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultUserLimit")
+    def default_user_limit(self) -> pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultUserLimitArgs']]:
+        """
+        The default limit applied to each user.
+        """
+        return pulumi.get(self, "default_user_limit")
+
+    @default_user_limit.setter
+    def default_user_limit(self, value: pulumi.Input[Optional['NfsQuotaUserGroupConfigDefaultUserLimitArgs']]):
+        pulumi.set(self, "default_user_limit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupLimits")
+    def group_limits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigGroupLimitArgs']]]]:
+        """
+        Per-group quota limits.
+        """
+        return pulumi.get(self, "group_limits")
+
+    @group_limits.setter
+    def group_limits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigGroupLimitArgs']]]]):
+        pulumi.set(self, "group_limits", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userLimits")
+    def user_limits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigUserLimitArgs']]]]:
+        """
+        Per-user quota limits.
+        """
+        return pulumi.get(self, "user_limits")
+
+    @user_limits.setter
+    def user_limits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NfsQuotaUserGroupConfigUserLimitArgs']]]]):
+        pulumi.set(self, "user_limits", value)
+
+
+class NfsQuotaUserGroupConfigDefaultGroupLimitArgsDict(TypedDict):
+    max_capacity_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum capacity in bytes allowed by this limit.
+    """
+    max_file_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of files allowed by this limit.
+    """
+
+@pulumi.input_type
+class NfsQuotaUserGroupConfigDefaultGroupLimitArgs:
+    def __init__(__self__, *,
+                 max_capacity_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_file_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_capacity_bytes: The maximum capacity in bytes allowed by this limit.
+        :param pulumi.Input[_builtins.int] max_file_count: The maximum number of files allowed by this limit.
+        """
+        if max_capacity_bytes is not None:
+            pulumi.set(__self__, "max_capacity_bytes", max_capacity_bytes)
+        if max_file_count is not None:
+            pulumi.set(__self__, "max_file_count", max_file_count)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCapacityBytes")
+    def max_capacity_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum capacity in bytes allowed by this limit.
+        """
+        return pulumi.get(self, "max_capacity_bytes")
+
+    @max_capacity_bytes.setter
+    def max_capacity_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_capacity_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxFileCount")
+    def max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of files allowed by this limit.
+        """
+        return pulumi.get(self, "max_file_count")
+
+    @max_file_count.setter
+    def max_file_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_file_count", value)
+
+
+class NfsQuotaUserGroupConfigDefaultUserLimitArgsDict(TypedDict):
+    max_capacity_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum capacity in bytes allowed by this limit.
+    """
+    max_file_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of files allowed by this limit.
+    """
+
+@pulumi.input_type
+class NfsQuotaUserGroupConfigDefaultUserLimitArgs:
+    def __init__(__self__, *,
+                 max_capacity_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_file_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_capacity_bytes: The maximum capacity in bytes allowed by this limit.
+        :param pulumi.Input[_builtins.int] max_file_count: The maximum number of files allowed by this limit.
+        """
+        if max_capacity_bytes is not None:
+            pulumi.set(__self__, "max_capacity_bytes", max_capacity_bytes)
+        if max_file_count is not None:
+            pulumi.set(__self__, "max_file_count", max_file_count)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCapacityBytes")
+    def max_capacity_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum capacity in bytes allowed by this limit.
+        """
+        return pulumi.get(self, "max_capacity_bytes")
+
+    @max_capacity_bytes.setter
+    def max_capacity_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_capacity_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxFileCount")
+    def max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of files allowed by this limit.
+        """
+        return pulumi.get(self, "max_file_count")
+
+    @max_file_count.setter
+    def max_file_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_file_count", value)
+
+
+class NfsQuotaUserGroupConfigGroupLimitArgsDict(TypedDict):
+    identifier: pulumi.Input[_builtins.str]
+    """
+    The user or group identifier value.
+    """
+    identifier_type: pulumi.Input[_builtins.str]
+    """
+    The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+    """
+    max_capacity_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum capacity in bytes allowed for this identifier.
+    """
+    max_file_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of files allowed for this identifier.
+    """
+
+@pulumi.input_type
+class NfsQuotaUserGroupConfigGroupLimitArgs:
+    def __init__(__self__, *,
+                 identifier: pulumi.Input[_builtins.str],
+                 identifier_type: pulumi.Input[_builtins.str],
+                 max_capacity_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_file_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] identifier: The user or group identifier value.
+        :param pulumi.Input[_builtins.str] identifier_type: The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+        :param pulumi.Input[_builtins.int] max_capacity_bytes: The maximum capacity in bytes allowed for this identifier.
+        :param pulumi.Input[_builtins.int] max_file_count: The maximum number of files allowed for this identifier.
+        """
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "identifier_type", identifier_type)
+        if max_capacity_bytes is not None:
+            pulumi.set(__self__, "max_capacity_bytes", max_capacity_bytes)
+        if max_file_count is not None:
+            pulumi.set(__self__, "max_file_count", max_file_count)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> pulumi.Input[_builtins.str]:
+        """
+        The user or group identifier value.
+        """
+        return pulumi.get(self, "identifier")
+
+    @identifier.setter
+    def identifier(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identifierType")
+    def identifier_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+        """
+        return pulumi.get(self, "identifier_type")
+
+    @identifier_type.setter
+    def identifier_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identifier_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCapacityBytes")
+    def max_capacity_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum capacity in bytes allowed for this identifier.
+        """
+        return pulumi.get(self, "max_capacity_bytes")
+
+    @max_capacity_bytes.setter
+    def max_capacity_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_capacity_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxFileCount")
+    def max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of files allowed for this identifier.
+        """
+        return pulumi.get(self, "max_file_count")
+
+    @max_file_count.setter
+    def max_file_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_file_count", value)
+
+
+class NfsQuotaUserGroupConfigUserLimitArgsDict(TypedDict):
+    identifier: pulumi.Input[_builtins.str]
+    """
+    The user or group identifier value.
+    """
+    identifier_type: pulumi.Input[_builtins.str]
+    """
+    The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+    """
+    max_capacity_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum capacity in bytes allowed for this identifier.
+    """
+    max_file_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of files allowed for this identifier.
+    """
+
+@pulumi.input_type
+class NfsQuotaUserGroupConfigUserLimitArgs:
+    def __init__(__self__, *,
+                 identifier: pulumi.Input[_builtins.str],
+                 identifier_type: pulumi.Input[_builtins.str],
+                 max_capacity_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_file_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] identifier: The user or group identifier value.
+        :param pulumi.Input[_builtins.str] identifier_type: The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+        :param pulumi.Input[_builtins.int] max_capacity_bytes: The maximum capacity in bytes allowed for this identifier.
+        :param pulumi.Input[_builtins.int] max_file_count: The maximum number of files allowed for this identifier.
+        """
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "identifier_type", identifier_type)
+        if max_capacity_bytes is not None:
+            pulumi.set(__self__, "max_capacity_bytes", max_capacity_bytes)
+        if max_file_count is not None:
+            pulumi.set(__self__, "max_file_count", max_file_count)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> pulumi.Input[_builtins.str]:
+        """
+        The user or group identifier value.
+        """
+        return pulumi.get(self, "identifier")
+
+    @identifier.setter
+    def identifier(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identifierType")
+    def identifier_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+        """
+        return pulumi.get(self, "identifier_type")
+
+    @identifier_type.setter
+    def identifier_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identifier_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCapacityBytes")
+    def max_capacity_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum capacity in bytes allowed for this identifier.
+        """
+        return pulumi.get(self, "max_capacity_bytes")
+
+    @max_capacity_bytes.setter
+    def max_capacity_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_capacity_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxFileCount")
+    def max_file_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of files allowed for this identifier.
+        """
+        return pulumi.get(self, "max_file_count")
+
+    @max_file_count.setter
+    def max_file_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_file_count", value)
+
+
+class NfsSpaceAccessPolicyVpcArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.int]
+    """
+    The ID of the VPC.
+    """
+    subnets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
+    """
+    The IDs of the subnets within the VPC to permit. When unset, all subnets in the VPC are permitted.
+    """
+
+@pulumi.input_type
+class NfsSpaceAccessPolicyVpcArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.int],
+                 subnets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None):
+        """
+        :param pulumi.Input[_builtins.int] id: The ID of the VPC.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] subnets: The IDs of the subnets within the VPC to permit. When unset, all subnets in the VPC are permitted.
+        """
+        pulumi.set(__self__, "id", id)
+        if subnets is not None:
+            pulumi.set(__self__, "subnets", subnets)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.int]:
+        """
+        The ID of the VPC.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def subnets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        The IDs of the subnets within the VPC to permit. When unset, all subnets in the VPC are permitted.
+        """
+        return pulumi.get(self, "subnets")
+
+    @subnets.setter
+    def subnets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "subnets", value)
+
+
+class NfsSpaceAccessPolicyVpcAclArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the subnet.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the subnet.
+    """
+    range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resolved CIDR range of the subnet.
+    """
+    subnets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NfsSpaceAccessPolicyVpcAclSubnetArgsDict']]]]]
+    """
+    (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The relative URL of the subnet.
+    """
+
+@pulumi.input_type
+class NfsSpaceAccessPolicyVpcAclArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 range: pulumi.Input[Optional[_builtins.str]] = None,
+                 subnets: pulumi.Input[Optional[Sequence[pulumi.Input['NfsSpaceAccessPolicyVpcAclSubnetArgs']]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] id: The ID of the subnet.
+        :param pulumi.Input[_builtins.str] label: The label of the subnet.
+        :param pulumi.Input[_builtins.str] range: The resolved CIDR range of the subnet.
+        :param pulumi.Input[Sequence[pulumi.Input['NfsSpaceAccessPolicyVpcAclSubnetArgs']]] subnets: (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+        :param pulumi.Input[_builtins.str] url: The relative URL of the subnet.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if range is not None:
+            pulumi.set(__self__, "range", range)
+        if subnets is not None:
+            pulumi.set(__self__, "subnets", subnets)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the subnet.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the subnet.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resolved CIDR range of the subnet.
+        """
+        return pulumi.get(self, "range")
+
+    @range.setter
+    def range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "range", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def subnets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NfsSpaceAccessPolicyVpcAclSubnetArgs']]]]:
+        """
+        (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+        """
+        return pulumi.get(self, "subnets")
+
+    @subnets.setter
+    def subnets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NfsSpaceAccessPolicyVpcAclSubnetArgs']]]]):
+        pulumi.set(self, "subnets", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The relative URL of the subnet.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+
+class NfsSpaceAccessPolicyVpcAclSubnetArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the subnet.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the subnet.
+    """
+    range: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resolved CIDR range of the subnet.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The relative URL of the subnet.
+    """
+
+@pulumi.input_type
+class NfsSpaceAccessPolicyVpcAclSubnetArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 range: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] id: The ID of the subnet.
+        :param pulumi.Input[_builtins.str] label: The label of the subnet.
+        :param pulumi.Input[_builtins.str] range: The resolved CIDR range of the subnet.
+        :param pulumi.Input[_builtins.str] url: The relative URL of the subnet.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if range is not None:
+            pulumi.set(__self__, "range", range)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the subnet.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the subnet.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resolved CIDR range of the subnet.
+        """
+        return pulumi.get(self, "range")
+
+    @range.setter
+    def range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "range", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The relative URL of the subnet.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
 
 
 class NodeBalancerConfigNodeStatusArgsDict(TypedDict):
@@ -14283,9 +15822,9 @@ class ObjectStorageBucketLifecycleRuleArgsDict(TypedDict):
     """
     Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.
 
-    * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule.0.expiration.0.date`).
+    * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule[0].expiration[0].date`).
 
-    * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule.0.noncurrent_version_expiration.0.days`).
+    * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule[0].noncurrent_version_expiration[0].days`).
     """
     expiration: NotRequired[pulumi.Input[Optional['ObjectStorageBucketLifecycleRuleExpirationArgsDict']]]
     """
@@ -14317,9 +15856,9 @@ class ObjectStorageBucketLifecycleRuleArgs:
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the lifecycle rule is active.
         :param pulumi.Input[_builtins.int] abort_incomplete_multipart_upload_days: Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.
                
-               * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule.0.expiration.0.date`).
+               * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule[0].expiration[0].date`).
                
-               * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule.0.noncurrent_version_expiration.0.days`).
+               * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule[0].noncurrent_version_expiration[0].days`).
         :param pulumi.Input['ObjectStorageBucketLifecycleRuleExpirationArgs'] expiration: Specifies a period in the object's expire.
         :param pulumi.Input[_builtins.str] id: The unique identifier for the rule.
         :param pulumi.Input['ObjectStorageBucketLifecycleRuleNoncurrentVersionExpirationArgs'] noncurrent_version_expiration: Specifies when non-current object versions expire.
@@ -14355,9 +15894,9 @@ class ObjectStorageBucketLifecycleRuleArgs:
         """
         Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.
 
-        * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule.0.expiration.0.date`).
+        * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule[0].expiration[0].date`).
 
-        * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule.0.noncurrent_version_expiration.0.days`).
+        * `noncurrent_version_expiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule[0].noncurrent_version_expiration[0].days`).
         """
         return pulumi.get(self, "abort_incomplete_multipart_upload_days")
 
@@ -16277,7 +17816,7 @@ class VpcSubnetArgs:
 class VpcSubnetDatabaseArgsDict(TypedDict):
     id: pulumi.Input[_builtins.int]
     """
-    ID of a NodeBalancer assigned to the VPC Subnet.
+    The ID of the assigned NAT Gateway.
     """
     ipv4_range: pulumi.Input[_builtins.str]
     """
@@ -16285,7 +17824,7 @@ class VpcSubnetDatabaseArgsDict(TypedDict):
     """
     ipv6_ranges: pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseIpv6RangeArgsDict']]]
     """
-    (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+    (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
     """
 
 @pulumi.input_type
@@ -16295,9 +17834,9 @@ class VpcSubnetDatabaseArgs:
                  ipv4_range: pulumi.Input[_builtins.str],
                  ipv6_ranges: pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseIpv6RangeArgs']]]):
         """
-        :param pulumi.Input[_builtins.int] id: ID of a NodeBalancer assigned to the VPC Subnet.
+        :param pulumi.Input[_builtins.int] id: The ID of the assigned NAT Gateway.
         :param pulumi.Input[_builtins.str] ipv4_range: IPv4 range assigned to the NodeBalancer.
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseIpv6RangeArgs']]] ipv6_ranges: (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseIpv6RangeArgs']]] ipv6_ranges: (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ipv4_range", ipv4_range)
@@ -16307,7 +17846,7 @@ class VpcSubnetDatabaseArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[_builtins.int]:
         """
-        ID of a NodeBalancer assigned to the VPC Subnet.
+        The ID of the assigned NAT Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -16331,7 +17870,7 @@ class VpcSubnetDatabaseArgs:
     @pulumi.getter(name="ipv6Ranges")
     def ipv6_ranges(self) -> pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseIpv6RangeArgs']]]:
         """
-        (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         """
         return pulumi.get(self, "ipv6_ranges")
 
@@ -16420,11 +17959,11 @@ class VpcSubnetIpv6Args:
 class VpcSubnetLinodeArgsDict(TypedDict):
     id: pulumi.Input[_builtins.int]
     """
-    ID of a NodeBalancer assigned to the VPC Subnet.
+    The ID of the assigned NAT Gateway.
     """
     interfaces: pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeInterfaceArgsDict']]]
     """
-    (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+    (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
     """
 
 @pulumi.input_type
@@ -16433,8 +17972,8 @@ class VpcSubnetLinodeArgs:
                  id: pulumi.Input[_builtins.int],
                  interfaces: pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeInterfaceArgs']]]):
         """
-        :param pulumi.Input[_builtins.int] id: ID of a NodeBalancer assigned to the VPC Subnet.
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeInterfaceArgs']]] interfaces: (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+        :param pulumi.Input[_builtins.int] id: The ID of the assigned NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeInterfaceArgs']]] interfaces: (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "interfaces", interfaces)
@@ -16443,7 +17982,7 @@ class VpcSubnetLinodeArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[_builtins.int]:
         """
-        ID of a NodeBalancer assigned to the VPC Subnet.
+        The ID of the assigned NAT Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -16455,7 +17994,7 @@ class VpcSubnetLinodeArgs:
     @pulumi.getter
     def interfaces(self) -> pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeInterfaceArgs']]]:
         """
-        (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+        (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
         """
         return pulumi.get(self, "interfaces")
 
@@ -16475,7 +18014,7 @@ class VpcSubnetLinodeInterfaceArgsDict(TypedDict):
     """
     id: pulumi.Input[_builtins.int]
     """
-    ID of a NodeBalancer assigned to the VPC Subnet.
+    The ID of the assigned NAT Gateway.
     """
 
 @pulumi.input_type
@@ -16487,7 +18026,7 @@ class VpcSubnetLinodeInterfaceArgs:
         """
         :param pulumi.Input[_builtins.bool] active: Whether the Interface is actively in use.
         :param pulumi.Input[_builtins.int] config_id: ID of Linode Config that the interface is associated with. `null` for a Linode Interface.
-        :param pulumi.Input[_builtins.int] id: ID of a NodeBalancer assigned to the VPC Subnet.
+        :param pulumi.Input[_builtins.int] id: The ID of the assigned NAT Gateway.
         """
         pulumi.set(__self__, "active", active)
         pulumi.set(__self__, "config_id", config_id)
@@ -16521,7 +18060,7 @@ class VpcSubnetLinodeInterfaceArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[_builtins.int]:
         """
-        ID of a NodeBalancer assigned to the VPC Subnet.
+        The ID of the assigned NAT Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -16530,10 +18069,237 @@ class VpcSubnetLinodeInterfaceArgs:
         pulumi.set(self, "id", value)
 
 
+class VpcSubnetNatgatewayDetailsArgsDict(TypedDict):
+    addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Read-Only List) The addresses of the assigned NAT Gateway.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The ID of the assigned NAT Gateway.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The label of the VPC. Only contains ASCII letters, digits and dashes.
+    """
+    portset_assignments: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of portset assignments on the assigned NAT Gateway.
+    """
+    portset_capacity: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The total portset capacity of the assigned NAT Gateway.
+    """
+    portsets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetArgsDict']]]]]
+    """
+    (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway_details.portsets.0.address`).
+    """
+
+@pulumi.input_type
+class VpcSubnetNatgatewayDetailsArgs:
+    def __init__(__self__, *,
+                 addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 id: pulumi.Input[Optional[_builtins.int]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 portset_assignments: pulumi.Input[Optional[_builtins.int]] = None,
+                 portset_capacity: pulumi.Input[Optional[_builtins.int]] = None,
+                 portsets: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: (Read-Only List) The addresses of the assigned NAT Gateway.
+        :param pulumi.Input[_builtins.int] id: The ID of the assigned NAT Gateway.
+        :param pulumi.Input[_builtins.str] label: The label of the VPC. Only contains ASCII letters, digits and dashes.
+        :param pulumi.Input[_builtins.int] portset_assignments: The number of portset assignments on the assigned NAT Gateway.
+        :param pulumi.Input[_builtins.int] portset_capacity: The total portset capacity of the assigned NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetArgs']]] portsets: (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway_details.portsets.0.address`).
+        """
+        if addresses is not None:
+            pulumi.set(__self__, "addresses", addresses)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if portset_assignments is not None:
+            pulumi.set(__self__, "portset_assignments", portset_assignments)
+        if portset_capacity is not None:
+            pulumi.set(__self__, "portset_capacity", portset_capacity)
+        if portsets is not None:
+            pulumi.set(__self__, "portsets", portsets)
+
+    @_builtins.property
+    @pulumi.getter
+    def addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Read-Only List) The addresses of the assigned NAT Gateway.
+        """
+        return pulumi.get(self, "addresses")
+
+    @addresses.setter
+    def addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "addresses", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the assigned NAT Gateway.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The label of the VPC. Only contains ASCII letters, digits and dashes.
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portsetAssignments")
+    def portset_assignments(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of portset assignments on the assigned NAT Gateway.
+        """
+        return pulumi.get(self, "portset_assignments")
+
+    @portset_assignments.setter
+    def portset_assignments(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "portset_assignments", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portsetCapacity")
+    def portset_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The total portset capacity of the assigned NAT Gateway.
+        """
+        return pulumi.get(self, "portset_capacity")
+
+    @portset_capacity.setter
+    def portset_capacity(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "portset_capacity", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def portsets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetArgs']]]]:
+        """
+        (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway_details.portsets.0.address`).
+        """
+        return pulumi.get(self, "portsets")
+
+    @portsets.setter
+    def portsets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetArgs']]]]):
+        pulumi.set(self, "portsets", value)
+
+
+class VpcSubnetNatgatewayDetailsPortsetArgsDict(TypedDict):
+    address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The address of the portset.
+    """
+    ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetPortArgsDict']]]]]
+    """
+    (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+    """
+
+@pulumi.input_type
+class VpcSubnetNatgatewayDetailsPortsetArgs:
+    def __init__(__self__, *,
+                 address: pulumi.Input[Optional[_builtins.str]] = None,
+                 ports: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetPortArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] address: The address of the portset.
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetPortArgs']]] ports: (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+        """
+        if address is not None:
+            pulumi.set(__self__, "address", address)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The address of the portset.
+        """
+        return pulumi.get(self, "address")
+
+    @address.setter
+    def address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetPortArgs']]]]:
+        """
+        (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+        """
+        return pulumi.get(self, "ports")
+
+    @ports.setter
+    def ports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNatgatewayDetailsPortsetPortArgs']]]]):
+        pulumi.set(self, "ports", value)
+
+
+class VpcSubnetNatgatewayDetailsPortsetPortArgsDict(TypedDict):
+    end: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The last port in the range.
+    """
+    start: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The first port in the range.
+    """
+
+@pulumi.input_type
+class VpcSubnetNatgatewayDetailsPortsetPortArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[Optional[_builtins.int]] = None,
+                 start: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] end: The last port in the range.
+        :param pulumi.Input[_builtins.int] start: The first port in the range.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The last port in the range.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The first port in the range.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "start", value)
+
+
 class VpcSubnetNodebalancerArgsDict(TypedDict):
     id: pulumi.Input[_builtins.int]
     """
-    ID of a NodeBalancer assigned to the VPC Subnet.
+    The ID of the assigned NAT Gateway.
     """
     ipv4_range: pulumi.Input[_builtins.str]
     """
@@ -16541,7 +18307,7 @@ class VpcSubnetNodebalancerArgsDict(TypedDict):
     """
     ipv6_ranges: pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerIpv6RangeArgsDict']]]
     """
-    (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+    (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
     """
 
 @pulumi.input_type
@@ -16551,9 +18317,9 @@ class VpcSubnetNodebalancerArgs:
                  ipv4_range: pulumi.Input[_builtins.str],
                  ipv6_ranges: pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerIpv6RangeArgs']]]):
         """
-        :param pulumi.Input[_builtins.int] id: ID of a NodeBalancer assigned to the VPC Subnet.
+        :param pulumi.Input[_builtins.int] id: The ID of the assigned NAT Gateway.
         :param pulumi.Input[_builtins.str] ipv4_range: IPv4 range assigned to the NodeBalancer.
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerIpv6RangeArgs']]] ipv6_ranges: (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerIpv6RangeArgs']]] ipv6_ranges: (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ipv4_range", ipv4_range)
@@ -16563,7 +18329,7 @@ class VpcSubnetNodebalancerArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[_builtins.int]:
         """
-        ID of a NodeBalancer assigned to the VPC Subnet.
+        The ID of the assigned NAT Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -16587,7 +18353,7 @@ class VpcSubnetNodebalancerArgs:
     @pulumi.getter(name="ipv6Ranges")
     def ipv6_ranges(self) -> pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerIpv6RangeArgs']]]:
         """
-        (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         """
         return pulumi.get(self, "ipv6_ranges")
 
@@ -18999,6 +20765,207 @@ class GetMonitorLogsStreamsFilterArgs:
         pulumi.set(self, "match_by", value)
 
 
+class GetNatgatewayAddressesFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    A list of values for the filter to allow. These values should all be in string form.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+    """
+
+@pulumi.input_type
+class GetNatgatewayAddressesFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        A list of values for the filter to allow. These values should all be in string form.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
+class GetNatgatewayTypesFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    A list of values for the filter to allow. These values should all be in string form.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+    """
+
+@pulumi.input_type
+class GetNatgatewayTypesFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        A list of values for the filter to allow. These values should all be in string form.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
+class GetNatgatewaysFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    A list of values for the filter to allow. These values should all be in string form.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+    """
+
+@pulumi.input_type
+class GetNatgatewaysFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        A list of values for the filter to allow. These values should all be in string form.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
 class GetNbTypesFilterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -19192,6 +21159,207 @@ class GetNetworkingIpsFilterArgs:
     def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
+class GetNfsFilesystemsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the attribute to filter on.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The value(s) to be used in the filter.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of comparison to use for this filter.
+    """
+
+@pulumi.input_type
+class GetNfsFilesystemsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the attribute to filter on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to be used in the filter.
+        :param pulumi.Input[_builtins.str] match_by: The type of comparison to use for this filter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the attribute to filter on.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The value(s) to be used in the filter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of comparison to use for this filter.
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
+class GetNfsQuotasFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the attribute to filter on.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The value(s) to be used in the filter.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of comparison to use for this filter.
+    """
+
+@pulumi.input_type
+class GetNfsQuotasFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the attribute to filter on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to be used in the filter.
+        :param pulumi.Input[_builtins.str] match_by: The type of comparison to use for this filter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the attribute to filter on.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The value(s) to be used in the filter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of comparison to use for this filter.
+        """
+        return pulumi.get(self, "match_by")
+
+    @match_by.setter
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_by", value)
+
+
+class GetNfsSpacesFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the attribute to filter on.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The value(s) to be used in the filter.
+    """
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of comparison to use for this filter.
+    """
+
+@pulumi.input_type
+class GetNfsSpacesFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the attribute to filter on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to be used in the filter.
+        :param pulumi.Input[_builtins.str] match_by: The type of comparison to use for this filter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if match_by is not None:
+            pulumi.set(__self__, "match_by", match_by)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the attribute to filter on.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The value(s) to be used in the filter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchBy")
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of comparison to use for this filter.
         """
         return pulumi.get(self, "match_by")
 

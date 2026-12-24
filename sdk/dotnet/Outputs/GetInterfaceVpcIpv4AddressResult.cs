@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcIpv4AddressResult
     {
         /// <summary>
-        /// The VPC IPv4 address.
+        /// The IPv4 address on the RDMA VPC interface.
         /// </summary>
         public readonly string Address;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Nat11Address;
         /// <summary>
-        /// Whether this is the primary VPC IPv4 address.
+        /// Whether this is the primary IPv4 address.
         /// </summary>
         public readonly bool Primary;
 

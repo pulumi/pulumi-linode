@@ -66,6 +66,8 @@ type AccountSettings struct {
 	NetworkHelper pulumi.BoolOutput `pulumi:"networkHelper"`
 	// A string describing the status of this account's Object Storage service enrollment.
 	ObjectStorage pulumi.StringOutput `pulumi:"objectStorage"`
+	// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+	TfaEnforced pulumi.BoolOutput `pulumi:"tfaEnforced"`
 }
 
 // NewAccountSettings registers a new resource with the given unique name, arguments, and options.
@@ -112,6 +114,8 @@ type accountSettingsState struct {
 	NetworkHelper *bool `pulumi:"networkHelper"`
 	// A string describing the status of this account's Object Storage service enrollment.
 	ObjectStorage *string `pulumi:"objectStorage"`
+	// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+	TfaEnforced *bool `pulumi:"tfaEnforced"`
 }
 
 type AccountSettingsState struct {
@@ -129,6 +133,8 @@ type AccountSettingsState struct {
 	NetworkHelper pulumi.BoolPtrInput
 	// A string describing the status of this account's Object Storage service enrollment.
 	ObjectStorage pulumi.StringPtrInput
+	// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+	TfaEnforced pulumi.BoolPtrInput
 }
 
 func (AccountSettingsState) ElementType() reflect.Type {
@@ -150,6 +156,8 @@ type accountSettingsArgs struct {
 	MaintenancePolicy *string `pulumi:"maintenancePolicy"`
 	// Enables network helper across all users by default for new Linodes and Linode Configs.
 	NetworkHelper *bool `pulumi:"networkHelper"`
+	// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+	TfaEnforced *bool `pulumi:"tfaEnforced"`
 }
 
 // The set of arguments for constructing a AccountSettings resource.
@@ -162,6 +170,8 @@ type AccountSettingsArgs struct {
 	MaintenancePolicy pulumi.StringPtrInput
 	// Enables network helper across all users by default for new Linodes and Linode Configs.
 	NetworkHelper pulumi.BoolPtrInput
+	// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+	TfaEnforced pulumi.BoolPtrInput
 }
 
 func (AccountSettingsArgs) ElementType() reflect.Type {
@@ -284,6 +294,11 @@ func (o AccountSettingsOutput) NetworkHelper() pulumi.BoolOutput {
 // A string describing the status of this account's Object Storage service enrollment.
 func (o AccountSettingsOutput) ObjectStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountSettings) pulumi.StringOutput { return v.ObjectStorage }).(pulumi.StringOutput)
+}
+
+// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+func (o AccountSettingsOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AccountSettings) pulumi.BoolOutput { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 type AccountSettingsArrayOutput struct{ *pulumi.OutputState }

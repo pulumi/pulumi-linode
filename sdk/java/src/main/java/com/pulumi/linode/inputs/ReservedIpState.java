@@ -36,14 +36,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      * 
      */
     @Import(name="assignedEntities")
     private @Nullable Output<List<ReservedIpAssignedEntityArgs>> assignedEntities;
 
     /**
-     * @return (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * @return (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      * 
      */
     public Optional<Output<List<ReservedIpAssignedEntityArgs>>> assignedEntities() {
@@ -201,14 +201,14 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     @Import(name="vpcNat11s")
     private @Nullable Output<List<ReservedIpVpcNat11Args>> vpcNat11s;
 
     /**
-     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     public Optional<Output<List<ReservedIpVpcNat11Args>>> vpcNat11s() {
@@ -273,7 +273,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+         * @param assignedEntities (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
          * 
          * @return builder
          * 
@@ -524,7 +524,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 
@@ -535,7 +535,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 
@@ -545,7 +545,7 @@ public final class ReservedIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 

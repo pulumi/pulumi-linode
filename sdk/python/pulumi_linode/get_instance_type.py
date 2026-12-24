@@ -77,7 +77,7 @@ class GetInstanceTypeResult:
     @pulumi.getter
     def addons(self) -> Sequence['outputs.GetInstanceTypeAddonResult']:
         """
-        (Read-Only Object List) Add-ons available for this Linode Type. Referenced with an index (e.g. `addons.0.backups`).
+        (Read-Only Object List) Add-ons available for this Linode Type. Referenced with an index (e.g. `addons[0].backups`).
         """
         return pulumi.get(self, "addons")
 
@@ -133,7 +133,7 @@ class GetInstanceTypeResult:
     @pulumi.getter
     def prices(self) -> Sequence['outputs.GetInstanceTypePriceResult']:
         """
-        (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price.0.hourly`).
+        (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
         """
         return pulumi.get(self, "prices")
 
@@ -141,7 +141,7 @@ class GetInstanceTypeResult:
     @pulumi.getter(name="regionPrices")
     def region_prices(self) -> Sequence['outputs.GetInstanceTypeRegionPriceResult']:
         """
-        (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+        (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
         """
         return pulumi.get(self, "region_prices")
 

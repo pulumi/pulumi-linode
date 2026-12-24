@@ -59,7 +59,9 @@ namespace Pulumi.Linode
         /// 
         /// * `TfaEnabled`
         /// 
-        /// * `VerfiedPhoneNumber`
+        /// * `TfaEnforced`
+        /// 
+        /// * `VerifiedPhoneNumber`
         /// </summary>
         public static Task<GetUsersResult> InvokeAsync(GetUsersArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUsersResult>("linode:index/getUsers:getUsers", args ?? new GetUsersArgs(), options.WithDefaults());
@@ -112,7 +114,9 @@ namespace Pulumi.Linode
         /// 
         /// * `TfaEnabled`
         /// 
-        /// * `VerfiedPhoneNumber`
+        /// * `TfaEnforced`
+        /// 
+        /// * `VerifiedPhoneNumber`
         /// </summary>
         public static Output<GetUsersResult> Invoke(GetUsersInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetUsersResult>("linode:index/getUsers:getUsers", args ?? new GetUsersInvokeArgs(), options.WithDefaults());
@@ -165,7 +169,9 @@ namespace Pulumi.Linode
         /// 
         /// * `TfaEnabled`
         /// 
-        /// * `VerfiedPhoneNumber`
+        /// * `TfaEnforced`
+        /// 
+        /// * `VerifiedPhoneNumber`
         /// </summary>
         public static Output<GetUsersResult> Invoke(GetUsersInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetUsersResult>("linode:index/getUsers:getUsers", args ?? new GetUsersInvokeArgs(), options.WithDefaults());

@@ -23,19 +23,23 @@ class ObjectStorageKeyArgs:
     def __init__(__self__, *,
                  label: pulumi.Input[_builtins.str],
                  bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input['ObjectStorageKeyBucketAccessArgs']]]] = None,
+                 key_class: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a ObjectStorageKey resource.
 
         :param pulumi.Input[_builtins.str] label: The label given to this key. For display purposes only.
         :param pulumi.Input[Sequence[pulumi.Input['ObjectStorageKeyBucketAccessArgs']]] bucket_accesses: Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
+        :param pulumi.Input[_builtins.str] key_class: The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
                
                ***
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
         """
         pulumi.set(__self__, "label", label)
         if bucket_accesses is not None:
             pulumi.set(__self__, "bucket_accesses", bucket_accesses)
+        if key_class is not None:
+            pulumi.set(__self__, "key_class", key_class)
         if regions is not None:
             pulumi.set(__self__, "regions", regions)
 
@@ -64,12 +68,24 @@ class ObjectStorageKeyArgs:
         pulumi.set(self, "bucket_accesses", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyClass")
+    def key_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
+
+        ***
+        """
+        return pulumi.get(self, "key_class")
+
+    @key_class.setter
+    def key_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_class", value)
+
+    @_builtins.property
     @pulumi.getter
     def regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of regions where the key will grant access to create buckets.
-
-        ***
         """
         return pulumi.get(self, "regions")
 
@@ -83,6 +99,7 @@ class _ObjectStorageKeyState:
     def __init__(__self__, *,
                  access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input['ObjectStorageKeyBucketAccessArgs']]]] = None,
+                 key_class: pulumi.Input[Optional[_builtins.str]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
                  limited: pulumi.Input[Optional[_builtins.bool]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -93,11 +110,12 @@ class _ObjectStorageKeyState:
 
         :param pulumi.Input[_builtins.str] access_key: This keypair's access key. This is not secret.
         :param pulumi.Input[Sequence[pulumi.Input['ObjectStorageKeyBucketAccessArgs']]] bucket_accesses: Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+        :param pulumi.Input[_builtins.str] key_class: The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
+               
+               ***
         :param pulumi.Input[_builtins.str] label: The label given to this key. For display purposes only.
         :param pulumi.Input[_builtins.bool] limited: Whether or not this key is a limited access key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
-               
-               ***
         :param pulumi.Input[Sequence[pulumi.Input['ObjectStorageKeyRegionsDetailArgs']]] regions_details: (Read-Only Object Set) A set of objects containing the detailed info of the regions where this key can access. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.str] secret_key: This keypair's secret key.
         """
@@ -105,6 +123,8 @@ class _ObjectStorageKeyState:
             pulumi.set(__self__, "access_key", access_key)
         if bucket_accesses is not None:
             pulumi.set(__self__, "bucket_accesses", bucket_accesses)
+        if key_class is not None:
+            pulumi.set(__self__, "key_class", key_class)
         if label is not None:
             pulumi.set(__self__, "label", label)
         if limited is not None:
@@ -141,6 +161,20 @@ class _ObjectStorageKeyState:
         pulumi.set(self, "bucket_accesses", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyClass")
+    def key_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
+
+        ***
+        """
+        return pulumi.get(self, "key_class")
+
+    @key_class.setter
+    def key_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_class", value)
+
+    @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -169,8 +203,6 @@ class _ObjectStorageKeyState:
     def regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of regions where the key will grant access to create buckets.
-
-        ***
         """
         return pulumi.get(self, "regions")
 
@@ -210,6 +242,7 @@ class ObjectStorageKey(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]]] = None,
+                 key_class: pulumi.Input[Optional[_builtins.str]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -269,10 +302,11 @@ class ObjectStorageKey(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]] bucket_accesses: Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
-        :param pulumi.Input[_builtins.str] label: The label given to this key. For display purposes only.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
+        :param pulumi.Input[_builtins.str] key_class: The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
                
                ***
+        :param pulumi.Input[_builtins.str] label: The label given to this key. For display purposes only.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
         """
         ...
     @overload
@@ -349,6 +383,7 @@ class ObjectStorageKey(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]]] = None,
+                 key_class: pulumi.Input[Optional[_builtins.str]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
@@ -361,6 +396,7 @@ class ObjectStorageKey(pulumi.CustomResource):
             __props__ = ObjectStorageKeyArgs.__new__(ObjectStorageKeyArgs)
 
             __props__.__dict__["bucket_accesses"] = bucket_accesses
+            __props__.__dict__["key_class"] = key_class
             if label is None and not opts.urn:
                 raise TypeError("Missing required property 'label'")
             __props__.__dict__["label"] = label
@@ -383,6 +419,7 @@ class ObjectStorageKey(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             access_key: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]]] = None,
+            key_class: pulumi.Input[Optional[_builtins.str]] = None,
             label: pulumi.Input[Optional[_builtins.str]] = None,
             limited: pulumi.Input[Optional[_builtins.bool]] = None,
             regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -397,11 +434,12 @@ class ObjectStorageKey(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_key: This keypair's access key. This is not secret.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]] bucket_accesses: Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+        :param pulumi.Input[_builtins.str] key_class: The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
+               
+               ***
         :param pulumi.Input[_builtins.str] label: The label given to this key. For display purposes only.
         :param pulumi.Input[_builtins.bool] limited: Whether or not this key is a limited access key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: A set of regions where the key will grant access to create buckets.
-               
-               ***
         :param pulumi.Input[Sequence[pulumi.Input[Union['ObjectStorageKeyRegionsDetailArgs', 'ObjectStorageKeyRegionsDetailArgsDict', 'outputs.ObjectStorageKeyRegionsDetail']]]] regions_details: (Read-Only Object Set) A set of objects containing the detailed info of the regions where this key can access. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.str] secret_key: This keypair's secret key.
         """
@@ -411,6 +449,7 @@ class ObjectStorageKey(pulumi.CustomResource):
 
         __props__.__dict__["access_key"] = access_key
         __props__.__dict__["bucket_accesses"] = bucket_accesses
+        __props__.__dict__["key_class"] = key_class
         __props__.__dict__["label"] = label
         __props__.__dict__["limited"] = limited
         __props__.__dict__["regions"] = regions
@@ -423,6 +462,7 @@ class ObjectStorageKey(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             access_key: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ObjectStorageKeyBucketAccessArgs', 'ObjectStorageKeyBucketAccessArgsDict', 'outputs.ObjectStorageKeyBucketAccess']]]]] = None,
+            key_class: pulumi.Input[Optional[_builtins.str]] = None,
             label: pulumi.Input[Optional[_builtins.str]] = None,
             limited: pulumi.Input[Optional[_builtins.bool]] = None,
             regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -431,6 +471,7 @@ class ObjectStorageKey(pulumi.CustomResource):
         __props__: dict = {}
         __props__["accessKey"] = access_key
         __props__["bucketAccesses"] = bucket_accesses
+        __props__["keyClass"] = key_class
         __props__["label"] = label
         __props__["limited"] = limited
         __props__["regions"] = regions
@@ -455,6 +496,16 @@ class ObjectStorageKey(pulumi.CustomResource):
         return pulumi.get(self, "bucket_accesses")
 
     @_builtins.property
+    @pulumi.getter(name="keyClass")
+    def key_class(self) -> pulumi.Output[_builtins.str]:
+        """
+        The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `key_class`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `key_class`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `key_class` forces the creation of a new Object Storage Key.*
+
+        ***
+        """
+        return pulumi.get(self, "key_class")
+
+    @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Output[_builtins.str]:
         """
@@ -475,8 +526,6 @@ class ObjectStorageKey(pulumi.CustomResource):
     def regions(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         A set of regions where the key will grant access to create buckets.
-
-        ***
         """
         return pulumi.get(self, "regions")
 

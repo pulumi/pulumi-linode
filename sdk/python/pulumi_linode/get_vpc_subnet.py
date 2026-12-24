@@ -27,7 +27,7 @@ class GetVpcSubnetResult:
     """
     A collection of values returned by getVpcSubnet.
     """
-    def __init__(__self__, created=None, databases=None, id=None, ipv4=None, ipv6s=None, label=None, linodes=None, nodebalancers=None, updated=None, vpc_id=None, vpc_type=None):
+    def __init__(__self__, created=None, databases=None, id=None, ipv4=None, ipv6s=None, label=None, linodes=None, natgateway=None, nodebalancers=None, updated=None, vpc_id=None, vpc_type=None):
         if created and not isinstance(created, str):
             raise TypeError("Expected argument 'created' to be a str")
         pulumi.set(__self__, "created", created)
@@ -49,6 +49,9 @@ class GetVpcSubnetResult:
         if linodes and not isinstance(linodes, list):
             raise TypeError("Expected argument 'linodes' to be a list")
         pulumi.set(__self__, "linodes", linodes)
+        if natgateway and not isinstance(natgateway, dict):
+            raise TypeError("Expected argument 'natgateway' to be a dict")
+        pulumi.set(__self__, "natgateway", natgateway)
         if nodebalancers and not isinstance(nodebalancers, list):
             raise TypeError("Expected argument 'nodebalancers' to be a list")
         pulumi.set(__self__, "nodebalancers", nodebalancers)
@@ -74,7 +77,7 @@ class GetVpcSubnetResult:
     @pulumi.getter
     def databases(self) -> Sequence['outputs.GetVpcSubnetDatabaseResult']:
         """
-        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         """
         return pulumi.get(self, "databases")
 
@@ -82,7 +85,7 @@ class GetVpcSubnetResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of a NodeBalancer assigned to the VPC Subnet.
+        The ID of the assigned NAT Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -103,7 +106,7 @@ class GetVpcSubnetResult:
     @pulumi.getter
     def label(self) -> _builtins.str:
         """
-        The label of the VPC subnet.
+        The label of the assigned NAT Gateway.
         """
         return pulumi.get(self, "label")
 
@@ -111,15 +114,23 @@ class GetVpcSubnetResult:
     @pulumi.getter
     def linodes(self) -> Sequence['outputs.GetVpcSubnetLinodeResult']:
         """
-        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         """
         return pulumi.get(self, "linodes")
 
     @_builtins.property
     @pulumi.getter
+    def natgateway(self) -> 'outputs.GetVpcSubnetNatgatewayResult':
+        """
+        (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        """
+        return pulumi.get(self, "natgateway")
+
+    @_builtins.property
+    @pulumi.getter
     def nodebalancers(self) -> Sequence['outputs.GetVpcSubnetNodebalancerResult']:
         """
-        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         """
         return pulumi.get(self, "nodebalancers")
 
@@ -158,6 +169,7 @@ class AwaitableGetVpcSubnetResult(GetVpcSubnetResult):
             ipv6s=self.ipv6s,
             label=self.label,
             linodes=self.linodes,
+            natgateway=self.natgateway,
             nodebalancers=self.nodebalancers,
             updated=self.updated,
             vpc_id=self.vpc_id,
@@ -210,6 +222,7 @@ def get_vpc_subnet(id: Optional[_builtins.str] = None,
         ipv6s=pulumi.get(__ret__, 'ipv6s'),
         label=pulumi.get(__ret__, 'label'),
         linodes=pulumi.get(__ret__, 'linodes'),
+        natgateway=pulumi.get(__ret__, 'natgateway'),
         nodebalancers=pulumi.get(__ret__, 'nodebalancers'),
         updated=pulumi.get(__ret__, 'updated'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'),
@@ -259,6 +272,7 @@ def get_vpc_subnet_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         ipv6s=pulumi.get(__response__, 'ipv6s'),
         label=pulumi.get(__response__, 'label'),
         linodes=pulumi.get(__response__, 'linodes'),
+        natgateway=pulumi.get(__response__, 'natgateway'),
         nodebalancers=pulumi.get(__response__, 'nodebalancers'),
         updated=pulumi.get(__response__, 'updated'),
         vpc_id=pulumi.get(__response__, 'vpc_id'),

@@ -108,6 +108,12 @@ export class ObjectStorageKey extends pulumi.CustomResource {
      */
     declare public readonly bucketAccesses: pulumi.Output<outputs.ObjectStorageKeyBucketAccess[] | undefined>;
     /**
+     * The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     *
+     * ***
+     */
+    declare public readonly keyClass: pulumi.Output<string>;
+    /**
      * The label given to this key. For display purposes only.
      */
     declare public readonly label: pulumi.Output<string>;
@@ -117,8 +123,6 @@ export class ObjectStorageKey extends pulumi.CustomResource {
     declare public /*out*/ readonly limited: pulumi.Output<boolean>;
     /**
      * A set of regions where the key will grant access to create buckets.
-     *
-     * ***
      */
     declare public readonly regions: pulumi.Output<string[]>;
     /**
@@ -145,6 +149,7 @@ export class ObjectStorageKey extends pulumi.CustomResource {
             const state = argsOrState as ObjectStorageKeyState | undefined;
             resourceInputs["accessKey"] = state?.accessKey;
             resourceInputs["bucketAccesses"] = state?.bucketAccesses;
+            resourceInputs["keyClass"] = state?.keyClass;
             resourceInputs["label"] = state?.label;
             resourceInputs["limited"] = state?.limited;
             resourceInputs["regions"] = state?.regions;
@@ -156,6 +161,7 @@ export class ObjectStorageKey extends pulumi.CustomResource {
                 throw new Error("Missing required property 'label'");
             }
             resourceInputs["bucketAccesses"] = args?.bucketAccesses;
+            resourceInputs["keyClass"] = args?.keyClass;
             resourceInputs["label"] = args?.label;
             resourceInputs["regions"] = args?.regions;
             resourceInputs["accessKey"] = undefined /*out*/;
@@ -183,6 +189,12 @@ export interface ObjectStorageKeyState {
      */
     bucketAccesses?: pulumi.Input<pulumi.Input<inputs.ObjectStorageKeyBucketAccess>[] | undefined>;
     /**
+     * The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     *
+     * ***
+     */
+    keyClass?: pulumi.Input<string | undefined>;
+    /**
      * The label given to this key. For display purposes only.
      */
     label?: pulumi.Input<string | undefined>;
@@ -192,8 +204,6 @@ export interface ObjectStorageKeyState {
     limited?: pulumi.Input<boolean | undefined>;
     /**
      * A set of regions where the key will grant access to create buckets.
-     *
-     * ***
      */
     regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -215,13 +225,17 @@ export interface ObjectStorageKeyArgs {
      */
     bucketAccesses?: pulumi.Input<pulumi.Input<inputs.ObjectStorageKeyBucketAccess>[] | undefined>;
     /**
+     * The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     *
+     * ***
+     */
+    keyClass?: pulumi.Input<string | undefined>;
+    /**
      * The label given to this key. For display purposes only.
      */
     label: pulumi.Input<string>;
     /**
      * A set of regions where the key will grant access to create buckets.
-     *
-     * ***
      */
     regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

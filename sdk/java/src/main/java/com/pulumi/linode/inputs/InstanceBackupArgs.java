@@ -48,14 +48,14 @@ public final class InstanceBackupArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      * 
      */
     @Import(name="schedules")
     private @Nullable Output<List<InstanceBackupScheduleArgs>> schedules;
 
     /**
-     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      * 
      */
     public Optional<Output<List<InstanceBackupScheduleArgs>>> schedules() {
@@ -131,7 +131,7 @@ public final class InstanceBackupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class InstanceBackupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class InstanceBackupArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+         * @param schedules (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
          * 
          * @return builder
          * 

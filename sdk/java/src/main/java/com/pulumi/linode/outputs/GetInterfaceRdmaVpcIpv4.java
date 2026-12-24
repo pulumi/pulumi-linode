@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceRdmaVpcIpv4 {
     /**
-     * @return IPv4 addresses for the RDMA VPC interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     private List<GetInterfaceRdmaVpcIpv4Address> addresses;
 
     private GetInterfaceRdmaVpcIpv4() {}
     /**
-     * @return IPv4 addresses for the RDMA VPC interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     public List<GetInterfaceRdmaVpcIpv4Address> addresses() {

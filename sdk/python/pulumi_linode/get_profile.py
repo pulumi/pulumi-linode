@@ -27,7 +27,7 @@ class GetProfileResult:
     """
     A collection of values returned by getProfile.
     """
-    def __init__(__self__, authorized_keys=None, email=None, email_notifications=None, id=None, ip_whitelist_enabled=None, lish_auth_method=None, referrals=None, restricted=None, timezone=None, two_factor_auth=None, username=None):
+    def __init__(__self__, authorized_keys=None, email=None, email_notifications=None, id=None, ip_whitelist_enabled=None, lish_auth_method=None, referrals=None, restricted=None, tfa_enforced=None, timezone=None, two_factor_auth=None, username=None):
         if authorized_keys and not isinstance(authorized_keys, list):
             raise TypeError("Expected argument 'authorized_keys' to be a list")
         pulumi.set(__self__, "authorized_keys", authorized_keys)
@@ -52,6 +52,9 @@ class GetProfileResult:
         if restricted and not isinstance(restricted, bool):
             raise TypeError("Expected argument 'restricted' to be a bool")
         pulumi.set(__self__, "restricted", restricted)
+        if tfa_enforced and not isinstance(tfa_enforced, bool):
+            raise TypeError("Expected argument 'tfa_enforced' to be a bool")
+        pulumi.set(__self__, "tfa_enforced", tfa_enforced)
         if timezone and not isinstance(timezone, str):
             raise TypeError("Expected argument 'timezone' to be a str")
         pulumi.set(__self__, "timezone", timezone)
@@ -111,7 +114,7 @@ class GetProfileResult:
     @pulumi.getter
     def referrals(self) -> Sequence['outputs.GetProfileReferralResult']:
         """
-        (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+        (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
         """
         return pulumi.get(self, "referrals")
 
@@ -122,6 +125,14 @@ class GetProfileResult:
         If true, the user has restrictions on what can be accessed on the Account.
         """
         return pulumi.get(self, "restricted")
+
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> _builtins.bool:
+        """
+        Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+        """
+        return pulumi.get(self, "tfa_enforced")
 
     @_builtins.property
     @pulumi.getter
@@ -162,6 +173,7 @@ class AwaitableGetProfileResult(GetProfileResult):
             lish_auth_method=self.lish_auth_method,
             referrals=self.referrals,
             restricted=self.restricted,
+            tfa_enforced=self.tfa_enforced,
             timezone=self.timezone,
             two_factor_auth=self.two_factor_auth,
             username=self.username)
@@ -196,6 +208,7 @@ def get_profile(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProf
         lish_auth_method=pulumi.get(__ret__, 'lish_auth_method'),
         referrals=pulumi.get(__ret__, 'referrals'),
         restricted=pulumi.get(__ret__, 'restricted'),
+        tfa_enforced=pulumi.get(__ret__, 'tfa_enforced'),
         timezone=pulumi.get(__ret__, 'timezone'),
         two_factor_auth=pulumi.get(__ret__, 'two_factor_auth'),
         username=pulumi.get(__ret__, 'username'))
@@ -227,6 +240,7 @@ def get_profile_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeO
         lish_auth_method=pulumi.get(__response__, 'lish_auth_method'),
         referrals=pulumi.get(__response__, 'referrals'),
         restricted=pulumi.get(__response__, 'restricted'),
+        tfa_enforced=pulumi.get(__response__, 'tfa_enforced'),
         timezone=pulumi.get(__response__, 'timezone'),
         two_factor_auth=pulumi.get(__response__, 'two_factor_auth'),
         username=pulumi.get(__response__, 'username')))

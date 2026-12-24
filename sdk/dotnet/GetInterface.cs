@@ -11,12 +11,183 @@ namespace Pulumi.Linode
 {
     public static class GetInterface
     {
+        /// <summary>
+        /// Provides information about a Linode interface.
+        /// 
+        /// This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+        /// 
+        /// For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+        /// 
+        /// ## Example Usage
+        /// 
+        /// The following example shows how one might use this data source to access information about a Linode interface.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = "67890",
+        ///         LinodeId = 12345,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["interface"] = foo,
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// ### VPC Interface NAT Gateway Example
+        /// 
+        /// The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vpc = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = vpcLinodeInterface.Id,
+        ///         LinodeId = my_instance.Id,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["natgatewayAddresses"] = vpc.Apply(getInterfaceResult =&gt; getInterfaceResult.Vpc?.Ipv4?.Natgateway?.Addresses),
+        ///     };
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetInterfaceResult> InvokeAsync(GetInterfaceArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInterfaceResult>("linode:index/getInterface:getInterface", args ?? new GetInterfaceArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Provides information about a Linode interface.
+        /// 
+        /// This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+        /// 
+        /// For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+        /// 
+        /// ## Example Usage
+        /// 
+        /// The following example shows how one might use this data source to access information about a Linode interface.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = "67890",
+        ///         LinodeId = 12345,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["interface"] = foo,
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// ### VPC Interface NAT Gateway Example
+        /// 
+        /// The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vpc = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = vpcLinodeInterface.Id,
+        ///         LinodeId = my_instance.Id,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["natgatewayAddresses"] = vpc.Apply(getInterfaceResult =&gt; getInterfaceResult.Vpc?.Ipv4?.Natgateway?.Addresses),
+        ///     };
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetInterfaceResult> Invoke(GetInterfaceInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInterfaceResult>("linode:index/getInterface:getInterface", args ?? new GetInterfaceInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Provides information about a Linode interface.
+        /// 
+        /// This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+        /// 
+        /// For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+        /// 
+        /// ## Example Usage
+        /// 
+        /// The following example shows how one might use this data source to access information about a Linode interface.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = "67890",
+        ///         LinodeId = 12345,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["interface"] = foo,
+        ///     };
+        /// });
+        /// ```
+        /// 
+        /// ### VPC Interface NAT Gateway Example
+        /// 
+        /// The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Linode = Pulumi.Linode;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vpc = Linode.GetInterface.Invoke(new()
+        ///     {
+        ///         Id = vpcLinodeInterface.Id,
+        ///         LinodeId = my_instance.Id,
+        ///     });
+        /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["natgatewayAddresses"] = vpc.Apply(getInterfaceResult =&gt; getInterfaceResult.Vpc?.Ipv4?.Natgateway?.Addresses),
+        ///     };
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetInterfaceResult> Invoke(GetInterfaceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInterfaceResult>("linode:index/getInterface:getInterface", args ?? new GetInterfaceInvokeArgs(), options.WithDefaults());
     }
@@ -24,9 +195,15 @@ namespace Pulumi.Linode
 
     public sealed class GetInterfaceArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The ID of the Linode interface.
+        /// </summary>
         [Input("id", required: true)]
         public string Id { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the Linode the interface is attached to.
+        /// </summary>
         [Input("linodeId", required: true)]
         public int LinodeId { get; set; }
 
@@ -38,9 +215,15 @@ namespace Pulumi.Linode
 
     public sealed class GetInterfaceInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The ID of the Linode interface.
+        /// </summary>
         [Input("id", required: true)]
         public Input<string> Id { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the Linode the interface is attached to.
+        /// </summary>
         [Input("linodeId", required: true)]
         public Input<int> LinodeId { get; set; } = null!;
 
@@ -54,12 +237,33 @@ namespace Pulumi.Linode
     [OutputType]
     public sealed class GetInterfaceResult
     {
+        /// <summary>
+        /// (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
+        /// </summary>
         public readonly Outputs.GetInterfaceDefaultRouteResult DefaultRoute;
+        /// <summary>
+        /// The ID of the NAT gateway.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The ID of the Linode that this shared address belongs to.
+        /// </summary>
         public readonly int LinodeId;
+        /// <summary>
+        /// (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
+        /// </summary>
         public readonly Outputs.GetInterfacePublicResult Public;
+        /// <summary>
+        /// (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
+        /// </summary>
         public readonly Outputs.GetInterfaceRdmaVpcResult RdmaVpc;
+        /// <summary>
+        /// (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
+        /// </summary>
         public readonly Outputs.GetInterfaceVlanResult Vlan;
+        /// <summary>
+        /// (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
+        /// </summary>
         public readonly Outputs.GetInterfaceVpcResult Vpc;
 
         [OutputConstructor]

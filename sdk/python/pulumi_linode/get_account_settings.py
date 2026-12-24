@@ -26,7 +26,7 @@ class GetAccountSettingsResult:
     """
     A collection of values returned by getAccountSettings.
     """
-    def __init__(__self__, backups_enabled=None, id=None, interfaces_for_new_linodes=None, longview_subscription=None, maintenance_policy=None, managed=None, network_helper=None, object_storage=None):
+    def __init__(__self__, backups_enabled=None, id=None, interfaces_for_new_linodes=None, longview_subscription=None, maintenance_policy=None, managed=None, network_helper=None, object_storage=None, tfa_enforced=None):
         if backups_enabled and not isinstance(backups_enabled, bool):
             raise TypeError("Expected argument 'backups_enabled' to be a bool")
         pulumi.set(__self__, "backups_enabled", backups_enabled)
@@ -51,6 +51,9 @@ class GetAccountSettingsResult:
         if object_storage and not isinstance(object_storage, str):
             raise TypeError("Expected argument 'object_storage' to be a str")
         pulumi.set(__self__, "object_storage", object_storage)
+        if tfa_enforced and not isinstance(tfa_enforced, bool):
+            raise TypeError("Expected argument 'tfa_enforced' to be a bool")
+        pulumi.set(__self__, "tfa_enforced", tfa_enforced)
 
     @_builtins.property
     @pulumi.getter(name="backupsEnabled")
@@ -113,6 +116,14 @@ class GetAccountSettingsResult:
         """
         return pulumi.get(self, "object_storage")
 
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> _builtins.bool:
+        """
+        Whether two-factor authentication is required by default for account users.
+        """
+        return pulumi.get(self, "tfa_enforced")
+
 
 class AwaitableGetAccountSettingsResult(GetAccountSettingsResult):
     # pylint: disable=using-constant-test
@@ -127,7 +138,8 @@ class AwaitableGetAccountSettingsResult(GetAccountSettingsResult):
             maintenance_policy=self.maintenance_policy,
             managed=self.managed,
             network_helper=self.network_helper,
-            object_storage=self.object_storage)
+            object_storage=self.object_storage,
+            tfa_enforced=self.tfa_enforced)
 
 
 def get_account_settings(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAccountSettingsResult:
@@ -158,7 +170,8 @@ def get_account_settings(opts: Optional[pulumi.InvokeOptions] = None) -> Awaitab
         maintenance_policy=pulumi.get(__ret__, 'maintenance_policy'),
         managed=pulumi.get(__ret__, 'managed'),
         network_helper=pulumi.get(__ret__, 'network_helper'),
-        object_storage=pulumi.get(__ret__, 'object_storage'))
+        object_storage=pulumi.get(__ret__, 'object_storage'),
+        tfa_enforced=pulumi.get(__ret__, 'tfa_enforced'))
 def get_account_settings_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountSettingsResult]:
     """
     Provides information about Linode account settings.
@@ -186,4 +199,5 @@ def get_account_settings_output(opts: Optional[Union[pulumi.InvokeOptions, pulum
         maintenance_policy=pulumi.get(__response__, 'maintenance_policy'),
         managed=pulumi.get(__response__, 'managed'),
         network_helper=pulumi.get(__response__, 'network_helper'),
-        object_storage=pulumi.get(__response__, 'object_storage')))
+        object_storage=pulumi.get(__response__, 'object_storage'),
+        tfa_enforced=pulumi.get(__response__, 'tfa_enforced')))

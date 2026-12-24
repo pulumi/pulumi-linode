@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.linode.outputs.GetVpcSubnetsVpcSubnetDatabase;
 import com.pulumi.linode.outputs.GetVpcSubnetsVpcSubnetIpv6;
 import com.pulumi.linode.outputs.GetVpcSubnetsVpcSubnetLinode;
+import com.pulumi.linode.outputs.GetVpcSubnetsVpcSubnetNatgateway;
 import com.pulumi.linode.outputs.GetVpcSubnetsVpcSubnetNodebalancer;
 import java.lang.Integer;
 import java.lang.String;
@@ -22,12 +23,12 @@ public final class GetVpcSubnetsVpcSubnet {
      */
     private String created;
     /**
-     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      * 
      */
     private List<GetVpcSubnetsVpcSubnetDatabase> databases;
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private Integer id;
@@ -42,17 +43,22 @@ public final class GetVpcSubnetsVpcSubnet {
      */
     private List<GetVpcSubnetsVpcSubnetIpv6> ipv6s;
     /**
-     * @return The label of the VPC subnet.
+     * @return The label of the assigned NAT Gateway.
      * 
      */
     private String label;
     /**
-     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      * 
      */
     private List<GetVpcSubnetsVpcSubnetLinode> linodes;
     /**
-     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * @return (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     * 
+     */
+    private GetVpcSubnetsVpcSubnetNatgateway natgateway;
+    /**
+     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      * 
      */
     private List<GetVpcSubnetsVpcSubnetNodebalancer> nodebalancers;
@@ -71,14 +77,14 @@ public final class GetVpcSubnetsVpcSubnet {
         return this.created;
     }
     /**
-     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      * 
      */
     public List<GetVpcSubnetsVpcSubnetDatabase> databases() {
         return this.databases;
     }
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Integer id() {
@@ -99,21 +105,28 @@ public final class GetVpcSubnetsVpcSubnet {
         return this.ipv6s;
     }
     /**
-     * @return The label of the VPC subnet.
+     * @return The label of the assigned NAT Gateway.
      * 
      */
     public String label() {
         return this.label;
     }
     /**
-     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      * 
      */
     public List<GetVpcSubnetsVpcSubnetLinode> linodes() {
         return this.linodes;
     }
     /**
-     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * @return (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     * 
+     */
+    public GetVpcSubnetsVpcSubnetNatgateway natgateway() {
+        return this.natgateway;
+    }
+    /**
+     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      * 
      */
     public List<GetVpcSubnetsVpcSubnetNodebalancer> nodebalancers() {
@@ -143,6 +156,7 @@ public final class GetVpcSubnetsVpcSubnet {
         private List<GetVpcSubnetsVpcSubnetIpv6> ipv6s;
         private String label;
         private List<GetVpcSubnetsVpcSubnetLinode> linodes;
+        private GetVpcSubnetsVpcSubnetNatgateway natgateway;
         private List<GetVpcSubnetsVpcSubnetNodebalancer> nodebalancers;
         private String updated;
         public Builder() {}
@@ -155,6 +169,7 @@ public final class GetVpcSubnetsVpcSubnet {
     	      this.ipv6s = defaults.ipv6s;
     	      this.label = defaults.label;
     	      this.linodes = defaults.linodes;
+    	      this.natgateway = defaults.natgateway;
     	      this.nodebalancers = defaults.nodebalancers;
     	      this.updated = defaults.updated;
         }
@@ -225,6 +240,14 @@ public final class GetVpcSubnetsVpcSubnet {
             return linodes(List.of(linodes));
         }
         @CustomType.Setter
+        public Builder natgateway(GetVpcSubnetsVpcSubnetNatgateway natgateway) {
+            if (natgateway == null) {
+              throw new MissingRequiredPropertyException("GetVpcSubnetsVpcSubnet", "natgateway");
+            }
+            this.natgateway = natgateway;
+            return this;
+        }
+        @CustomType.Setter
         public Builder nodebalancers(List<GetVpcSubnetsVpcSubnetNodebalancer> nodebalancers) {
             if (nodebalancers == null) {
               throw new MissingRequiredPropertyException("GetVpcSubnetsVpcSubnet", "nodebalancers");
@@ -252,6 +275,7 @@ public final class GetVpcSubnetsVpcSubnet {
             _resultValue.ipv6s = ipv6s;
             _resultValue.label = label;
             _resultValue.linodes = linodes;
+            _resultValue.natgateway = natgateway;
             _resultValue.nodebalancers = nodebalancers;
             _resultValue.updated = updated;
             return _resultValue;

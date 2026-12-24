@@ -62,7 +62,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+        (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
         """
         return pulumi.get(self, "instances")
 

@@ -15,16 +15,32 @@ public final class GetInterfaceArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetInterfaceArgs Empty = new GetInterfaceArgs();
 
+    /**
+     * The ID of the Linode interface.
+     * 
+     */
     @Import(name="id", required=true)
     private Output<String> id;
 
+    /**
+     * @return The ID of the Linode interface.
+     * 
+     */
     public Output<String> id() {
         return this.id;
     }
 
+    /**
+     * The ID of the Linode the interface is attached to.
+     * 
+     */
     @Import(name="linodeId", required=true)
     private Output<Integer> linodeId;
 
+    /**
+     * @return The ID of the Linode the interface is attached to.
+     * 
+     */
     public Output<Integer> linodeId() {
         return this.linodeId;
     }
@@ -54,20 +70,44 @@ public final class GetInterfaceArgs extends com.pulumi.resources.InvokeArgs {
             $ = new GetInterfaceArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param id The ID of the Linode interface.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(Output<String> id) {
             $.id = id;
             return this;
         }
 
+        /**
+         * @param id The ID of the Linode interface.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             return id(Output.of(id));
         }
 
+        /**
+         * @param linodeId The ID of the Linode the interface is attached to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder linodeId(Output<Integer> linodeId) {
             $.linodeId = linodeId;
             return this;
         }
 
+        /**
+         * @param linodeId The ID of the Linode the interface is attached to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder linodeId(Integer linodeId) {
             return linodeId(Output.of(linodeId));
         }

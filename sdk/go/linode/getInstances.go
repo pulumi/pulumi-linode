@@ -123,7 +123,7 @@ type GetInstancesResult struct {
 	Filters []GetInstancesFilter `pulumi:"filters"`
 	// The ID of the Placement Group in the Linode API.
 	Id string `pulumi:"id"`
-	// (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+	// (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	Order     *string                `pulumi:"order"`
 	OrderBy   *string                `pulumi:"orderBy"`
@@ -171,7 +171,7 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+// (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }

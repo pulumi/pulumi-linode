@@ -10,6 +10,11 @@ export type AccountSettings = import("./accountSettings").AccountSettings;
 export const AccountSettings: typeof import("./accountSettings").AccountSettings = null as any;
 utilities.lazyLoad(exports, ["AccountSettings"], () => require("./accountSettings"));
 
+export { AccountTfaOptionalUsersArgs, AccountTfaOptionalUsersState } from "./accountTfaOptionalUsers";
+export type AccountTfaOptionalUsers = import("./accountTfaOptionalUsers").AccountTfaOptionalUsers;
+export const AccountTfaOptionalUsers: typeof import("./accountTfaOptionalUsers").AccountTfaOptionalUsers = null as any;
+utilities.lazyLoad(exports, ["AccountTfaOptionalUsers"], () => require("./accountTfaOptionalUsers"));
+
 export { ConsumerImageShareGroupTokenArgs, ConsumerImageShareGroupTokenState } from "./consumerImageShareGroupToken";
 export type ConsumerImageShareGroupToken = import("./consumerImageShareGroupToken").ConsumerImageShareGroupToken;
 export const ConsumerImageShareGroupToken: typeof import("./consumerImageShareGroupToken").ConsumerImageShareGroupToken = null as any;
@@ -29,6 +34,11 @@ export { DatabasePostgresqlV2Args, DatabasePostgresqlV2State } from "./databaseP
 export type DatabasePostgresqlV2 = import("./databasePostgresqlV2").DatabasePostgresqlV2;
 export const DatabasePostgresqlV2: typeof import("./databasePostgresqlV2").DatabasePostgresqlV2 = null as any;
 utilities.lazyLoad(exports, ["DatabasePostgresqlV2"], () => require("./databasePostgresqlV2"));
+
+export { DatabaseValkeyV2Args, DatabaseValkeyV2State } from "./databaseValkeyV2";
+export type DatabaseValkeyV2 = import("./databaseValkeyV2").DatabaseValkeyV2;
+export const DatabaseValkeyV2: typeof import("./databaseValkeyV2").DatabaseValkeyV2 = null as any;
+utilities.lazyLoad(exports, ["DatabaseValkeyV2"], () => require("./databaseValkeyV2"));
 
 export { DomainArgs, DomainState } from "./domain";
 export type Domain = import("./domain").Domain;
@@ -84,6 +94,11 @@ export { GetAccountSettingsResult } from "./getAccountSettings";
 export const getAccountSettings: typeof import("./getAccountSettings").getAccountSettings = null as any;
 export const getAccountSettingsOutput: typeof import("./getAccountSettings").getAccountSettingsOutput = null as any;
 utilities.lazyLoad(exports, ["getAccountSettings","getAccountSettingsOutput"], () => require("./getAccountSettings"));
+
+export { GetAccountTfaOptionalUsersResult } from "./getAccountTfaOptionalUsers";
+export const getAccountTfaOptionalUsers: typeof import("./getAccountTfaOptionalUsers").getAccountTfaOptionalUsers = null as any;
+export const getAccountTfaOptionalUsersOutput: typeof import("./getAccountTfaOptionalUsers").getAccountTfaOptionalUsersOutput = null as any;
+utilities.lazyLoad(exports, ["getAccountTfaOptionalUsers","getAccountTfaOptionalUsersOutput"], () => require("./getAccountTfaOptionalUsers"));
 
 export { GetAccountTransferResult } from "./getAccountTransfer";
 export const getAccountTransfer: typeof import("./getAccountTransfer").getAccountTransfer = null as any;
@@ -144,6 +159,16 @@ export { GetDatabasePostgresqlV2Args, GetDatabasePostgresqlV2Result, GetDatabase
 export const getDatabasePostgresqlV2: typeof import("./getDatabasePostgresqlV2").getDatabasePostgresqlV2 = null as any;
 export const getDatabasePostgresqlV2Output: typeof import("./getDatabasePostgresqlV2").getDatabasePostgresqlV2Output = null as any;
 utilities.lazyLoad(exports, ["getDatabasePostgresqlV2","getDatabasePostgresqlV2Output"], () => require("./getDatabasePostgresqlV2"));
+
+export { GetDatabaseValkeyConfigResult } from "./getDatabaseValkeyConfig";
+export const getDatabaseValkeyConfig: typeof import("./getDatabaseValkeyConfig").getDatabaseValkeyConfig = null as any;
+export const getDatabaseValkeyConfigOutput: typeof import("./getDatabaseValkeyConfig").getDatabaseValkeyConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabaseValkeyConfig","getDatabaseValkeyConfigOutput"], () => require("./getDatabaseValkeyConfig"));
+
+export { GetDatabaseValkeyV2Args, GetDatabaseValkeyV2Result, GetDatabaseValkeyV2OutputArgs } from "./getDatabaseValkeyV2";
+export const getDatabaseValkeyV2: typeof import("./getDatabaseValkeyV2").getDatabaseValkeyV2 = null as any;
+export const getDatabaseValkeyV2Output: typeof import("./getDatabaseValkeyV2").getDatabaseValkeyV2Output = null as any;
+utilities.lazyLoad(exports, ["getDatabaseValkeyV2","getDatabaseValkeyV2Output"], () => require("./getDatabaseValkeyV2"));
 
 export { GetDatabasesArgs, GetDatabasesResult, GetDatabasesOutputArgs } from "./getDatabases";
 export const getDatabases: typeof import("./getDatabases").getDatabases = null as any;
@@ -365,6 +390,41 @@ export const getMonitorLogsStreams: typeof import("./getMonitorLogsStreams").get
 export const getMonitorLogsStreamsOutput: typeof import("./getMonitorLogsStreams").getMonitorLogsStreamsOutput = null as any;
 utilities.lazyLoad(exports, ["getMonitorLogsStreams","getMonitorLogsStreamsOutput"], () => require("./getMonitorLogsStreams"));
 
+export { GetNatgatewayArgs, GetNatgatewayResult, GetNatgatewayOutputArgs } from "./getNatgateway";
+export const getNatgateway: typeof import("./getNatgateway").getNatgateway = null as any;
+export const getNatgatewayOutput: typeof import("./getNatgateway").getNatgatewayOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgateway","getNatgatewayOutput"], () => require("./getNatgateway"));
+
+export { GetNatgatewayAddressArgs, GetNatgatewayAddressResult, GetNatgatewayAddressOutputArgs } from "./getNatgatewayAddress";
+export const getNatgatewayAddress: typeof import("./getNatgatewayAddress").getNatgatewayAddress = null as any;
+export const getNatgatewayAddressOutput: typeof import("./getNatgatewayAddress").getNatgatewayAddressOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewayAddress","getNatgatewayAddressOutput"], () => require("./getNatgatewayAddress"));
+
+export { GetNatgatewayAddressesArgs, GetNatgatewayAddressesResult, GetNatgatewayAddressesOutputArgs } from "./getNatgatewayAddresses";
+export const getNatgatewayAddresses: typeof import("./getNatgatewayAddresses").getNatgatewayAddresses = null as any;
+export const getNatgatewayAddressesOutput: typeof import("./getNatgatewayAddresses").getNatgatewayAddressesOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewayAddresses","getNatgatewayAddressesOutput"], () => require("./getNatgatewayAddresses"));
+
+export { GetNatgatewayInterfacesArgs, GetNatgatewayInterfacesResult, GetNatgatewayInterfacesOutputArgs } from "./getNatgatewayInterfaces";
+export const getNatgatewayInterfaces: typeof import("./getNatgatewayInterfaces").getNatgatewayInterfaces = null as any;
+export const getNatgatewayInterfacesOutput: typeof import("./getNatgatewayInterfaces").getNatgatewayInterfacesOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewayInterfaces","getNatgatewayInterfacesOutput"], () => require("./getNatgatewayInterfaces"));
+
+export { GetNatgatewaySettingsResult } from "./getNatgatewaySettings";
+export const getNatgatewaySettings: typeof import("./getNatgatewaySettings").getNatgatewaySettings = null as any;
+export const getNatgatewaySettingsOutput: typeof import("./getNatgatewaySettings").getNatgatewaySettingsOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewaySettings","getNatgatewaySettingsOutput"], () => require("./getNatgatewaySettings"));
+
+export { GetNatgatewayTypesArgs, GetNatgatewayTypesResult, GetNatgatewayTypesOutputArgs } from "./getNatgatewayTypes";
+export const getNatgatewayTypes: typeof import("./getNatgatewayTypes").getNatgatewayTypes = null as any;
+export const getNatgatewayTypesOutput: typeof import("./getNatgatewayTypes").getNatgatewayTypesOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgatewayTypes","getNatgatewayTypesOutput"], () => require("./getNatgatewayTypes"));
+
+export { GetNatgatewaysArgs, GetNatgatewaysResult, GetNatgatewaysOutputArgs } from "./getNatgateways";
+export const getNatgateways: typeof import("./getNatgateways").getNatgateways = null as any;
+export const getNatgatewaysOutput: typeof import("./getNatgateways").getNatgatewaysOutput = null as any;
+utilities.lazyLoad(exports, ["getNatgateways","getNatgatewaysOutput"], () => require("./getNatgateways"));
+
 export { GetNbTypesArgs, GetNbTypesResult, GetNbTypesOutputArgs } from "./getNbTypes";
 export const getNbTypes: typeof import("./getNbTypes").getNbTypes = null as any;
 export const getNbTypesOutput: typeof import("./getNbTypes").getNbTypesOutput = null as any;
@@ -384,6 +444,46 @@ export { GetNetworkingIpsArgs, GetNetworkingIpsResult, GetNetworkingIpsOutputArg
 export const getNetworkingIps: typeof import("./getNetworkingIps").getNetworkingIps = null as any;
 export const getNetworkingIpsOutput: typeof import("./getNetworkingIps").getNetworkingIpsOutput = null as any;
 utilities.lazyLoad(exports, ["getNetworkingIps","getNetworkingIpsOutput"], () => require("./getNetworkingIps"));
+
+export { GetNfsFilesystemArgs, GetNfsFilesystemResult, GetNfsFilesystemOutputArgs } from "./getNfsFilesystem";
+export const getNfsFilesystem: typeof import("./getNfsFilesystem").getNfsFilesystem = null as any;
+export const getNfsFilesystemOutput: typeof import("./getNfsFilesystem").getNfsFilesystemOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsFilesystem","getNfsFilesystemOutput"], () => require("./getNfsFilesystem"));
+
+export { GetNfsFilesystemAccessPolicyArgs, GetNfsFilesystemAccessPolicyResult, GetNfsFilesystemAccessPolicyOutputArgs } from "./getNfsFilesystemAccessPolicy";
+export const getNfsFilesystemAccessPolicy: typeof import("./getNfsFilesystemAccessPolicy").getNfsFilesystemAccessPolicy = null as any;
+export const getNfsFilesystemAccessPolicyOutput: typeof import("./getNfsFilesystemAccessPolicy").getNfsFilesystemAccessPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsFilesystemAccessPolicy","getNfsFilesystemAccessPolicyOutput"], () => require("./getNfsFilesystemAccessPolicy"));
+
+export { GetNfsFilesystemsArgs, GetNfsFilesystemsResult, GetNfsFilesystemsOutputArgs } from "./getNfsFilesystems";
+export const getNfsFilesystems: typeof import("./getNfsFilesystems").getNfsFilesystems = null as any;
+export const getNfsFilesystemsOutput: typeof import("./getNfsFilesystems").getNfsFilesystemsOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsFilesystems","getNfsFilesystemsOutput"], () => require("./getNfsFilesystems"));
+
+export { GetNfsQuotaArgs, GetNfsQuotaResult, GetNfsQuotaOutputArgs } from "./getNfsQuota";
+export const getNfsQuota: typeof import("./getNfsQuota").getNfsQuota = null as any;
+export const getNfsQuotaOutput: typeof import("./getNfsQuota").getNfsQuotaOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsQuota","getNfsQuotaOutput"], () => require("./getNfsQuota"));
+
+export { GetNfsQuotasArgs, GetNfsQuotasResult, GetNfsQuotasOutputArgs } from "./getNfsQuotas";
+export const getNfsQuotas: typeof import("./getNfsQuotas").getNfsQuotas = null as any;
+export const getNfsQuotasOutput: typeof import("./getNfsQuotas").getNfsQuotasOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsQuotas","getNfsQuotasOutput"], () => require("./getNfsQuotas"));
+
+export { GetNfsSpaceArgs, GetNfsSpaceResult, GetNfsSpaceOutputArgs } from "./getNfsSpace";
+export const getNfsSpace: typeof import("./getNfsSpace").getNfsSpace = null as any;
+export const getNfsSpaceOutput: typeof import("./getNfsSpace").getNfsSpaceOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsSpace","getNfsSpaceOutput"], () => require("./getNfsSpace"));
+
+export { GetNfsSpaceAccessPolicyArgs, GetNfsSpaceAccessPolicyResult, GetNfsSpaceAccessPolicyOutputArgs } from "./getNfsSpaceAccessPolicy";
+export const getNfsSpaceAccessPolicy: typeof import("./getNfsSpaceAccessPolicy").getNfsSpaceAccessPolicy = null as any;
+export const getNfsSpaceAccessPolicyOutput: typeof import("./getNfsSpaceAccessPolicy").getNfsSpaceAccessPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsSpaceAccessPolicy","getNfsSpaceAccessPolicyOutput"], () => require("./getNfsSpaceAccessPolicy"));
+
+export { GetNfsSpacesArgs, GetNfsSpacesResult, GetNfsSpacesOutputArgs } from "./getNfsSpaces";
+export const getNfsSpaces: typeof import("./getNfsSpaces").getNfsSpaces = null as any;
+export const getNfsSpacesOutput: typeof import("./getNfsSpaces").getNfsSpacesOutput = null as any;
+utilities.lazyLoad(exports, ["getNfsSpaces","getNfsSpacesOutput"], () => require("./getNfsSpaces"));
 
 export { GetNodeBalancerArgs, GetNodeBalancerResult, GetNodeBalancerOutputArgs } from "./getNodeBalancer";
 export const getNodeBalancer: typeof import("./getNodeBalancer").getNodeBalancer = null as any;
@@ -670,6 +770,11 @@ export type MonitorLogsStream = import("./monitorLogsStream").MonitorLogsStream;
 export const MonitorLogsStream: typeof import("./monitorLogsStream").MonitorLogsStream = null as any;
 utilities.lazyLoad(exports, ["MonitorLogsStream"], () => require("./monitorLogsStream"));
 
+export { NatgatewayArgs, NatgatewayState } from "./natgateway";
+export type Natgateway = import("./natgateway").Natgateway;
+export const Natgateway: typeof import("./natgateway").Natgateway = null as any;
+utilities.lazyLoad(exports, ["Natgateway"], () => require("./natgateway"));
+
 export { NetworkingIpArgs, NetworkingIpState } from "./networkingIp";
 export type NetworkingIp = import("./networkingIp").NetworkingIp;
 export const NetworkingIp: typeof import("./networkingIp").NetworkingIp = null as any;
@@ -679,6 +784,31 @@ export { NetworkingIpAssignmentArgs, NetworkingIpAssignmentState } from "./netwo
 export type NetworkingIpAssignment = import("./networkingIpAssignment").NetworkingIpAssignment;
 export const NetworkingIpAssignment: typeof import("./networkingIpAssignment").NetworkingIpAssignment = null as any;
 utilities.lazyLoad(exports, ["NetworkingIpAssignment"], () => require("./networkingIpAssignment"));
+
+export { NfsFilesystemArgs, NfsFilesystemState } from "./nfsFilesystem";
+export type NfsFilesystem = import("./nfsFilesystem").NfsFilesystem;
+export const NfsFilesystem: typeof import("./nfsFilesystem").NfsFilesystem = null as any;
+utilities.lazyLoad(exports, ["NfsFilesystem"], () => require("./nfsFilesystem"));
+
+export { NfsFilesystemAccessPolicyArgs, NfsFilesystemAccessPolicyState } from "./nfsFilesystemAccessPolicy";
+export type NfsFilesystemAccessPolicy = import("./nfsFilesystemAccessPolicy").NfsFilesystemAccessPolicy;
+export const NfsFilesystemAccessPolicy: typeof import("./nfsFilesystemAccessPolicy").NfsFilesystemAccessPolicy = null as any;
+utilities.lazyLoad(exports, ["NfsFilesystemAccessPolicy"], () => require("./nfsFilesystemAccessPolicy"));
+
+export { NfsQuotaArgs, NfsQuotaState } from "./nfsQuota";
+export type NfsQuota = import("./nfsQuota").NfsQuota;
+export const NfsQuota: typeof import("./nfsQuota").NfsQuota = null as any;
+utilities.lazyLoad(exports, ["NfsQuota"], () => require("./nfsQuota"));
+
+export { NfsSpaceArgs, NfsSpaceState } from "./nfsSpace";
+export type NfsSpace = import("./nfsSpace").NfsSpace;
+export const NfsSpace: typeof import("./nfsSpace").NfsSpace = null as any;
+utilities.lazyLoad(exports, ["NfsSpace"], () => require("./nfsSpace"));
+
+export { NfsSpaceAccessPolicyArgs, NfsSpaceAccessPolicyState } from "./nfsSpaceAccessPolicy";
+export type NfsSpaceAccessPolicy = import("./nfsSpaceAccessPolicy").NfsSpaceAccessPolicy;
+export const NfsSpaceAccessPolicy: typeof import("./nfsSpaceAccessPolicy").NfsSpaceAccessPolicy = null as any;
+utilities.lazyLoad(exports, ["NfsSpaceAccessPolicy"], () => require("./nfsSpaceAccessPolicy"));
 
 export { NodeBalancerArgs, NodeBalancerState } from "./nodeBalancer";
 export type NodeBalancer = import("./nodeBalancer").NodeBalancer;
@@ -799,6 +929,8 @@ const _module = {
         switch (type) {
             case "linode:index/accountSettings:AccountSettings":
                 return new AccountSettings(name, <any>undefined, { urn })
+            case "linode:index/accountTfaOptionalUsers:AccountTfaOptionalUsers":
+                return new AccountTfaOptionalUsers(name, <any>undefined, { urn })
             case "linode:index/consumerImageShareGroupToken:ConsumerImageShareGroupToken":
                 return new ConsumerImageShareGroupToken(name, <any>undefined, { urn })
             case "linode:index/databaseAccessControls:DatabaseAccessControls":
@@ -807,6 +939,8 @@ const _module = {
                 return new DatabaseMysqlV2(name, <any>undefined, { urn })
             case "linode:index/databasePostgresqlV2:DatabasePostgresqlV2":
                 return new DatabasePostgresqlV2(name, <any>undefined, { urn })
+            case "linode:index/databaseValkeyV2:DatabaseValkeyV2":
+                return new DatabaseValkeyV2(name, <any>undefined, { urn })
             case "linode:index/domain:Domain":
                 return new Domain(name, <any>undefined, { urn })
             case "linode:index/domainRecord:DomainRecord":
@@ -847,10 +981,22 @@ const _module = {
                 return new MonitorLogsDestination(name, <any>undefined, { urn })
             case "linode:index/monitorLogsStream:MonitorLogsStream":
                 return new MonitorLogsStream(name, <any>undefined, { urn })
+            case "linode:index/natgateway:Natgateway":
+                return new Natgateway(name, <any>undefined, { urn })
             case "linode:index/networkingIp:NetworkingIp":
                 return new NetworkingIp(name, <any>undefined, { urn })
             case "linode:index/networkingIpAssignment:NetworkingIpAssignment":
                 return new NetworkingIpAssignment(name, <any>undefined, { urn })
+            case "linode:index/nfsFilesystem:NfsFilesystem":
+                return new NfsFilesystem(name, <any>undefined, { urn })
+            case "linode:index/nfsFilesystemAccessPolicy:NfsFilesystemAccessPolicy":
+                return new NfsFilesystemAccessPolicy(name, <any>undefined, { urn })
+            case "linode:index/nfsQuota:NfsQuota":
+                return new NfsQuota(name, <any>undefined, { urn })
+            case "linode:index/nfsSpace:NfsSpace":
+                return new NfsSpace(name, <any>undefined, { urn })
+            case "linode:index/nfsSpaceAccessPolicy:NfsSpaceAccessPolicy":
+                return new NfsSpaceAccessPolicy(name, <any>undefined, { urn })
             case "linode:index/nodeBalancer:NodeBalancer":
                 return new NodeBalancer(name, <any>undefined, { urn })
             case "linode:index/nodeBalancerConfig:NodeBalancerConfig":
@@ -897,10 +1043,12 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("linode", "index/accountSettings", _module)
+pulumi.runtime.registerResourceModule("linode", "index/accountTfaOptionalUsers", _module)
 pulumi.runtime.registerResourceModule("linode", "index/consumerImageShareGroupToken", _module)
 pulumi.runtime.registerResourceModule("linode", "index/databaseAccessControls", _module)
 pulumi.runtime.registerResourceModule("linode", "index/databaseMysqlV2", _module)
 pulumi.runtime.registerResourceModule("linode", "index/databasePostgresqlV2", _module)
+pulumi.runtime.registerResourceModule("linode", "index/databaseValkeyV2", _module)
 pulumi.runtime.registerResourceModule("linode", "index/domain", _module)
 pulumi.runtime.registerResourceModule("linode", "index/domainRecord", _module)
 pulumi.runtime.registerResourceModule("linode", "index/firewall", _module)
@@ -921,8 +1069,14 @@ pulumi.runtime.registerResourceModule("linode", "index/lock", _module)
 pulumi.runtime.registerResourceModule("linode", "index/monitorAlertDefinition", _module)
 pulumi.runtime.registerResourceModule("linode", "index/monitorLogsDestination", _module)
 pulumi.runtime.registerResourceModule("linode", "index/monitorLogsStream", _module)
+pulumi.runtime.registerResourceModule("linode", "index/natgateway", _module)
 pulumi.runtime.registerResourceModule("linode", "index/networkingIp", _module)
 pulumi.runtime.registerResourceModule("linode", "index/networkingIpAssignment", _module)
+pulumi.runtime.registerResourceModule("linode", "index/nfsFilesystem", _module)
+pulumi.runtime.registerResourceModule("linode", "index/nfsFilesystemAccessPolicy", _module)
+pulumi.runtime.registerResourceModule("linode", "index/nfsQuota", _module)
+pulumi.runtime.registerResourceModule("linode", "index/nfsSpace", _module)
+pulumi.runtime.registerResourceModule("linode", "index/nfsSpaceAccessPolicy", _module)
 pulumi.runtime.registerResourceModule("linode", "index/nodeBalancer", _module)
 pulumi.runtime.registerResourceModule("linode", "index/nodeBalancerConfig", _module)
 pulumi.runtime.registerResourceModule("linode", "index/nodeBalancerNode", _module)

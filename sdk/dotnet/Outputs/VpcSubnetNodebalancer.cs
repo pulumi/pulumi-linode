@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class VpcSubnetNodebalancer
     {
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         public readonly int Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Ipv4Range;
         /// <summary>
-        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         /// </summary>
         public readonly ImmutableArray<Outputs.VpcSubnetNodebalancerIpv6Range> Ipv6Ranges;
 

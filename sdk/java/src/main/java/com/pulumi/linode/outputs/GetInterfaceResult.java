@@ -16,33 +16,89 @@ import java.util.Objects;
 
 @CustomType
 public final class GetInterfaceResult {
+    /**
+     * @return (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
+     * 
+     */
     private GetInterfaceDefaultRoute defaultRoute;
+    /**
+     * @return The ID of the NAT gateway.
+     * 
+     */
     private String id;
+    /**
+     * @return The ID of the Linode that this shared address belongs to.
+     * 
+     */
     private Integer linodeId;
+    /**
+     * @return (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
+     * 
+     */
     private GetInterfacePublic public_;
+    /**
+     * @return (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
+     * 
+     */
     private GetInterfaceRdmaVpc rdmaVpc;
+    /**
+     * @return (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
+     * 
+     */
     private GetInterfaceVlan vlan;
+    /**
+     * @return (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
+     * 
+     */
     private GetInterfaceVpc vpc;
 
     private GetInterfaceResult() {}
+    /**
+     * @return (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
+     * 
+     */
     public GetInterfaceDefaultRoute defaultRoute() {
         return this.defaultRoute;
     }
+    /**
+     * @return The ID of the NAT gateway.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return The ID of the Linode that this shared address belongs to.
+     * 
+     */
     public Integer linodeId() {
         return this.linodeId;
     }
+    /**
+     * @return (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
+     * 
+     */
     public GetInterfacePublic public_() {
         return this.public_;
     }
+    /**
+     * @return (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
+     * 
+     */
     public GetInterfaceRdmaVpc rdmaVpc() {
         return this.rdmaVpc;
     }
+    /**
+     * @return (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
+     * 
+     */
     public GetInterfaceVlan vlan() {
         return this.vlan;
     }
+    /**
+     * @return (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
+     * 
+     */
     public GetInterfaceVpc vpc() {
         return this.vpc;
     }

@@ -22,7 +22,7 @@ public final class GetConsumerImageShareGroupImageSharesResult {
      */
     private String id;
     /**
-     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     private @Nullable List<GetConsumerImageShareGroupImageSharesImageShare> imageShares;
@@ -42,7 +42,7 @@ public final class GetConsumerImageShareGroupImageSharesResult {
         return this.id;
     }
     /**
-     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     public List<GetConsumerImageShareGroupImageSharesImageShare> imageShares() {

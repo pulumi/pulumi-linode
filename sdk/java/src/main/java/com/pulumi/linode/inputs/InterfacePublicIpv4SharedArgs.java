@@ -17,14 +17,14 @@ public final class InterfacePublicIpv4SharedArgs extends com.pulumi.resources.Re
     public static final InterfacePublicIpv4SharedArgs Empty = new InterfacePublicIpv4SharedArgs();
 
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return The assigned IPv4 address.
+     * @return The public IP address of the portset.
      * 
      */
     public Optional<Output<String>> address() {
@@ -72,7 +72,7 @@ public final class InterfacePublicIpv4SharedArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param address The assigned IPv4 address.
+         * @param address The public IP address of the portset.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class InterfacePublicIpv4SharedArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param address The assigned IPv4 address.
+         * @param address The public IP address of the portset.
          * 
          * @return builder
          * 

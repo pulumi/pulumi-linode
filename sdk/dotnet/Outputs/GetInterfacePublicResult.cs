@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfacePublicResult
     {
         /// <summary>
-        /// The public IPv4 configuration for the interface.
+        /// (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
         /// </summary>
         public readonly Outputs.GetInterfacePublicIpv4Result Ipv4;
         /// <summary>
-        /// The public IPv6 configuration for the interface.
+        /// (Nested Attribute) IPv6 configuration for the VPC interface.
         /// </summary>
         public readonly Outputs.GetInterfacePublicIpv6Result Ipv6;
 

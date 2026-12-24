@@ -48,6 +48,12 @@ namespace Pulumi.Linode.Inputs
             set => _assignedRanges = value;
         }
 
+        /// <summary>
+        /// (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+        /// </summary>
+        [Input("natgateway")]
+        public Input<Inputs.InterfaceVpcIpv4NatgatewayGetArgs>? Natgateway { get; set; }
+
         [Input("ranges")]
         private InputList<Inputs.InterfaceVpcIpv4RangeGetArgs>? _ranges;
 

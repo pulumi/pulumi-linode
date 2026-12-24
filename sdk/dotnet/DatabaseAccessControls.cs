@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Linode
 {
     /// <summary>
-    /// Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database.
+    /// Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database. Do not manage the same database's allow list with both this resource and the database cluster resource; choose one owner to avoid competing updates.
     /// For more information, see the Linode APIv4 docs for [MySQL](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) and [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance).
     /// 
     /// ## Example Usage
@@ -68,7 +68,7 @@ namespace Pulumi.Linode
         public Output<int> DatabaseId { get; private set; } = null!;
 
         /// <summary>
-        /// The unique type of the target database. (`Mysql`, `Postgresql`)
+        /// The unique type of the target database. (`Mysql`, `Postgresql`, or `Valkey`)
         /// </summary>
         [Output("databaseType")]
         public Output<string> DatabaseType { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.Linode
         public Input<int> DatabaseId { get; set; } = null!;
 
         /// <summary>
-        /// The unique type of the target database. (`Mysql`, `Postgresql`)
+        /// The unique type of the target database. (`Mysql`, `Postgresql`, or `Valkey`)
         /// </summary>
         [Input("databaseType", required: true)]
         public Input<string> DatabaseType { get; set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.Linode
         public Input<int>? DatabaseId { get; set; }
 
         /// <summary>
-        /// The unique type of the target database. (`Mysql`, `Postgresql`)
+        /// The unique type of the target database. (`Mysql`, `Postgresql`, or `Valkey`)
         /// </summary>
         [Input("databaseType")]
         public Input<string>? DatabaseType { get; set; }

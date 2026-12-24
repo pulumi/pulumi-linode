@@ -13,7 +13,7 @@ namespace Pulumi.Linode.Inputs
     public sealed class InstanceConfigDevicesGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ... `Sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `Sda`-`Sdz`, `Sdaa`-`Sdaz`, `Sdba`-`Sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `DiskId` or `VolumeId`. Referenced with an index (e.g. `sda.0.disk_id`).
+        /// ... `Sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `Sda`-`Sdz`, `Sdaa`-`Sdaz`, `Sdba`-`Sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `DiskId` or `VolumeId`. Referenced with an index (e.g. `sda[0].disk_id`).
         /// </summary>
         [Input("sda")]
         public Input<Inputs.InstanceConfigDevicesSdaGetArgs>? Sda { get; set; }

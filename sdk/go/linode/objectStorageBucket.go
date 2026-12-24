@@ -130,7 +130,7 @@ type ObjectStorageBucket struct {
 	//
 	// * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 	//
-	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 	Versioning pulumi.BoolOutput `pulumi:"versioning"`
 }
 
@@ -211,7 +211,7 @@ type objectStorageBucketState struct {
 	//
 	// * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 	//
-	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 	Versioning *bool `pulumi:"versioning"`
 }
 
@@ -250,7 +250,7 @@ type ObjectStorageBucketState struct {
 	//
 	// * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 	//
-	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 	Versioning pulumi.BoolPtrInput
 }
 
@@ -293,7 +293,7 @@ type objectStorageBucketArgs struct {
 	//
 	// * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 	//
-	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 	Versioning *bool `pulumi:"versioning"`
 }
 
@@ -327,7 +327,7 @@ type ObjectStorageBucketArgs struct {
 	//
 	// * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 	//
-	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+	// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 	Versioning pulumi.BoolPtrInput
 }
 
@@ -488,7 +488,7 @@ func (o ObjectStorageBucketOutput) SecretKey() pulumi.StringPtrOutput {
 //
 // * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
 //
-// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+// * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
 func (o ObjectStorageBucketOutput) Versioning() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ObjectStorageBucket) pulumi.BoolOutput { return v.Versioning }).(pulumi.BoolOutput)
 }

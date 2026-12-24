@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublicIpv6Shared {
     /**
-     * @return The IPv6 range.
+     * @return The IPv6 network range in CIDR notation.
      * 
      */
     private String range;
@@ -23,7 +23,7 @@ public final class GetInterfacePublicIpv6Shared {
 
     private GetInterfacePublicIpv6Shared() {}
     /**
-     * @return The IPv6 range.
+     * @return The IPv6 network range in CIDR notation.
      * 
      */
     public String range() {

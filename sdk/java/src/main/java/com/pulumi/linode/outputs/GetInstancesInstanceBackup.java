@@ -23,7 +23,7 @@ public final class GetInstancesInstanceBackup {
      */
     private Boolean enabled;
     /**
-     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule.0.day`).
+     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule[0].day`).
      * 
      */
     private List<GetInstancesInstanceBackupSchedule> schedules;
@@ -44,7 +44,7 @@ public final class GetInstancesInstanceBackup {
         return this.enabled;
     }
     /**
-     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule.0.day`).
+     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule[0].day`).
      * 
      */
     public List<GetInstancesInstanceBackupSchedule> schedules() {

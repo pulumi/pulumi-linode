@@ -423,14 +423,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.replicaRegions);
     }
     /**
-     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      * 
      */
     @Export(name="replications", refs={List.class,ImageReplication.class}, tree="[0,1]")
     private Output<List<ImageReplication>> replications;
 
     /**
-     * @return (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * @return (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      * 
      */
     public Output<List<ImageReplication>> replications() {

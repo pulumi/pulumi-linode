@@ -99,6 +99,11 @@ public final class GetUsersUser {
      */
     private Boolean tfaEnabled;
     /**
+     * @return Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+     * 
+     */
+    private Boolean tfaEnforced;
+    /**
      * @return The type of this user.
      * 
      */
@@ -231,6 +236,13 @@ public final class GetUsersUser {
         return this.tfaEnabled;
     }
     /**
+     * @return Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+     * 
+     */
+    public Boolean tfaEnforced() {
+        return this.tfaEnforced;
+    }
+    /**
      * @return The type of this user.
      * 
      */
@@ -290,6 +302,7 @@ public final class GetUsersUser {
         private List<String> sshKeys;
         private List<GetUsersUserStackscriptGrant> stackscriptGrants;
         private Boolean tfaEnabled;
+        private Boolean tfaEnforced;
         private String userType;
         private String username;
         private String verifiedPhoneNumber;
@@ -313,6 +326,7 @@ public final class GetUsersUser {
     	      this.sshKeys = defaults.sshKeys;
     	      this.stackscriptGrants = defaults.stackscriptGrants;
     	      this.tfaEnabled = defaults.tfaEnabled;
+    	      this.tfaEnforced = defaults.tfaEnforced;
     	      this.userType = defaults.userType;
     	      this.username = defaults.username;
     	      this.verifiedPhoneNumber = defaults.verifiedPhoneNumber;
@@ -471,6 +485,14 @@ public final class GetUsersUser {
             return this;
         }
         @CustomType.Setter
+        public Builder tfaEnforced(Boolean tfaEnforced) {
+            if (tfaEnforced == null) {
+              throw new MissingRequiredPropertyException("GetUsersUser", "tfaEnforced");
+            }
+            this.tfaEnforced = tfaEnforced;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userType(String userType) {
             if (userType == null) {
               throw new MissingRequiredPropertyException("GetUsersUser", "userType");
@@ -533,6 +555,7 @@ public final class GetUsersUser {
             _resultValue.sshKeys = sshKeys;
             _resultValue.stackscriptGrants = stackscriptGrants;
             _resultValue.tfaEnabled = tfaEnabled;
+            _resultValue.tfaEnforced = tfaEnforced;
             _resultValue.userType = userType;
             _resultValue.username = username;
             _resultValue.verifiedPhoneNumber = verifiedPhoneNumber;

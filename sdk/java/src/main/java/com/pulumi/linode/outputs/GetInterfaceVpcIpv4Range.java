@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpcIpv4Range {
     /**
-     * @return The VPC IPv4 range.
+     * @return The IPv6 network range in CIDR notation.
      * 
      */
     private String range;
 
     private GetInterfaceVpcIpv4Range() {}
     /**
-     * @return The VPC IPv4 range.
+     * @return The IPv6 network range in CIDR notation.
      * 
      */
     public String range() {

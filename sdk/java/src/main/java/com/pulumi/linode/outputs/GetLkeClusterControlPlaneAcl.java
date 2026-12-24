@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.linode.outputs.GetLkeClusterControlPlaneAclAddress;
 import java.lang.Boolean;
+import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
@@ -22,6 +23,11 @@ public final class GetLkeClusterControlPlaneAcl {
      * 
      */
     private Boolean enabled;
+    /**
+     * @return The unique identifier of the current revision of the control plane ACL.
+     * 
+     */
+    private String revisionId;
 
     private GetLkeClusterControlPlaneAcl() {}
     /**
@@ -38,6 +44,13 @@ public final class GetLkeClusterControlPlaneAcl {
     public Boolean enabled() {
         return this.enabled;
     }
+    /**
+     * @return The unique identifier of the current revision of the control plane ACL.
+     * 
+     */
+    public String revisionId() {
+        return this.revisionId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -50,11 +63,13 @@ public final class GetLkeClusterControlPlaneAcl {
     public static final class Builder {
         private List<GetLkeClusterControlPlaneAclAddress> addresses;
         private Boolean enabled;
+        private String revisionId;
         public Builder() {}
         public Builder(GetLkeClusterControlPlaneAcl defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.addresses = defaults.addresses;
     	      this.enabled = defaults.enabled;
+    	      this.revisionId = defaults.revisionId;
         }
 
         @CustomType.Setter
@@ -76,10 +91,19 @@ public final class GetLkeClusterControlPlaneAcl {
             this.enabled = enabled;
             return this;
         }
+        @CustomType.Setter
+        public Builder revisionId(String revisionId) {
+            if (revisionId == null) {
+              throw new MissingRequiredPropertyException("GetLkeClusterControlPlaneAcl", "revisionId");
+            }
+            this.revisionId = revisionId;
+            return this;
+        }
         public GetLkeClusterControlPlaneAcl build() {
             final var _resultValue = new GetLkeClusterControlPlaneAcl();
             _resultValue.addresses = addresses;
             _resultValue.enabled = enabled;
+            _resultValue.revisionId = revisionId;
             return _resultValue;
         }
     }

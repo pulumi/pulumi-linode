@@ -13,7 +13,7 @@ namespace Pulumi.Linode.Inputs
     public sealed class InterfacePublicIpv6SlaacGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The assigned IPv4 address.
+        /// The public IP address of the portset.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }

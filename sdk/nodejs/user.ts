@@ -114,7 +114,7 @@ export class User extends pulumi.CustomResource {
     /**
      * The domains the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly domainGrants: pulumi.Output<outputs.UserDomainGrant[]>;
+    declare public readonly domainGrants: pulumi.Output<outputs.UserDomainGrant[] | undefined>;
     /**
      * The email address of the user.
      */
@@ -122,7 +122,7 @@ export class User extends pulumi.CustomResource {
     /**
      * The firewalls the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly firewallGrants: pulumi.Output<outputs.UserFirewallGrant[]>;
+    declare public readonly firewallGrants: pulumi.Output<outputs.UserFirewallGrant[] | undefined>;
     /**
      * A structure containing the Account-level grants a User has.
      */
@@ -130,25 +130,29 @@ export class User extends pulumi.CustomResource {
     /**
      * The images the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly imageGrants: pulumi.Output<outputs.UserImageGrant[]>;
+    declare public readonly imageGrants: pulumi.Output<outputs.UserImageGrant[] | undefined>;
     /**
      * The Linodes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly linodeGrants: pulumi.Output<outputs.UserLinodeGrant[]>;
+    declare public readonly linodeGrants: pulumi.Output<outputs.UserLinodeGrant[] | undefined>;
     /**
      * The longview the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly longviewGrants: pulumi.Output<outputs.UserLongviewGrant[]>;
+    declare public readonly longviewGrants: pulumi.Output<outputs.UserLongviewGrant[] | undefined>;
     /**
      * The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly nodebalancerGrants: pulumi.Output<outputs.UserNodebalancerGrant[]>;
+    declare public readonly nodebalancerGrants: pulumi.Output<outputs.UserNodebalancerGrant[] | undefined>;
     /**
      * If true, this user will only have explicit permissions granted.
+     *
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
      *
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      *
      * The following arguments are sets of entity grants:
+     *
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      */
     declare public readonly restricted: pulumi.Output<boolean | undefined>;
     /**
@@ -158,11 +162,15 @@ export class User extends pulumi.CustomResource {
     /**
      * The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly stackscriptGrants: pulumi.Output<outputs.UserStackscriptGrant[]>;
+    declare public readonly stackscriptGrants: pulumi.Output<outputs.UserStackscriptGrant[] | undefined>;
     /**
      * Whether the user has two-factor-authentication enabled.
      */
     declare public /*out*/ readonly tfaEnabled: pulumi.Output<boolean>;
+    /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     */
+    declare public /*out*/ readonly tfaEnforced: pulumi.Output<boolean>;
     /**
      * The type of this user.
      */
@@ -174,11 +182,11 @@ export class User extends pulumi.CustomResource {
     /**
      * The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly volumeGrants: pulumi.Output<outputs.UserVolumeGrant[]>;
+    declare public readonly volumeGrants: pulumi.Output<outputs.UserVolumeGrant[] | undefined>;
     /**
      * The Virtual Private Clouds (VPCs) the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
      */
-    declare public readonly vpcGrants: pulumi.Output<outputs.UserVpcGrant[]>;
+    declare public readonly vpcGrants: pulumi.Output<outputs.UserVpcGrant[] | undefined>;
 
     /**
      * Create a User resource with the given unique name, arguments, and options.
@@ -205,6 +213,7 @@ export class User extends pulumi.CustomResource {
             resourceInputs["sshKeys"] = state?.sshKeys;
             resourceInputs["stackscriptGrants"] = state?.stackscriptGrants;
             resourceInputs["tfaEnabled"] = state?.tfaEnabled;
+            resourceInputs["tfaEnforced"] = state?.tfaEnforced;
             resourceInputs["userType"] = state?.userType;
             resourceInputs["username"] = state?.username;
             resourceInputs["volumeGrants"] = state?.volumeGrants;
@@ -232,6 +241,7 @@ export class User extends pulumi.CustomResource {
             resourceInputs["vpcGrants"] = args?.vpcGrants;
             resourceInputs["sshKeys"] = undefined /*out*/;
             resourceInputs["tfaEnabled"] = undefined /*out*/;
+            resourceInputs["tfaEnforced"] = undefined /*out*/;
             resourceInputs["userType"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -278,9 +288,13 @@ export interface UserState {
     /**
      * If true, this user will only have explicit permissions granted.
      *
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     *
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      *
      * The following arguments are sets of entity grants:
+     *
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      */
     restricted?: pulumi.Input<boolean | undefined>;
     /**
@@ -295,6 +309,10 @@ export interface UserState {
      * Whether the user has two-factor-authentication enabled.
      */
     tfaEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     */
+    tfaEnforced?: pulumi.Input<boolean | undefined>;
     /**
      * The type of this user.
      */
@@ -352,9 +370,13 @@ export interface UserArgs {
     /**
      * If true, this user will only have explicit permissions granted.
      *
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     *
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      *
      * The following arguments are sets of entity grants:
+     *
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      */
     restricted?: pulumi.Input<boolean | undefined>;
     /**

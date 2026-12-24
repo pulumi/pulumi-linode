@@ -22,7 +22,8 @@ class AccountSettingsArgs:
                  backups_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  interfaces_for_new_linodes: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_helper: pulumi.Input[Optional[_builtins.bool]] = None):
+                 network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a AccountSettings resource.
 
@@ -30,6 +31,7 @@ class AccountSettingsArgs:
         :param pulumi.Input[_builtins.str] interfaces_for_new_linodes: Type of interfaces for new Linode instances. Available values are `"legacy_config_only"`, `"legacy_config_default_but_linode_allowed"`, `"linode_default_but_legacy_config_allowed"`, and `"linode_only"`.
         :param pulumi.Input[_builtins.str] maintenance_policy: The default maintenance policy for this account. Examples are `"linode/migrate"` and `"linode/power_off_on"`. Defaults to `"linode/migrate"`.
         :param pulumi.Input[_builtins.bool] network_helper: Enables network helper across all users by default for new Linodes and Linode Configs.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
         """
         if backups_enabled is not None:
             pulumi.set(__self__, "backups_enabled", backups_enabled)
@@ -39,6 +41,8 @@ class AccountSettingsArgs:
             pulumi.set(__self__, "maintenance_policy", maintenance_policy)
         if network_helper is not None:
             pulumi.set(__self__, "network_helper", network_helper)
+        if tfa_enforced is not None:
+            pulumi.set(__self__, "tfa_enforced", tfa_enforced)
 
     @_builtins.property
     @pulumi.getter(name="backupsEnabled")
@@ -88,6 +92,18 @@ class AccountSettingsArgs:
     def network_helper(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "network_helper", value)
 
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        """
+        return pulumi.get(self, "tfa_enforced")
+
+    @tfa_enforced.setter
+    def tfa_enforced(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tfa_enforced", value)
+
 
 @pulumi.input_type
 class _AccountSettingsState:
@@ -98,7 +114,8 @@ class _AccountSettingsState:
                  maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  managed: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
-                 object_storage: pulumi.Input[Optional[_builtins.str]] = None):
+                 object_storage: pulumi.Input[Optional[_builtins.str]] = None,
+                 tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering AccountSettings resources.
 
@@ -109,6 +126,7 @@ class _AccountSettingsState:
         :param pulumi.Input[_builtins.bool] managed: Enables monitoring for connectivity, response, and total request time.
         :param pulumi.Input[_builtins.bool] network_helper: Enables network helper across all users by default for new Linodes and Linode Configs.
         :param pulumi.Input[_builtins.str] object_storage: A string describing the status of this account's Object Storage service enrollment.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
         """
         if backups_enabled is not None:
             pulumi.set(__self__, "backups_enabled", backups_enabled)
@@ -124,6 +142,8 @@ class _AccountSettingsState:
             pulumi.set(__self__, "network_helper", network_helper)
         if object_storage is not None:
             pulumi.set(__self__, "object_storage", object_storage)
+        if tfa_enforced is not None:
+            pulumi.set(__self__, "tfa_enforced", tfa_enforced)
 
     @_builtins.property
     @pulumi.getter(name="backupsEnabled")
@@ -209,6 +229,18 @@ class _AccountSettingsState:
     def object_storage(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "object_storage", value)
 
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        """
+        return pulumi.get(self, "tfa_enforced")
+
+    @tfa_enforced.setter
+    def tfa_enforced(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tfa_enforced", value)
+
 
 @pulumi.type_token("linode:index/accountSettings:AccountSettings")
 class AccountSettings(pulumi.CustomResource):
@@ -220,6 +252,7 @@ class AccountSettings(pulumi.CustomResource):
                  interfaces_for_new_linodes: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages the settings of a Linode account.
@@ -251,6 +284,7 @@ class AccountSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] interfaces_for_new_linodes: Type of interfaces for new Linode instances. Available values are `"legacy_config_only"`, `"legacy_config_default_but_linode_allowed"`, `"linode_default_but_legacy_config_allowed"`, and `"linode_only"`.
         :param pulumi.Input[_builtins.str] maintenance_policy: The default maintenance policy for this account. Examples are `"linode/migrate"` and `"linode/power_off_on"`. Defaults to `"linode/migrate"`.
         :param pulumi.Input[_builtins.bool] network_helper: Enables network helper across all users by default for new Linodes and Linode Configs.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
         """
         ...
     @overload
@@ -301,6 +335,7 @@ class AccountSettings(pulumi.CustomResource):
                  interfaces_for_new_linodes: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -314,6 +349,7 @@ class AccountSettings(pulumi.CustomResource):
             __props__.__dict__["interfaces_for_new_linodes"] = interfaces_for_new_linodes
             __props__.__dict__["maintenance_policy"] = maintenance_policy
             __props__.__dict__["network_helper"] = network_helper
+            __props__.__dict__["tfa_enforced"] = tfa_enforced
             __props__.__dict__["longview_subscription"] = None
             __props__.__dict__["managed"] = None
             __props__.__dict__["object_storage"] = None
@@ -333,7 +369,8 @@ class AccountSettings(pulumi.CustomResource):
             maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
             managed: pulumi.Input[Optional[_builtins.bool]] = None,
             network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
-            object_storage: pulumi.Input[Optional[_builtins.str]] = None) -> 'AccountSettings':
+            object_storage: pulumi.Input[Optional[_builtins.str]] = None,
+            tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None) -> 'AccountSettings':
         """
         Get an existing AccountSettings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -348,6 +385,7 @@ class AccountSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] managed: Enables monitoring for connectivity, response, and total request time.
         :param pulumi.Input[_builtins.bool] network_helper: Enables network helper across all users by default for new Linodes and Linode Configs.
         :param pulumi.Input[_builtins.str] object_storage: A string describing the status of this account's Object Storage service enrollment.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -360,6 +398,7 @@ class AccountSettings(pulumi.CustomResource):
         __props__.__dict__["managed"] = managed
         __props__.__dict__["network_helper"] = network_helper
         __props__.__dict__["object_storage"] = object_storage
+        __props__.__dict__["tfa_enforced"] = tfa_enforced
         return AccountSettings(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -371,7 +410,8 @@ class AccountSettings(pulumi.CustomResource):
             maintenance_policy: pulumi.Input[Optional[_builtins.str]] = None,
             managed: pulumi.Input[Optional[_builtins.bool]] = None,
             network_helper: pulumi.Input[Optional[_builtins.bool]] = None,
-            object_storage: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            object_storage: pulumi.Input[Optional[_builtins.str]] = None,
+            tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["backupsEnabled"] = backups_enabled
         __props__["interfacesForNewLinodes"] = interfaces_for_new_linodes
@@ -380,6 +420,7 @@ class AccountSettings(pulumi.CustomResource):
         __props__["managed"] = managed
         __props__["networkHelper"] = network_helper
         __props__["objectStorage"] = object_storage
+        __props__["tfaEnforced"] = tfa_enforced
         return pulumi.runtime.exists_resource(None, 'linode:index/accountSettings:AccountSettings', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -437,4 +478,12 @@ class AccountSettings(pulumi.CustomResource):
         A string describing the status of this account's Object Storage service enrollment.
         """
         return pulumi.get(self, "object_storage")
+
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        """
+        return pulumi.get(self, "tfa_enforced")
 

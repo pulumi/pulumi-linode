@@ -13,13 +13,7 @@ namespace Pulumi.Linode.Outputs
     [OutputType]
     public sealed class GetInstanceTypesTypeAddonBackupPriceResult
     {
-        /// <summary>
-        /// The cost (in US dollars) per hour to add Backups service.
-        /// </summary>
         public readonly double Hourly;
-        /// <summary>
-        /// The cost (in US dollars) per month to add Backups service.
-        /// </summary>
         public readonly double Monthly;
 
         [OutputConstructor]

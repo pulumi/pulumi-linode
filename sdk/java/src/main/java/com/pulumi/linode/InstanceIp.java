@@ -212,14 +212,14 @@ public class InstanceIp extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     @Export(name="vpcNat11s", refs={List.class,InstanceIpVpcNat11.class}, tree="[0,1]")
     private Output<List<InstanceIpVpcNat11>> vpcNat11s;
 
     /**
-     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     public Output<List<InstanceIpVpcNat11>> vpcNat11s() {

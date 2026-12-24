@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfacePublicIpv4Result
     {
         /// <summary>
-        /// IPv4 addresses assigned to this interface.
+        /// (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfacePublicIpv4AddressResult> Addresses;
         /// <summary>
-        /// IPv4 addresses shared with other Linodes.
+        /// (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `Ranges`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfacePublicIpv4SharedResult> Shareds;
 

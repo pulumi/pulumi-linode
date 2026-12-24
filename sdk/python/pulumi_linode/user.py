@@ -48,9 +48,13 @@ class UserArgs:
         :param pulumi.Input[Sequence[pulumi.Input['UserNodebalancerGrantArgs']]] nodebalancer_grants: The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] restricted: If true, this user will only have explicit permissions granted.
                
+               Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+               
                * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
                
                The following arguments are sets of entity grants:
+               
+               Omitting all blocks for an entity grant set removes all grants of that type from the user.
         :param pulumi.Input[Sequence[pulumi.Input['UserStackscriptGrantArgs']]] stackscript_grants: The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[Sequence[pulumi.Input['UserVolumeGrantArgs']]] volume_grants: The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[Sequence[pulumi.Input['UserVpcGrantArgs']]] vpc_grants: The Virtual Private Clouds (VPCs) the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
@@ -194,9 +198,13 @@ class UserArgs:
         """
         If true, this user will only have explicit permissions granted.
 
+        Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+
         * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 
         The following arguments are sets of entity grants:
+
+        Omitting all blocks for an entity grant set removes all grants of that type from the user.
         """
         return pulumi.get(self, "restricted")
 
@@ -256,6 +264,7 @@ class _UserState:
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  stackscript_grants: pulumi.Input[Optional[Sequence[pulumi.Input['UserStackscriptGrantArgs']]]] = None,
                  tfa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
                  user_type: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_grants: pulumi.Input[Optional[Sequence[pulumi.Input['UserVolumeGrantArgs']]]] = None,
@@ -273,12 +282,17 @@ class _UserState:
         :param pulumi.Input[Sequence[pulumi.Input['UserNodebalancerGrantArgs']]] nodebalancer_grants: The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] restricted: If true, this user will only have explicit permissions granted.
                
+               Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+               
                * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
                
                The following arguments are sets of entity grants:
+               
+               Omitting all blocks for an entity grant set removes all grants of that type from the user.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: A list of the User's SSH keys.
         :param pulumi.Input[Sequence[pulumi.Input['UserStackscriptGrantArgs']]] stackscript_grants: The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] tfa_enabled: Whether the user has two-factor-authentication enabled.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
         :param pulumi.Input[_builtins.str] user_type: The type of this user.
         :param pulumi.Input[_builtins.str] username: The username of the user.
         :param pulumi.Input[Sequence[pulumi.Input['UserVolumeGrantArgs']]] volume_grants: The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
@@ -308,6 +322,8 @@ class _UserState:
             pulumi.set(__self__, "stackscript_grants", stackscript_grants)
         if tfa_enabled is not None:
             pulumi.set(__self__, "tfa_enabled", tfa_enabled)
+        if tfa_enforced is not None:
+            pulumi.set(__self__, "tfa_enforced", tfa_enforced)
         if user_type is not None:
             pulumi.set(__self__, "user_type", user_type)
         if username is not None:
@@ -419,9 +435,13 @@ class _UserState:
         """
         If true, this user will only have explicit permissions granted.
 
+        Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+
         * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 
         The following arguments are sets of entity grants:
+
+        Omitting all blocks for an entity grant set removes all grants of that type from the user.
         """
         return pulumi.get(self, "restricted")
 
@@ -464,6 +484,18 @@ class _UserState:
     @tfa_enabled.setter
     def tfa_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "tfa_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+        """
+        return pulumi.get(self, "tfa_enforced")
+
+    @tfa_enforced.setter
+    def tfa_enforced(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tfa_enforced", value)
 
     @_builtins.property
     @pulumi.getter(name="userType")
@@ -611,9 +643,13 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserNodebalancerGrantArgs', 'UserNodebalancerGrantArgsDict', 'outputs.UserNodebalancerGrant']]]] nodebalancer_grants: The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] restricted: If true, this user will only have explicit permissions granted.
                
+               Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+               
                * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
                
                The following arguments are sets of entity grants:
+               
+               Omitting all blocks for an entity grant set removes all grants of that type from the user.
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserStackscriptGrantArgs', 'UserStackscriptGrantArgsDict', 'outputs.UserStackscriptGrant']]]] stackscript_grants: The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.str] username: The username of the user.
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserVolumeGrantArgs', 'UserVolumeGrantArgsDict', 'outputs.UserVolumeGrant']]]] volume_grants: The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
@@ -746,6 +782,7 @@ class User(pulumi.CustomResource):
             __props__.__dict__["vpc_grants"] = vpc_grants
             __props__.__dict__["ssh_keys"] = None
             __props__.__dict__["tfa_enabled"] = None
+            __props__.__dict__["tfa_enforced"] = None
             __props__.__dict__["user_type"] = None
         super(User, __self__).__init__(
             'linode:index/user:User',
@@ -769,6 +806,7 @@ class User(pulumi.CustomResource):
             ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             stackscript_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserStackscriptGrantArgs', 'UserStackscriptGrantArgsDict', 'outputs.UserStackscriptGrant']]]]] = None,
             tfa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
             user_type: pulumi.Input[Optional[_builtins.str]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None,
             volume_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserVolumeGrantArgs', 'UserVolumeGrantArgsDict', 'outputs.UserVolumeGrant']]]]] = None,
@@ -790,12 +828,17 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserNodebalancerGrantArgs', 'UserNodebalancerGrantArgsDict', 'outputs.UserNodebalancerGrant']]]] nodebalancer_grants: The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] restricted: If true, this user will only have explicit permissions granted.
                
+               Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+               
                * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
                
                The following arguments are sets of entity grants:
+               
+               Omitting all blocks for an entity grant set removes all grants of that type from the user.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: A list of the User's SSH keys.
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserStackscriptGrantArgs', 'UserStackscriptGrantArgsDict', 'outputs.UserStackscriptGrant']]]] stackscript_grants: The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         :param pulumi.Input[_builtins.bool] tfa_enabled: Whether the user has two-factor-authentication enabled.
+        :param pulumi.Input[_builtins.bool] tfa_enforced: Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
         :param pulumi.Input[_builtins.str] user_type: The type of this user.
         :param pulumi.Input[_builtins.str] username: The username of the user.
         :param pulumi.Input[Sequence[pulumi.Input[Union['UserVolumeGrantArgs', 'UserVolumeGrantArgsDict', 'outputs.UserVolumeGrant']]]] volume_grants: The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
@@ -817,6 +860,7 @@ class User(pulumi.CustomResource):
         __props__.__dict__["ssh_keys"] = ssh_keys
         __props__.__dict__["stackscript_grants"] = stackscript_grants
         __props__.__dict__["tfa_enabled"] = tfa_enabled
+        __props__.__dict__["tfa_enforced"] = tfa_enforced
         __props__.__dict__["user_type"] = user_type
         __props__.__dict__["username"] = username
         __props__.__dict__["volume_grants"] = volume_grants
@@ -838,6 +882,7 @@ class User(pulumi.CustomResource):
             ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             stackscript_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserStackscriptGrantArgs', 'UserStackscriptGrantArgsDict', 'outputs.UserStackscriptGrant']]]]] = None,
             tfa_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            tfa_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
             user_type: pulumi.Input[Optional[_builtins.str]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None,
             volume_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserVolumeGrantArgs', 'UserVolumeGrantArgsDict', 'outputs.UserVolumeGrant']]]]] = None,
@@ -855,6 +900,7 @@ class User(pulumi.CustomResource):
         __props__["sshKeys"] = ssh_keys
         __props__["stackscriptGrants"] = stackscript_grants
         __props__["tfaEnabled"] = tfa_enabled
+        __props__["tfaEnforced"] = tfa_enforced
         __props__["userType"] = user_type
         __props__["username"] = username
         __props__["volumeGrants"] = volume_grants
@@ -863,7 +909,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="domainGrants")
-    def domain_grants(self) -> pulumi.Output[Sequence['outputs.UserDomainGrant']]:
+    def domain_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserDomainGrant']]]:
         """
         The domains the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -879,7 +925,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="firewallGrants")
-    def firewall_grants(self) -> pulumi.Output[Sequence['outputs.UserFirewallGrant']]:
+    def firewall_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserFirewallGrant']]]:
         """
         The firewalls the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -895,7 +941,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="imageGrants")
-    def image_grants(self) -> pulumi.Output[Sequence['outputs.UserImageGrant']]:
+    def image_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserImageGrant']]]:
         """
         The images the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -903,7 +949,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="linodeGrants")
-    def linode_grants(self) -> pulumi.Output[Sequence['outputs.UserLinodeGrant']]:
+    def linode_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserLinodeGrant']]]:
         """
         The Linodes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -911,7 +957,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="longviewGrants")
-    def longview_grants(self) -> pulumi.Output[Sequence['outputs.UserLongviewGrant']]:
+    def longview_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserLongviewGrant']]]:
         """
         The longview the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -919,7 +965,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="nodebalancerGrants")
-    def nodebalancer_grants(self) -> pulumi.Output[Sequence['outputs.UserNodebalancerGrant']]:
+    def nodebalancer_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserNodebalancerGrant']]]:
         """
         The NodeBalancers the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -931,9 +977,13 @@ class User(pulumi.CustomResource):
         """
         If true, this user will only have explicit permissions granted.
 
+        Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+
         * `global_grants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 
         The following arguments are sets of entity grants:
+
+        Omitting all blocks for an entity grant set removes all grants of that type from the user.
         """
         return pulumi.get(self, "restricted")
 
@@ -947,7 +997,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="stackscriptGrants")
-    def stackscript_grants(self) -> pulumi.Output[Sequence['outputs.UserStackscriptGrant']]:
+    def stackscript_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserStackscriptGrant']]]:
         """
         The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -960,6 +1010,14 @@ class User(pulumi.CustomResource):
         Whether the user has two-factor-authentication enabled.
         """
         return pulumi.get(self, "tfa_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="tfaEnforced")
+    def tfa_enforced(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+        """
+        return pulumi.get(self, "tfa_enforced")
 
     @_builtins.property
     @pulumi.getter(name="userType")
@@ -979,7 +1037,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="volumeGrants")
-    def volume_grants(self) -> pulumi.Output[Sequence['outputs.UserVolumeGrant']]:
+    def volume_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserVolumeGrant']]]:
         """
         The volumes the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """
@@ -987,7 +1045,7 @@ class User(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="vpcGrants")
-    def vpc_grants(self) -> pulumi.Output[Sequence['outputs.UserVpcGrant']]:
+    def vpc_grants(self) -> pulumi.Output[Optional[Sequence['outputs.UserVpcGrant']]]:
         """
         The Virtual Private Clouds (VPCs) the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
         """

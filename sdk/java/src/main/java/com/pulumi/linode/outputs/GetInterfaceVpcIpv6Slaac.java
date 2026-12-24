@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpcIpv6Slaac {
     /**
-     * @return The assigned IPv6 address within the range.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     private String address;
@@ -23,7 +23,7 @@ public final class GetInterfaceVpcIpv6Slaac {
 
     private GetInterfaceVpcIpv6Slaac() {}
     /**
-     * @return The assigned IPv6 address within the range.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     public String address() {

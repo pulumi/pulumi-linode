@@ -53,36 +53,57 @@ class GetInterfaceResult:
     @_builtins.property
     @pulumi.getter(name="defaultRoute")
     def default_route(self) -> 'outputs.GetInterfaceDefaultRouteResult':
+        """
+        (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
+        """
         return pulumi.get(self, "default_route")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of the NAT gateway.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="linodeId")
     def linode_id(self) -> _builtins.int:
+        """
+        The ID of the Linode that this shared address belongs to.
+        """
         return pulumi.get(self, "linode_id")
 
     @_builtins.property
     @pulumi.getter
     def public(self) -> 'outputs.GetInterfacePublicResult':
+        """
+        (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
+        """
         return pulumi.get(self, "public")
 
     @_builtins.property
     @pulumi.getter(name="rdmaVpc")
     def rdma_vpc(self) -> 'outputs.GetInterfaceRdmaVpcResult':
+        """
+        (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
+        """
         return pulumi.get(self, "rdma_vpc")
 
     @_builtins.property
     @pulumi.getter
     def vlan(self) -> 'outputs.GetInterfaceVlanResult':
+        """
+        (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
+        """
         return pulumi.get(self, "vlan")
 
     @_builtins.property
     @pulumi.getter
     def vpc(self) -> 'outputs.GetInterfaceVpcResult':
+        """
+        (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
+        """
         return pulumi.get(self, "vpc")
 
 
@@ -105,7 +126,41 @@ def get_interface(id: Optional[_builtins.str] = None,
                   linode_id: Optional[_builtins.int] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInterfaceResult:
     """
-    Use this data source to access information about an existing resource.
+    Provides information about a Linode interface.
+
+    This data source is specifically for Linode interfaces. For legacy config interfaces, see the `InstanceConfig` resource.
+
+    For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+
+    ## Example Usage
+
+    The following example shows how one might use this data source to access information about a Linode interface.
+
+    ```python
+    import pulumi
+    import pulumi_linode as linode
+
+    foo = linode.get_interface(id="67890",
+        linode_id=12345)
+    pulumi.export("interface", foo)
+    ```
+
+    ### VPC Interface NAT Gateway Example
+
+    The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+
+    ```python
+    import pulumi
+    import pulumi_linode as linode
+
+    vpc = linode.get_interface(id=vpc_linode_interface["id"],
+        linode_id=my_instance["id"])
+    pulumi.export("natgatewayAddresses", vpc.vpc.ipv4.natgateway.addresses)
+    ```
+
+
+    :param _builtins.str id: The ID of the Linode interface.
+    :param _builtins.int linode_id: The ID of the Linode the interface is attached to.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -125,7 +180,41 @@ def get_interface_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                          linode_id: pulumi.Input[Optional[_builtins.int]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInterfaceResult]:
     """
-    Use this data source to access information about an existing resource.
+    Provides information about a Linode interface.
+
+    This data source is specifically for Linode interfaces. For legacy config interfaces, see the `InstanceConfig` resource.
+
+    For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+
+    ## Example Usage
+
+    The following example shows how one might use this data source to access information about a Linode interface.
+
+    ```python
+    import pulumi
+    import pulumi_linode as linode
+
+    foo = linode.get_interface(id="67890",
+        linode_id=12345)
+    pulumi.export("interface", foo)
+    ```
+
+    ### VPC Interface NAT Gateway Example
+
+    The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+
+    ```python
+    import pulumi
+    import pulumi_linode as linode
+
+    vpc = linode.get_interface(id=vpc_linode_interface["id"],
+        linode_id=my_instance["id"])
+    pulumi.export("natgatewayAddresses", vpc.vpc.ipv4.natgateway.addresses)
+    ```
+
+
+    :param _builtins.str id: The ID of the Linode interface.
+    :param _builtins.int linode_id: The ID of the Linode the interface is attached to.
     """
     __args__ = dict()
     __args__['id'] = id

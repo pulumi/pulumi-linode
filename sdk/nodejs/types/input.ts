@@ -148,6 +148,70 @@ export interface DatabasePostgresqlV2Updates {
     hourOfDay?: pulumi.Input<number | undefined>;
 }
 
+export interface DatabaseValkeyV2PendingUpdate {
+    /**
+     * The time when a mandatory update needs to be applied.
+     */
+    deadline?: pulumi.Input<string | undefined>;
+    /**
+     * A description of the update.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * The date and time a maintenance update will be applied.
+     */
+    plannedFor?: pulumi.Input<string | undefined>;
+}
+
+export interface DatabaseValkeyV2PrivateNetwork {
+    /**
+     * Set to `true` to allow clients outside of the VPC to connect to the database using a public IP address.
+     */
+    publicAccess?: pulumi.Input<boolean | undefined>;
+    /**
+     * The ID of the VPC subnet to restrict access to this database using.
+     */
+    subnetId: pulumi.Input<number>;
+    /**
+     * The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     */
+    vpcId: pulumi.Input<number>;
+}
+
+export interface DatabaseValkeyV2Timeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface DatabaseValkeyV2Updates {
+    /**
+     * The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     */
+    dayOfWeek?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum maintenance window time in hours. Currently can only be 4.
+     */
+    duration?: pulumi.Input<number | undefined>;
+    /**
+     * How frequently maintenance occurs. Currently can only be weekly.
+     */
+    frequency?: pulumi.Input<string | undefined>;
+    /**
+     * How frequently maintenance occurs. Currently can only be weekly.
+     */
+    hourOfDay?: pulumi.Input<number | undefined>;
+}
+
 export interface FirewallDevice {
     /**
      * The ID of the underlying entity this device references (i.e. the Linode's ID).
@@ -1310,6 +1374,96 @@ export interface GetMonitorLogsStreamsFilterArgs {
     values: pulumi.Input<pulumi.Input<string>[]>;
 }
 
+export interface GetNatgatewayAddressesFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewayAddressesFilterArgs {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetNatgatewayTypesFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewayTypesFilterArgs {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetNatgatewaysFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewaysFilterArgs {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
 export interface GetNbTypesFilter {
     /**
      * The type of comparison to use for this filter.
@@ -1396,6 +1550,96 @@ export interface GetNetworkingIpsFilterArgs {
     name: pulumi.Input<string>;
     /**
      * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetNfsFilesystemsFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsFilesystemsFilterArgs {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetNfsQuotasFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsQuotasFilterArgs {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface GetNfsSpacesFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsSpacesFilterArgs {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The value(s) to be used in the filter.
      */
     values: pulumi.Input<pulumi.Input<string>[]>;
 }
@@ -2789,7 +3033,7 @@ export interface InstanceBackup {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      */
     schedules?: pulumi.Input<pulumi.Input<inputs.InstanceBackupSchedule>[] | undefined>;
 }
@@ -2869,7 +3113,7 @@ export interface InstanceConfigDevice {
 
 export interface InstanceConfigDevices {
     /**
-     * ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskId` or `volumeId`. Referenced with an index (e.g. `sda.0.disk_id`).
+     * ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskId` or `volumeId`. Referenced with an index (e.g. `sda[0].disk_id`).
      */
     sda?: pulumi.Input<inputs.InstanceConfigDevicesSda | undefined>;
     /**
@@ -3908,9 +4152,9 @@ export interface InstanceConfigInterface {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: pulumi.Input<boolean | undefined>;
     /**
@@ -4079,9 +4323,9 @@ export interface InstanceInterface {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: pulumi.Input<boolean | undefined>;
     /**
@@ -4238,9 +4482,9 @@ export interface InstanceLinodeInterfacePublicIpv4Address {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: pulumi.Input<boolean | undefined>;
 }
@@ -4333,9 +4577,9 @@ export interface InstanceLinodeInterfaceVpcIpv4Address {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: pulumi.Input<boolean | undefined>;
 }
@@ -4380,7 +4624,7 @@ export interface InstanceSpec {
      */
     acceleratedDevices?: pulumi.Input<number | undefined>;
     /**
-     * The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+     * The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image without specifying disks.
      */
     disk?: pulumi.Input<number | undefined>;
     /**
@@ -4451,7 +4695,7 @@ export interface InterfacePublicIpv4Address {
 
 export interface InterfacePublicIpv4AssignedAddress {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -4462,7 +4706,7 @@ export interface InterfacePublicIpv4AssignedAddress {
 
 export interface InterfacePublicIpv4Shared {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -4521,7 +4765,7 @@ export interface InterfacePublicIpv6Shared {
 
 export interface InterfacePublicIpv6Slaac {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -4603,6 +4847,10 @@ export interface InterfaceVpcIpv4 {
      */
     assignedRanges?: pulumi.Input<pulumi.Input<inputs.InterfaceVpcIpv4AssignedRange>[] | undefined>;
     /**
+     * (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     */
+    natgateway?: pulumi.Input<inputs.InterfaceVpcIpv4Natgateway | undefined>;
+    /**
      * IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
      */
     ranges?: pulumi.Input<pulumi.Input<inputs.InterfaceVpcIpv4Range>[] | undefined>;
@@ -4625,7 +4873,7 @@ export interface InterfaceVpcIpv4Address {
 
 export interface InterfaceVpcIpv4AssignedAddress {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -4643,6 +4891,55 @@ export interface InterfaceVpcIpv4AssignedRange {
      * The IPv6 network range in CIDR notation.
      */
     range?: pulumi.Input<string | undefined>;
+}
+
+export interface InterfaceVpcIpv4Natgateway {
+    /**
+     * The public IPv4 addresses of the NAT gateway used by this interface.
+     */
+    addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The ID of the NAT gateway.
+     */
+    id?: pulumi.Input<number | undefined>;
+    /**
+     * The label of the NAT gateway.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The number of portsets currently assigned to the NAT gateway.
+     */
+    portsetAssignments?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of portsets the NAT gateway can assign.
+     */
+    portsetCapacity?: pulumi.Input<number | undefined>;
+    /**
+     * (Nested Attribute List) The portsets assigned to the NAT gateway.
+     */
+    portsets?: pulumi.Input<pulumi.Input<inputs.InterfaceVpcIpv4NatgatewayPortset>[] | undefined>;
+}
+
+export interface InterfaceVpcIpv4NatgatewayPortset {
+    /**
+     * The public IP address of the portset.
+     */
+    address?: pulumi.Input<string | undefined>;
+    /**
+     * (Nested Attribute List) The port ranges assigned to the portset.
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.InterfaceVpcIpv4NatgatewayPortsetPort>[] | undefined>;
+}
+
+export interface InterfaceVpcIpv4NatgatewayPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end?: pulumi.Input<number | undefined>;
+    /**
+     * The first port in the range.
+     */
+    start?: pulumi.Input<number | undefined>;
 }
 
 export interface InterfaceVpcIpv4Range {
@@ -4684,7 +4981,7 @@ export interface InterfaceVpcIpv6AssignedRange {
 
 export interface InterfaceVpcIpv6AssignedSlaac {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address?: pulumi.Input<string | undefined>;
     /**
@@ -4715,7 +5012,7 @@ export interface LkeClusterControlPlane {
     /**
      * Enables audit logs on the cluster's control plane.
      *
-     * * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl.0.enabled`).
+     * * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl[0].enabled`).
      */
     auditLogsEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -4731,10 +5028,14 @@ export interface LkeClusterControlPlaneAcl {
     addresses?: pulumi.Input<pulumi.Input<inputs.LkeClusterControlPlaneAclAddress>[] | undefined>;
     /**
      * Defines default policy. A value of true results in a default policy of DENY. A value of false results in default policy of ALLOW, and has the same effect as delete the ACL configuration.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The unique identifier of the current revision of the control plane ACL. If not specified, one is generated by the API.
      *
      * * `addresses` - (Optional, Block List) A list of ip addresses to allow.
      */
-    enabled?: pulumi.Input<boolean | undefined>;
+    revisionId?: pulumi.Input<string | undefined>;
 }
 
 export interface LkeClusterControlPlaneAclAddress {
@@ -4882,7 +5183,7 @@ export interface LkeClusterPoolTaint {
     /**
      * The Kubernetes taint value.
      *
-     * * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler.0.min`).
+     * * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler[0].min`).
      */
     value: pulumi.Input<string>;
 }
@@ -5173,6 +5474,40 @@ export interface MonitorLogsStreamDetails {
     isAutoAddAllClustersEnabled?: pulumi.Input<boolean | undefined>;
 }
 
+export interface NatgatewayAddress {
+    /**
+     * The public IP address assigned to this NAT Gateway.
+     */
+    address: pulumi.Input<string>;
+}
+
+export interface NatgatewayVpcSubnet {
+    /**
+     * The ID of the NAT Gateway.
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * The label for the NAT Gateway.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the attached vpc_subnet.
+     */
+    type?: pulumi.Input<string | undefined>;
+    /**
+     * The API URL of the attached VPC subnet.
+     */
+    url?: pulumi.Input<string | undefined>;
+    /**
+     * The unique ID of the parent VPC.
+     */
+    vpcId?: pulumi.Input<string | undefined>;
+    /**
+     * The label of the parent VPC.
+     */
+    vpcLabel?: pulumi.Input<string | undefined>;
+}
+
 export interface NetworkingIpAssignedEntity {
     /**
      * The ID of the entity.
@@ -5247,6 +5582,172 @@ export interface NetworkingIpVpcNat11 {
      * The `id` of the VPC configured for this Interface.
      */
     vpcId: pulumi.Input<number>;
+}
+
+export interface NfsFilesystemAccessPolicyLinodeAcl {
+    /**
+     * The ID of the Linode.
+     */
+    id?: pulumi.Input<number | undefined>;
+    /**
+     * The resolved IPv6 address of the Linode.
+     */
+    ipv6?: pulumi.Input<string | undefined>;
+    /**
+     * The label of the Linode.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The relative URL of the Linode.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface NfsFilesystemStats {
+    /**
+     * When these statistics were collected.
+     */
+    collectedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Capacity currently in use, in bytes.
+     */
+    usedCapacityBytes?: pulumi.Input<number | undefined>;
+    /**
+     * Number of files and directories currently in use.
+     */
+    usedFileCount?: pulumi.Input<number | undefined>;
+}
+
+export interface NfsQuotaUserGroupConfig {
+    /**
+     * The default limit applied to each group.
+     */
+    defaultGroupLimit?: pulumi.Input<inputs.NfsQuotaUserGroupConfigDefaultGroupLimit | undefined>;
+    /**
+     * The default limit applied to each user.
+     */
+    defaultUserLimit?: pulumi.Input<inputs.NfsQuotaUserGroupConfigDefaultUserLimit | undefined>;
+    /**
+     * Per-group quota limits.
+     */
+    groupLimits?: pulumi.Input<pulumi.Input<inputs.NfsQuotaUserGroupConfigGroupLimit>[] | undefined>;
+    /**
+     * Per-user quota limits.
+     */
+    userLimits?: pulumi.Input<pulumi.Input<inputs.NfsQuotaUserGroupConfigUserLimit>[] | undefined>;
+}
+
+export interface NfsQuotaUserGroupConfigDefaultGroupLimit {
+    /**
+     * The maximum capacity in bytes allowed by this limit.
+     */
+    maxCapacityBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of files allowed by this limit.
+     */
+    maxFileCount?: pulumi.Input<number | undefined>;
+}
+
+export interface NfsQuotaUserGroupConfigDefaultUserLimit {
+    /**
+     * The maximum capacity in bytes allowed by this limit.
+     */
+    maxCapacityBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of files allowed by this limit.
+     */
+    maxFileCount?: pulumi.Input<number | undefined>;
+}
+
+export interface NfsQuotaUserGroupConfigGroupLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: pulumi.Input<string>;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: pulumi.Input<string>;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount?: pulumi.Input<number | undefined>;
+}
+
+export interface NfsQuotaUserGroupConfigUserLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: pulumi.Input<string>;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: pulumi.Input<string>;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount?: pulumi.Input<number | undefined>;
+}
+
+export interface NfsSpaceAccessPolicyVpc {
+    /**
+     * The ID of the VPC.
+     */
+    id: pulumi.Input<number>;
+    /**
+     * The IDs of the subnets within the VPC to permit. When unset, all subnets in the VPC are permitted.
+     */
+    subnets?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+}
+
+export interface NfsSpaceAccessPolicyVpcAcl {
+    /**
+     * The ID of the subnet.
+     */
+    id?: pulumi.Input<number | undefined>;
+    /**
+     * The label of the subnet.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range?: pulumi.Input<string | undefined>;
+    /**
+     * (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+     */
+    subnets?: pulumi.Input<pulumi.Input<inputs.NfsSpaceAccessPolicyVpcAclSubnet>[] | undefined>;
+    /**
+     * The relative URL of the subnet.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface NfsSpaceAccessPolicyVpcAclSubnet {
+    /**
+     * The ID of the subnet.
+     */
+    id?: pulumi.Input<number | undefined>;
+    /**
+     * The label of the subnet.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range?: pulumi.Input<string | undefined>;
+    /**
+     * The relative URL of the subnet.
+     */
+    url?: pulumi.Input<string | undefined>;
 }
 
 export interface NodeBalancerConfigNodeStatus {
@@ -5422,9 +5923,9 @@ export interface ObjectStorageBucketLifecycleRule {
     /**
      * Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.
      *
-     * * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule.0.expiration.0.date`).
+     * * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule[0].expiration[0].date`).
      *
-     * * `noncurrentVersionExpiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule.0.noncurrent_version_expiration.0.days`).
+     * * `noncurrentVersionExpiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule[0].noncurrent_version_expiration[0].days`).
      */
     abortIncompleteMultipartUploadDays?: pulumi.Input<number | undefined>;
     /**
@@ -5862,7 +6363,7 @@ export interface VpcSubnet {
 
 export interface VpcSubnetDatabase {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: pulumi.Input<number>;
     /**
@@ -5870,7 +6371,7 @@ export interface VpcSubnetDatabase {
      */
     ipv4Range: pulumi.Input<string>;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: pulumi.Input<pulumi.Input<inputs.VpcSubnetDatabaseIpv6Range>[]>;
 }
@@ -5895,11 +6396,11 @@ export interface VpcSubnetIpv6 {
 
 export interface VpcSubnetLinode {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: pulumi.Input<number>;
     /**
-     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
      */
     interfaces: pulumi.Input<pulumi.Input<inputs.VpcSubnetLinodeInterface>[]>;
 }
@@ -5914,14 +6415,63 @@ export interface VpcSubnetLinodeInterface {
      */
     configId: pulumi.Input<number>;
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: pulumi.Input<number>;
 }
 
+export interface VpcSubnetNatgatewayDetails {
+    /**
+     * (Read-Only List) The addresses of the assigned NAT Gateway.
+     */
+    addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The ID of the assigned NAT Gateway.
+     */
+    id?: pulumi.Input<number | undefined>;
+    /**
+     * The label of the VPC. Only contains ASCII letters, digits and dashes.
+     */
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * The number of portset assignments on the assigned NAT Gateway.
+     */
+    portsetAssignments?: pulumi.Input<number | undefined>;
+    /**
+     * The total portset capacity of the assigned NAT Gateway.
+     */
+    portsetCapacity?: pulumi.Input<number | undefined>;
+    /**
+     * (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway_details.portsets.0.address`).
+     */
+    portsets?: pulumi.Input<pulumi.Input<inputs.VpcSubnetNatgatewayDetailsPortset>[] | undefined>;
+}
+
+export interface VpcSubnetNatgatewayDetailsPortset {
+    /**
+     * The address of the portset.
+     */
+    address?: pulumi.Input<string | undefined>;
+    /**
+     * (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+     */
+    ports?: pulumi.Input<pulumi.Input<inputs.VpcSubnetNatgatewayDetailsPortsetPort>[] | undefined>;
+}
+
+export interface VpcSubnetNatgatewayDetailsPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end?: pulumi.Input<number | undefined>;
+    /**
+     * The first port in the range.
+     */
+    start?: pulumi.Input<number | undefined>;
+}
+
 export interface VpcSubnetNodebalancer {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: pulumi.Input<number>;
     /**
@@ -5929,7 +6479,7 @@ export interface VpcSubnetNodebalancer {
      */
     ipv4Range: pulumi.Input<string>;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: pulumi.Input<pulumi.Input<inputs.VpcSubnetNodebalancerIpv6Range>[]>;
 }

@@ -43,6 +43,23 @@ import * as utilities from "./utilities";
  *     }],
  * });
  * ```
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as linode from "@pulumi/linode";
+ *
+ * const test = new linode.Natgateway("test", {
+ *     label: "test-natgateway",
+ *     region: "us-mia",
+ *     defaultPortsPerInterface: 4096,
+ *     useAutoscaling: true,
+ * });
+ * const testVpcSubnet = new linode.VpcSubnet("test", {
+ *     vpcId: testLinodeVpc.id,
+ *     label: "test-subnet",
+ *     ipv4: "10.0.0.0/24",
+ *     natgatewayId: test.id.apply(x =>Number(x)),
+ * });
+ * ```
  *
  * ## IPv6
  *
@@ -106,7 +123,7 @@ export class VpcSubnet extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly created: pulumi.Output<string>;
     /**
-     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      */
     declare public /*out*/ readonly databases: pulumi.Output<outputs.VpcSubnetDatabase[]>;
     /**
@@ -124,11 +141,19 @@ export class VpcSubnet extends pulumi.CustomResource {
      */
     declare public readonly label: pulumi.Output<string>;
     /**
-     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      */
     declare public /*out*/ readonly linodes: pulumi.Output<outputs.VpcSubnetLinode[]>;
     /**
-     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     */
+    declare public /*out*/ readonly natgatewayDetails: pulumi.Output<outputs.VpcSubnetNatgatewayDetails>;
+    /**
+     * The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+     */
+    declare public readonly natgatewayId: pulumi.Output<number | undefined>;
+    /**
+     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      */
     declare public /*out*/ readonly nodebalancers: pulumi.Output<outputs.VpcSubnetNodebalancer[]>;
     /**
@@ -163,6 +188,8 @@ export class VpcSubnet extends pulumi.CustomResource {
             resourceInputs["ipv6s"] = state?.ipv6s;
             resourceInputs["label"] = state?.label;
             resourceInputs["linodes"] = state?.linodes;
+            resourceInputs["natgatewayDetails"] = state?.natgatewayDetails;
+            resourceInputs["natgatewayId"] = state?.natgatewayId;
             resourceInputs["nodebalancers"] = state?.nodebalancers;
             resourceInputs["updated"] = state?.updated;
             resourceInputs["vpcId"] = state?.vpcId;
@@ -178,10 +205,12 @@ export class VpcSubnet extends pulumi.CustomResource {
             resourceInputs["ipv4"] = args?.ipv4;
             resourceInputs["ipv6s"] = args?.ipv6s;
             resourceInputs["label"] = args?.label;
+            resourceInputs["natgatewayId"] = args?.natgatewayId;
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["created"] = undefined /*out*/;
             resourceInputs["databases"] = undefined /*out*/;
             resourceInputs["linodes"] = undefined /*out*/;
+            resourceInputs["natgatewayDetails"] = undefined /*out*/;
             resourceInputs["nodebalancers"] = undefined /*out*/;
             resourceInputs["updated"] = undefined /*out*/;
             resourceInputs["vpcType"] = undefined /*out*/;
@@ -200,7 +229,7 @@ export interface VpcSubnetState {
      */
     created?: pulumi.Input<string | undefined>;
     /**
-     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      */
     databases?: pulumi.Input<pulumi.Input<inputs.VpcSubnetDatabase>[] | undefined>;
     /**
@@ -218,11 +247,19 @@ export interface VpcSubnetState {
      */
     label?: pulumi.Input<string | undefined>;
     /**
-     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      */
     linodes?: pulumi.Input<pulumi.Input<inputs.VpcSubnetLinode>[] | undefined>;
     /**
-     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     */
+    natgatewayDetails?: pulumi.Input<inputs.VpcSubnetNatgatewayDetails | undefined>;
+    /**
+     * The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+     */
+    natgatewayId?: pulumi.Input<number | undefined>;
+    /**
+     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      */
     nodebalancers?: pulumi.Input<pulumi.Input<inputs.VpcSubnetNodebalancer>[] | undefined>;
     /**
@@ -257,6 +294,10 @@ export interface VpcSubnetArgs {
      * The label of the VPC. Only contains ASCII letters, digits and dashes.
      */
     label: pulumi.Input<string>;
+    /**
+     * The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+     */
+    natgatewayId?: pulumi.Input<number | undefined>;
     /**
      * The id of the parent VPC for this VPC subnet.
      */

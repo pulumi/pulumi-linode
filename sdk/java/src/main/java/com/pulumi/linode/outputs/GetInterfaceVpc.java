@@ -13,38 +13,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpc {
     /**
-     * @return The IPv4 configuration for the VPC interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     private GetInterfaceVpcIpv4 ipv4;
     /**
-     * @return The IPv6 configuration for the VPC interface.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     private GetInterfaceVpcIpv6 ipv6;
     /**
-     * @return The ID of the VPC subnet.
+     * @return The ID of the RDMA VPC subnet.
      * 
      */
     private Integer subnetId;
 
     private GetInterfaceVpc() {}
     /**
-     * @return The IPv4 configuration for the VPC interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     public GetInterfaceVpcIpv4 ipv4() {
         return this.ipv4;
     }
     /**
-     * @return The IPv6 configuration for the VPC interface.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     public GetInterfaceVpcIpv6 ipv6() {
         return this.ipv6;
     }
     /**
-     * @return The ID of the VPC subnet.
+     * @return The ID of the RDMA VPC subnet.
      * 
      */
     public Integer subnetId() {

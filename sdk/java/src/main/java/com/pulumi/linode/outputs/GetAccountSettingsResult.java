@@ -47,6 +47,11 @@ public final class GetAccountSettingsResult {
      * 
      */
     private String objectStorage;
+    /**
+     * @return Whether two-factor authentication is required by default for account users.
+     * 
+     */
+    private Boolean tfaEnforced;
 
     private GetAccountSettingsResult() {}
     /**
@@ -101,6 +106,13 @@ public final class GetAccountSettingsResult {
     public String objectStorage() {
         return this.objectStorage;
     }
+    /**
+     * @return Whether two-factor authentication is required by default for account users.
+     * 
+     */
+    public Boolean tfaEnforced() {
+        return this.tfaEnforced;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -119,6 +131,7 @@ public final class GetAccountSettingsResult {
         private Boolean managed;
         private Boolean networkHelper;
         private String objectStorage;
+        private Boolean tfaEnforced;
         public Builder() {}
         public Builder(GetAccountSettingsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -130,6 +143,7 @@ public final class GetAccountSettingsResult {
     	      this.managed = defaults.managed;
     	      this.networkHelper = defaults.networkHelper;
     	      this.objectStorage = defaults.objectStorage;
+    	      this.tfaEnforced = defaults.tfaEnforced;
         }
 
         @CustomType.Setter
@@ -196,6 +210,14 @@ public final class GetAccountSettingsResult {
             this.objectStorage = objectStorage;
             return this;
         }
+        @CustomType.Setter
+        public Builder tfaEnforced(Boolean tfaEnforced) {
+            if (tfaEnforced == null) {
+              throw new MissingRequiredPropertyException("GetAccountSettingsResult", "tfaEnforced");
+            }
+            this.tfaEnforced = tfaEnforced;
+            return this;
+        }
         public GetAccountSettingsResult build() {
             final var _resultValue = new GetAccountSettingsResult();
             _resultValue.backupsEnabled = backupsEnabled;
@@ -206,6 +228,7 @@ public final class GetAccountSettingsResult {
             _resultValue.managed = managed;
             _resultValue.networkHelper = networkHelper;
             _resultValue.objectStorage = objectStorage;
+            _resultValue.tfaEnforced = tfaEnforced;
             return _resultValue;
         }
     }

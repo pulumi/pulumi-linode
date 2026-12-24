@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages the access control for a Linode Database. Only one `DatabaseAccessControls` resource should be defined per-database.
+// Manages the access control for a Linode Database. Only one `DatabaseAccessControls` resource should be defined per-database. Do not manage the same database's allow list with both this resource and the database cluster resource; choose one owner to avoid competing updates.
 // For more information, see the Linode APIv4 docs for [MySQL](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) and [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance).
 //
 // ## Example Usage
@@ -71,7 +71,7 @@ type DatabaseAccessControls struct {
 	AllowLists pulumi.StringArrayOutput `pulumi:"allowLists"`
 	// The unique ID of the target database.
 	DatabaseId pulumi.IntOutput `pulumi:"databaseId"`
-	// The unique type of the target database. (`mysql`, `postgresql`)
+	// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 	DatabaseType pulumi.StringOutput                     `pulumi:"databaseType"`
 	Timeouts     DatabaseAccessControlsTimeoutsPtrOutput `pulumi:"timeouts"`
 }
@@ -119,7 +119,7 @@ type databaseAccessControlsState struct {
 	AllowLists []string `pulumi:"allowLists"`
 	// The unique ID of the target database.
 	DatabaseId *int `pulumi:"databaseId"`
-	// The unique type of the target database. (`mysql`, `postgresql`)
+	// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 	DatabaseType *string                         `pulumi:"databaseType"`
 	Timeouts     *DatabaseAccessControlsTimeouts `pulumi:"timeouts"`
 }
@@ -129,7 +129,7 @@ type DatabaseAccessControlsState struct {
 	AllowLists pulumi.StringArrayInput
 	// The unique ID of the target database.
 	DatabaseId pulumi.IntPtrInput
-	// The unique type of the target database. (`mysql`, `postgresql`)
+	// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 	DatabaseType pulumi.StringPtrInput
 	Timeouts     DatabaseAccessControlsTimeoutsPtrInput
 }
@@ -149,7 +149,7 @@ type databaseAccessControlsArgs struct {
 	AllowLists []string `pulumi:"allowLists"`
 	// The unique ID of the target database.
 	DatabaseId int `pulumi:"databaseId"`
-	// The unique type of the target database. (`mysql`, `postgresql`)
+	// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 	DatabaseType string                          `pulumi:"databaseType"`
 	Timeouts     *DatabaseAccessControlsTimeouts `pulumi:"timeouts"`
 }
@@ -160,7 +160,7 @@ type DatabaseAccessControlsArgs struct {
 	AllowLists pulumi.StringArrayInput
 	// The unique ID of the target database.
 	DatabaseId pulumi.IntInput
-	// The unique type of the target database. (`mysql`, `postgresql`)
+	// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 	DatabaseType pulumi.StringInput
 	Timeouts     DatabaseAccessControlsTimeoutsPtrInput
 }
@@ -262,7 +262,7 @@ func (o DatabaseAccessControlsOutput) DatabaseId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DatabaseAccessControls) pulumi.IntOutput { return v.DatabaseId }).(pulumi.IntOutput)
 }
 
-// The unique type of the target database. (`mysql`, `postgresql`)
+// The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
 func (o DatabaseAccessControlsOutput) DatabaseType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DatabaseAccessControls) pulumi.StringOutput { return v.DatabaseType }).(pulumi.StringOutput)
 }

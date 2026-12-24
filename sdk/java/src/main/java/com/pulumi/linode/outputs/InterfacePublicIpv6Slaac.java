@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class InterfacePublicIpv6Slaac {
     /**
-     * @return The assigned IPv4 address.
+     * @return The public IP address of the portset.
      * 
      */
     private @Nullable String address;
@@ -25,7 +25,7 @@ public final class InterfacePublicIpv6Slaac {
 
     private InterfacePublicIpv6Slaac() {}
     /**
-     * @return The assigned IPv4 address.
+     * @return The public IP address of the portset.
      * 
      */
     public Optional<String> address() {

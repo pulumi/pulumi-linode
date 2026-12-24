@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceDefaultRouteResult
     {
         /// <summary>
-        /// Whether this interface is used for the IPv4 default route.
+        /// (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
         /// </summary>
         public readonly bool Ipv4;
         /// <summary>
-        /// Whether this interface is used for the IPv6 default route.
+        /// (Nested Attribute) IPv6 configuration for the VPC interface.
         /// </summary>
         public readonly bool Ipv6;
 

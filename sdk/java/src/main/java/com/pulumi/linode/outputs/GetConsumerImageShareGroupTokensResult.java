@@ -20,7 +20,7 @@ public final class GetConsumerImageShareGroupTokensResult {
     private @Nullable String order;
     private @Nullable String orderBy;
     /**
-     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      * 
      */
     private @Nullable List<GetConsumerImageShareGroupTokensToken> tokens;
@@ -39,7 +39,7 @@ public final class GetConsumerImageShareGroupTokensResult {
         return Optional.ofNullable(this.orderBy);
     }
     /**
-     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * @return (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      * 
      */
     public List<GetConsumerImageShareGroupTokensToken> tokens() {

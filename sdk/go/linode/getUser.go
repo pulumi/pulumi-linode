@@ -92,6 +92,8 @@ type LookupUserResult struct {
 	StackscriptGrants []GetUserStackscriptGrant `pulumi:"stackscriptGrants"`
 	// A boolean value indicating if the User has Two Factor Authentication (TFA) enabled.
 	TfaEnabled bool `pulumi:"tfaEnabled"`
+	// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+	TfaEnforced bool `pulumi:"tfaEnforced"`
 	// The type of this user.
 	UserType string `pulumi:"userType"`
 	Username string `pulumi:"username"`
@@ -205,6 +207,11 @@ func (o LookupUserResultOutput) StackscriptGrants() GetUserStackscriptGrantArray
 // A boolean value indicating if the User has Two Factor Authentication (TFA) enabled.
 func (o LookupUserResultOutput) TfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupUserResult) bool { return v.TfaEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+func (o LookupUserResultOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupUserResult) bool { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 // The type of this user.

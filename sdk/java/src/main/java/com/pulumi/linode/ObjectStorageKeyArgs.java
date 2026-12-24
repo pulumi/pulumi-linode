@@ -34,6 +34,25 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     * 
+     * ***
+     * 
+     */
+    @Import(name="keyClass")
+    private @Nullable Output<String> keyClass;
+
+    /**
+     * @return The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     * 
+     * ***
+     * 
+     */
+    public Optional<Output<String>> keyClass() {
+        return Optional.ofNullable(this.keyClass);
+    }
+
+    /**
      * The label given to this key. For display purposes only.
      * 
      */
@@ -51,16 +70,12 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
     /**
      * A set of regions where the key will grant access to create buckets.
      * 
-     * ***
-     * 
      */
     @Import(name="regions")
     private @Nullable Output<List<String>> regions;
 
     /**
      * @return A set of regions where the key will grant access to create buckets.
-     * 
-     * ***
      * 
      */
     public Optional<Output<List<String>>> regions() {
@@ -71,6 +86,7 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
 
     private ObjectStorageKeyArgs(ObjectStorageKeyArgs $) {
         this.bucketAccesses = $.bucketAccesses;
+        this.keyClass = $.keyClass;
         this.label = $.label;
         this.regions = $.regions;
     }
@@ -125,6 +141,31 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param keyClass The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+         * 
+         * ***
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyClass(@Nullable Output<String> keyClass) {
+            $.keyClass = keyClass;
+            return this;
+        }
+
+        /**
+         * @param keyClass The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+         * 
+         * ***
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyClass(String keyClass) {
+            return keyClass(Output.of(keyClass));
+        }
+
+        /**
          * @param label The label given to this key. For display purposes only.
          * 
          * @return builder
@@ -148,8 +189,6 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param regions A set of regions where the key will grant access to create buckets.
          * 
-         * ***
-         * 
          * @return builder
          * 
          */
@@ -161,8 +200,6 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param regions A set of regions where the key will grant access to create buckets.
          * 
-         * ***
-         * 
          * @return builder
          * 
          */
@@ -172,8 +209,6 @@ public final class ObjectStorageKeyArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param regions A set of regions where the key will grant access to create buckets.
-         * 
-         * ***
          * 
          * @return builder
          * 

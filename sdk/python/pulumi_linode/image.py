@@ -279,7 +279,7 @@ class _ImageState:
                > **NOTICE:** Uploading images is currently in beta. Ensure `LINODE_API_VERSION` is set to `v4beta` in order to use this functionality.
         :param pulumi.Input[_builtins.str] region: The region of the image. See all regions [here](https://techdocs.akamai.com/linode-api/reference/get-regions).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] replica_regions: A list of regions that customer wants to replicate this image in. At least one valid region is required and only core regions allowed. Existing images in the regions not passed will be removed. See Replicate an Image [here](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) for more details.
-        :param pulumi.Input[Sequence[pulumi.Input['ImageReplicationArgs']]] replications: (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        :param pulumi.Input[Sequence[pulumi.Input['ImageReplicationArgs']]] replications: (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         :param pulumi.Input[_builtins.int] size: The minimum size this Image needs to deploy. Size is in MB.
         :param pulumi.Input[_builtins.str] status: The status of an image replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of customized tags.
@@ -555,7 +555,7 @@ class _ImageState:
     @pulumi.getter
     def replications(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ImageReplicationArgs']]]]:
         """
-        (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         """
         return pulumi.get(self, "replications")
 
@@ -986,7 +986,7 @@ class Image(pulumi.CustomResource):
                > **NOTICE:** Uploading images is currently in beta. Ensure `LINODE_API_VERSION` is set to `v4beta` in order to use this functionality.
         :param pulumi.Input[_builtins.str] region: The region of the image. See all regions [here](https://techdocs.akamai.com/linode-api/reference/get-regions).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] replica_regions: A list of regions that customer wants to replicate this image in. At least one valid region is required and only core regions allowed. Existing images in the regions not passed will be removed. See Replicate an Image [here](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) for more details.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ImageReplicationArgs', 'ImageReplicationArgsDict', 'outputs.ImageReplication']]]] replications: (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ImageReplicationArgs', 'ImageReplicationArgsDict', 'outputs.ImageReplication']]]] replications: (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         :param pulumi.Input[_builtins.int] size: The minimum size this Image needs to deploy. Size is in MB.
         :param pulumi.Input[_builtins.str] status: The status of an image replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of customized tags.
@@ -1231,7 +1231,7 @@ class Image(pulumi.CustomResource):
     @pulumi.getter
     def replications(self) -> pulumi.Output[Sequence['outputs.ImageReplication']]:
         """
-        (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         """
         return pulumi.get(self, "replications")
 

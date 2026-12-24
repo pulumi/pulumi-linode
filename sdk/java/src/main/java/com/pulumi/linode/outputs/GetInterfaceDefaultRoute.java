@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceDefaultRoute {
     /**
-     * @return Whether this interface is used for the IPv4 default route.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     private Boolean ipv4;
     /**
-     * @return Whether this interface is used for the IPv6 default route.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     private Boolean ipv6;
 
     private GetInterfaceDefaultRoute() {}
     /**
-     * @return Whether this interface is used for the IPv4 default route.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     public Boolean ipv4() {
         return this.ipv4;
     }
     /**
-     * @return Whether this interface is used for the IPv6 default route.
+     * @return (Nested Attribute) IPv6 configuration for the VPC interface.
      * 
      */
     public Boolean ipv6() {

@@ -86,6 +86,12 @@ namespace Pulumi.Linode
         [Output("objectStorage")]
         public Output<string> ObjectStorage { get; private set; } = null!;
 
+        /// <summary>
+        /// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        /// </summary>
+        [Output("tfaEnforced")]
+        public Output<bool> TfaEnforced { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a AccountSettings resource with the given unique name, arguments, and options.
@@ -156,6 +162,12 @@ namespace Pulumi.Linode
         [Input("networkHelper")]
         public Input<bool>? NetworkHelper { get; set; }
 
+        /// <summary>
+        /// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        /// </summary>
+        [Input("tfaEnforced")]
+        public Input<bool>? TfaEnforced { get; set; }
+
         public AccountSettingsArgs()
         {
         }
@@ -205,6 +217,12 @@ namespace Pulumi.Linode
         /// </summary>
         [Input("objectStorage")]
         public Input<string>? ObjectStorage { get; set; }
+
+        /// <summary>
+        /// Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+        /// </summary>
+        [Input("tfaEnforced")]
+        public Input<bool>? TfaEnforced { get; set; }
 
         public AccountSettingsState()
         {

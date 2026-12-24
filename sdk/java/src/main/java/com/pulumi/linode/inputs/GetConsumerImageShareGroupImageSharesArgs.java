@@ -27,14 +27,14 @@ public final class GetConsumerImageShareGroupImageSharesArgs extends com.pulumi.
     }
 
     /**
-     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     @Import(name="imageShares")
     private @Nullable Output<List<GetConsumerImageShareGroupImageSharesImageShareArgs>> imageShares;
 
     /**
-     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     public Optional<Output<List<GetConsumerImageShareGroupImageSharesImageShareArgs>>> imageShares() {
@@ -116,7 +116,7 @@ public final class GetConsumerImageShareGroupImageSharesArgs extends com.pulumi.
         }
 
         /**
-         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
          * 
          * @return builder
          * 
@@ -127,7 +127,7 @@ public final class GetConsumerImageShareGroupImageSharesArgs extends com.pulumi.
         }
 
         /**
-         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class GetConsumerImageShareGroupImageSharesArgs extends com.pulumi.
         }
 
         /**
-         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
          * 
          * @return builder
          * 

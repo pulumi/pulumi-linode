@@ -13,6 +13,4862 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetLkeClusterNetworking struct {
+	// The IPv4 pod network CIDR.
+	ClusterCidrIpv4 string `pulumi:"clusterCidrIpv4"`
+	// The system-assigned IPv6 pod network CIDR. This is null for IPv4-only clusters.
+	ClusterCidrIpv6 string `pulumi:"clusterCidrIpv6"`
+	// The maximum number of pods per node.
+	MaxPods int `pulumi:"maxPods"`
+	// The IPv4 pod CIDR prefix length assigned to each node.
+	NodeCidrMaskSizeIpv4 int `pulumi:"nodeCidrMaskSizeIpv4"`
+	// The IPv6 pod CIDR prefix length assigned to each node. This is null for IPv4-only clusters.
+	NodeCidrMaskSizeIpv6 int `pulumi:"nodeCidrMaskSizeIpv6"`
+	// The prefix length reserved from the highest portion of the VPC subnet for NodeBalancer backends.
+	NodebalancerBackendPrefixLength int `pulumi:"nodebalancerBackendPrefixLength"`
+	// The pod network routing mode. (`native`, `vxlan`)
+	RoutingMode string `pulumi:"routingMode"`
+	// The IPv4 service CIDR.
+	ServiceClusterIpRangeIpv4 string `pulumi:"serviceClusterIpRangeIpv4"`
+	// The system-assigned IPv6 service CIDR. This is null for IPv4-only clusters.
+	ServiceClusterIpRangeIpv6 string `pulumi:"serviceClusterIpRangeIpv6"`
+}
+
+// GetLkeClusterNetworkingInput is an input type that accepts GetLkeClusterNetworkingArgs and GetLkeClusterNetworkingOutput values.
+// You can construct a concrete instance of `GetLkeClusterNetworkingInput` via:
+//
+//	GetLkeClusterNetworkingArgs{...}
+type GetLkeClusterNetworkingInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterNetworkingOutput() GetLkeClusterNetworkingOutput
+	ToGetLkeClusterNetworkingOutputWithContext(context.Context) GetLkeClusterNetworkingOutput
+}
+
+type GetLkeClusterNetworkingArgs struct {
+	// The IPv4 pod network CIDR.
+	ClusterCidrIpv4 pulumi.StringInput `pulumi:"clusterCidrIpv4"`
+	// The system-assigned IPv6 pod network CIDR. This is null for IPv4-only clusters.
+	ClusterCidrIpv6 pulumi.StringInput `pulumi:"clusterCidrIpv6"`
+	// The maximum number of pods per node.
+	MaxPods pulumi.IntInput `pulumi:"maxPods"`
+	// The IPv4 pod CIDR prefix length assigned to each node.
+	NodeCidrMaskSizeIpv4 pulumi.IntInput `pulumi:"nodeCidrMaskSizeIpv4"`
+	// The IPv6 pod CIDR prefix length assigned to each node. This is null for IPv4-only clusters.
+	NodeCidrMaskSizeIpv6 pulumi.IntInput `pulumi:"nodeCidrMaskSizeIpv6"`
+	// The prefix length reserved from the highest portion of the VPC subnet for NodeBalancer backends.
+	NodebalancerBackendPrefixLength pulumi.IntInput `pulumi:"nodebalancerBackendPrefixLength"`
+	// The pod network routing mode. (`native`, `vxlan`)
+	RoutingMode pulumi.StringInput `pulumi:"routingMode"`
+	// The IPv4 service CIDR.
+	ServiceClusterIpRangeIpv4 pulumi.StringInput `pulumi:"serviceClusterIpRangeIpv4"`
+	// The system-assigned IPv6 service CIDR. This is null for IPv4-only clusters.
+	ServiceClusterIpRangeIpv6 pulumi.StringInput `pulumi:"serviceClusterIpRangeIpv6"`
+}
+
+func (GetLkeClusterNetworkingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterNetworking)(nil)).Elem()
+}
+
+func (i GetLkeClusterNetworkingArgs) ToGetLkeClusterNetworkingOutput() GetLkeClusterNetworkingOutput {
+	return i.ToGetLkeClusterNetworkingOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterNetworkingArgs) ToGetLkeClusterNetworkingOutputWithContext(ctx context.Context) GetLkeClusterNetworkingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterNetworkingOutput)
+}
+
+// GetLkeClusterNetworkingArrayInput is an input type that accepts GetLkeClusterNetworkingArray and GetLkeClusterNetworkingArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterNetworkingArrayInput` via:
+//
+//	GetLkeClusterNetworkingArray{ GetLkeClusterNetworkingArgs{...} }
+type GetLkeClusterNetworkingArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterNetworkingArrayOutput() GetLkeClusterNetworkingArrayOutput
+	ToGetLkeClusterNetworkingArrayOutputWithContext(context.Context) GetLkeClusterNetworkingArrayOutput
+}
+
+type GetLkeClusterNetworkingArray []GetLkeClusterNetworkingInput
+
+func (GetLkeClusterNetworkingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterNetworking)(nil)).Elem()
+}
+
+func (i GetLkeClusterNetworkingArray) ToGetLkeClusterNetworkingArrayOutput() GetLkeClusterNetworkingArrayOutput {
+	return i.ToGetLkeClusterNetworkingArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterNetworkingArray) ToGetLkeClusterNetworkingArrayOutputWithContext(ctx context.Context) GetLkeClusterNetworkingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterNetworkingArrayOutput)
+}
+
+type GetLkeClusterNetworkingOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterNetworkingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterNetworking)(nil)).Elem()
+}
+
+func (o GetLkeClusterNetworkingOutput) ToGetLkeClusterNetworkingOutput() GetLkeClusterNetworkingOutput {
+	return o
+}
+
+func (o GetLkeClusterNetworkingOutput) ToGetLkeClusterNetworkingOutputWithContext(ctx context.Context) GetLkeClusterNetworkingOutput {
+	return o
+}
+
+// The IPv4 pod network CIDR.
+func (o GetLkeClusterNetworkingOutput) ClusterCidrIpv4() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) string { return v.ClusterCidrIpv4 }).(pulumi.StringOutput)
+}
+
+// The system-assigned IPv6 pod network CIDR. This is null for IPv4-only clusters.
+func (o GetLkeClusterNetworkingOutput) ClusterCidrIpv6() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) string { return v.ClusterCidrIpv6 }).(pulumi.StringOutput)
+}
+
+// The maximum number of pods per node.
+func (o GetLkeClusterNetworkingOutput) MaxPods() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) int { return v.MaxPods }).(pulumi.IntOutput)
+}
+
+// The IPv4 pod CIDR prefix length assigned to each node.
+func (o GetLkeClusterNetworkingOutput) NodeCidrMaskSizeIpv4() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) int { return v.NodeCidrMaskSizeIpv4 }).(pulumi.IntOutput)
+}
+
+// The IPv6 pod CIDR prefix length assigned to each node. This is null for IPv4-only clusters.
+func (o GetLkeClusterNetworkingOutput) NodeCidrMaskSizeIpv6() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) int { return v.NodeCidrMaskSizeIpv6 }).(pulumi.IntOutput)
+}
+
+// The prefix length reserved from the highest portion of the VPC subnet for NodeBalancer backends.
+func (o GetLkeClusterNetworkingOutput) NodebalancerBackendPrefixLength() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) int { return v.NodebalancerBackendPrefixLength }).(pulumi.IntOutput)
+}
+
+// The pod network routing mode. (`native`, `vxlan`)
+func (o GetLkeClusterNetworkingOutput) RoutingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) string { return v.RoutingMode }).(pulumi.StringOutput)
+}
+
+// The IPv4 service CIDR.
+func (o GetLkeClusterNetworkingOutput) ServiceClusterIpRangeIpv4() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) string { return v.ServiceClusterIpRangeIpv4 }).(pulumi.StringOutput)
+}
+
+// The system-assigned IPv6 service CIDR. This is null for IPv4-only clusters.
+func (o GetLkeClusterNetworkingOutput) ServiceClusterIpRangeIpv6() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterNetworking) string { return v.ServiceClusterIpRangeIpv6 }).(pulumi.StringOutput)
+}
+
+type GetLkeClusterNetworkingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterNetworkingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterNetworking)(nil)).Elem()
+}
+
+func (o GetLkeClusterNetworkingArrayOutput) ToGetLkeClusterNetworkingArrayOutput() GetLkeClusterNetworkingArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterNetworkingArrayOutput) ToGetLkeClusterNetworkingArrayOutputWithContext(ctx context.Context) GetLkeClusterNetworkingArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterNetworkingArrayOutput) Index(i pulumi.IntInput) GetLkeClusterNetworkingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterNetworking {
+		return vs[0].([]GetLkeClusterNetworking)[vs[1].(int)]
+	}).(GetLkeClusterNetworkingOutput)
+}
+
+type GetLkeClusterPool struct {
+	// (Nested Attribute List) The configuration options for the autoscaler. This field only contains an autoscaler configuration if autoscaling is enabled on this cluster.
+	Autoscalers []GetLkeClusterPoolAutoscaler `pulumi:"autoscalers"`
+	// The number of nodes in the Node Pool.
+	Count int `pulumi:"count"`
+	// The disk encryption policy for nodes in this pool.
+	DiskEncryption string `pulumi:"diskEncryption"`
+	// (Nested Attribute List) This Node Pool’s custom disk layout.
+	Disks []GetLkeClusterPoolDisk `pulumi:"disks"`
+	// The ID of the firewall associated with the Node Pool.
+	FirewallId int `pulumi:"firewallId"`
+	// The LKE Cluster's ID.
+	Id int `pulumi:"id"`
+	// The k8s version of the nodes in this Node Pool. For LKE enterprise only and may not currently available to all users even under v4beta.
+	K8sVersion string `pulumi:"k8sVersion"`
+	// The label of the Node Pool.
+	Label *string `pulumi:"label"`
+	// Key-value pairs added as labels to nodes in the node pool. Labels help classify your nodes and to easily select subsets of objects.
+	Labels map[string]string `pulumi:"labels"`
+	// (Nested Attribute List) The nodes in the Node Pool.
+	Nodes []GetLkeClusterPoolNode `pulumi:"nodes"`
+	// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+	Tags []string `pulumi:"tags"`
+	// (Read-Only Object Set) Kubernetes taints to add to node pool nodes. Taints help control how pods are scheduled onto nodes, specifically allowing them to repel certain pods. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+	Taints []GetLkeClusterPoolTaint `pulumi:"taints"`
+	// This custom disk partition’s filesystem type.
+	Type string `pulumi:"type"`
+	// The strategy for updating the Node Pool k8s version. For LKE enterprise only and may not currently available to all users even under v4beta.
+	UpdateStrategy string `pulumi:"updateStrategy"`
+}
+
+// GetLkeClusterPoolInput is an input type that accepts GetLkeClusterPoolArgs and GetLkeClusterPoolOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolInput` via:
+//
+//	GetLkeClusterPoolArgs{...}
+type GetLkeClusterPoolInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolOutput() GetLkeClusterPoolOutput
+	ToGetLkeClusterPoolOutputWithContext(context.Context) GetLkeClusterPoolOutput
+}
+
+type GetLkeClusterPoolArgs struct {
+	// (Nested Attribute List) The configuration options for the autoscaler. This field only contains an autoscaler configuration if autoscaling is enabled on this cluster.
+	Autoscalers GetLkeClusterPoolAutoscalerArrayInput `pulumi:"autoscalers"`
+	// The number of nodes in the Node Pool.
+	Count pulumi.IntInput `pulumi:"count"`
+	// The disk encryption policy for nodes in this pool.
+	DiskEncryption pulumi.StringInput `pulumi:"diskEncryption"`
+	// (Nested Attribute List) This Node Pool’s custom disk layout.
+	Disks GetLkeClusterPoolDiskArrayInput `pulumi:"disks"`
+	// The ID of the firewall associated with the Node Pool.
+	FirewallId pulumi.IntInput `pulumi:"firewallId"`
+	// The LKE Cluster's ID.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The k8s version of the nodes in this Node Pool. For LKE enterprise only and may not currently available to all users even under v4beta.
+	K8sVersion pulumi.StringInput `pulumi:"k8sVersion"`
+	// The label of the Node Pool.
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Key-value pairs added as labels to nodes in the node pool. Labels help classify your nodes and to easily select subsets of objects.
+	Labels pulumi.StringMapInput `pulumi:"labels"`
+	// (Nested Attribute List) The nodes in the Node Pool.
+	Nodes GetLkeClusterPoolNodeArrayInput `pulumi:"nodes"`
+	// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// (Read-Only Object Set) Kubernetes taints to add to node pool nodes. Taints help control how pods are scheduled onto nodes, specifically allowing them to repel certain pods. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+	Taints GetLkeClusterPoolTaintArrayInput `pulumi:"taints"`
+	// This custom disk partition’s filesystem type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The strategy for updating the Node Pool k8s version. For LKE enterprise only and may not currently available to all users even under v4beta.
+	UpdateStrategy pulumi.StringInput `pulumi:"updateStrategy"`
+}
+
+func (GetLkeClusterPoolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPool)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolArgs) ToGetLkeClusterPoolOutput() GetLkeClusterPoolOutput {
+	return i.ToGetLkeClusterPoolOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolArgs) ToGetLkeClusterPoolOutputWithContext(ctx context.Context) GetLkeClusterPoolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolOutput)
+}
+
+// GetLkeClusterPoolArrayInput is an input type that accepts GetLkeClusterPoolArray and GetLkeClusterPoolArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolArrayInput` via:
+//
+//	GetLkeClusterPoolArray{ GetLkeClusterPoolArgs{...} }
+type GetLkeClusterPoolArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolArrayOutput() GetLkeClusterPoolArrayOutput
+	ToGetLkeClusterPoolArrayOutputWithContext(context.Context) GetLkeClusterPoolArrayOutput
+}
+
+type GetLkeClusterPoolArray []GetLkeClusterPoolInput
+
+func (GetLkeClusterPoolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPool)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolArray) ToGetLkeClusterPoolArrayOutput() GetLkeClusterPoolArrayOutput {
+	return i.ToGetLkeClusterPoolArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolArray) ToGetLkeClusterPoolArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolArrayOutput)
+}
+
+type GetLkeClusterPoolOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPool)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolOutput) ToGetLkeClusterPoolOutput() GetLkeClusterPoolOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolOutput) ToGetLkeClusterPoolOutputWithContext(ctx context.Context) GetLkeClusterPoolOutput {
+	return o
+}
+
+// (Nested Attribute List) The configuration options for the autoscaler. This field only contains an autoscaler configuration if autoscaling is enabled on this cluster.
+func (o GetLkeClusterPoolOutput) Autoscalers() GetLkeClusterPoolAutoscalerArrayOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) []GetLkeClusterPoolAutoscaler { return v.Autoscalers }).(GetLkeClusterPoolAutoscalerArrayOutput)
+}
+
+// The number of nodes in the Node Pool.
+func (o GetLkeClusterPoolOutput) Count() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// The disk encryption policy for nodes in this pool.
+func (o GetLkeClusterPoolOutput) DiskEncryption() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) string { return v.DiskEncryption }).(pulumi.StringOutput)
+}
+
+// (Nested Attribute List) This Node Pool’s custom disk layout.
+func (o GetLkeClusterPoolOutput) Disks() GetLkeClusterPoolDiskArrayOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) []GetLkeClusterPoolDisk { return v.Disks }).(GetLkeClusterPoolDiskArrayOutput)
+}
+
+// The ID of the firewall associated with the Node Pool.
+func (o GetLkeClusterPoolOutput) FirewallId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) int { return v.FirewallId }).(pulumi.IntOutput)
+}
+
+// The LKE Cluster's ID.
+func (o GetLkeClusterPoolOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The k8s version of the nodes in this Node Pool. For LKE enterprise only and may not currently available to all users even under v4beta.
+func (o GetLkeClusterPoolOutput) K8sVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) string { return v.K8sVersion }).(pulumi.StringOutput)
+}
+
+// The label of the Node Pool.
+func (o GetLkeClusterPoolOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Key-value pairs added as labels to nodes in the node pool. Labels help classify your nodes and to easily select subsets of objects.
+func (o GetLkeClusterPoolOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
+}
+
+// (Nested Attribute List) The nodes in the Node Pool.
+func (o GetLkeClusterPoolOutput) Nodes() GetLkeClusterPoolNodeArrayOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) []GetLkeClusterPoolNode { return v.Nodes }).(GetLkeClusterPoolNodeArrayOutput)
+}
+
+// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+func (o GetLkeClusterPoolOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// (Read-Only Object Set) Kubernetes taints to add to node pool nodes. Taints help control how pods are scheduled onto nodes, specifically allowing them to repel certain pods. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
+func (o GetLkeClusterPoolOutput) Taints() GetLkeClusterPoolTaintArrayOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) []GetLkeClusterPoolTaint { return v.Taints }).(GetLkeClusterPoolTaintArrayOutput)
+}
+
+// This custom disk partition’s filesystem type.
+func (o GetLkeClusterPoolOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The strategy for updating the Node Pool k8s version. For LKE enterprise only and may not currently available to all users even under v4beta.
+func (o GetLkeClusterPoolOutput) UpdateStrategy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPool) string { return v.UpdateStrategy }).(pulumi.StringOutput)
+}
+
+type GetLkeClusterPoolArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPool)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolArrayOutput) ToGetLkeClusterPoolArrayOutput() GetLkeClusterPoolArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolArrayOutput) ToGetLkeClusterPoolArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolArrayOutput) Index(i pulumi.IntInput) GetLkeClusterPoolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterPool {
+		return vs[0].([]GetLkeClusterPool)[vs[1].(int)]
+	}).(GetLkeClusterPoolOutput)
+}
+
+type GetLkeClusterPoolAutoscaler struct {
+	// The default policy. A value of true means a default policy of DENY. A value of false means a default policy of ALLOW.
+	Enabled bool `pulumi:"enabled"`
+	// The maximum number of nodes to autoscale to.
+	Max int `pulumi:"max"`
+	// The minimum number of nodes to autoscale to.
+	Min int `pulumi:"min"`
+}
+
+// GetLkeClusterPoolAutoscalerInput is an input type that accepts GetLkeClusterPoolAutoscalerArgs and GetLkeClusterPoolAutoscalerOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolAutoscalerInput` via:
+//
+//	GetLkeClusterPoolAutoscalerArgs{...}
+type GetLkeClusterPoolAutoscalerInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolAutoscalerOutput() GetLkeClusterPoolAutoscalerOutput
+	ToGetLkeClusterPoolAutoscalerOutputWithContext(context.Context) GetLkeClusterPoolAutoscalerOutput
+}
+
+type GetLkeClusterPoolAutoscalerArgs struct {
+	// The default policy. A value of true means a default policy of DENY. A value of false means a default policy of ALLOW.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The maximum number of nodes to autoscale to.
+	Max pulumi.IntInput `pulumi:"max"`
+	// The minimum number of nodes to autoscale to.
+	Min pulumi.IntInput `pulumi:"min"`
+}
+
+func (GetLkeClusterPoolAutoscalerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolAutoscaler)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolAutoscalerArgs) ToGetLkeClusterPoolAutoscalerOutput() GetLkeClusterPoolAutoscalerOutput {
+	return i.ToGetLkeClusterPoolAutoscalerOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolAutoscalerArgs) ToGetLkeClusterPoolAutoscalerOutputWithContext(ctx context.Context) GetLkeClusterPoolAutoscalerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolAutoscalerOutput)
+}
+
+// GetLkeClusterPoolAutoscalerArrayInput is an input type that accepts GetLkeClusterPoolAutoscalerArray and GetLkeClusterPoolAutoscalerArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolAutoscalerArrayInput` via:
+//
+//	GetLkeClusterPoolAutoscalerArray{ GetLkeClusterPoolAutoscalerArgs{...} }
+type GetLkeClusterPoolAutoscalerArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolAutoscalerArrayOutput() GetLkeClusterPoolAutoscalerArrayOutput
+	ToGetLkeClusterPoolAutoscalerArrayOutputWithContext(context.Context) GetLkeClusterPoolAutoscalerArrayOutput
+}
+
+type GetLkeClusterPoolAutoscalerArray []GetLkeClusterPoolAutoscalerInput
+
+func (GetLkeClusterPoolAutoscalerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolAutoscaler)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolAutoscalerArray) ToGetLkeClusterPoolAutoscalerArrayOutput() GetLkeClusterPoolAutoscalerArrayOutput {
+	return i.ToGetLkeClusterPoolAutoscalerArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolAutoscalerArray) ToGetLkeClusterPoolAutoscalerArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolAutoscalerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolAutoscalerArrayOutput)
+}
+
+type GetLkeClusterPoolAutoscalerOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolAutoscalerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolAutoscaler)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolAutoscalerOutput) ToGetLkeClusterPoolAutoscalerOutput() GetLkeClusterPoolAutoscalerOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolAutoscalerOutput) ToGetLkeClusterPoolAutoscalerOutputWithContext(ctx context.Context) GetLkeClusterPoolAutoscalerOutput {
+	return o
+}
+
+// The default policy. A value of true means a default policy of DENY. A value of false means a default policy of ALLOW.
+func (o GetLkeClusterPoolAutoscalerOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolAutoscaler) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The maximum number of nodes to autoscale to.
+func (o GetLkeClusterPoolAutoscalerOutput) Max() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolAutoscaler) int { return v.Max }).(pulumi.IntOutput)
+}
+
+// The minimum number of nodes to autoscale to.
+func (o GetLkeClusterPoolAutoscalerOutput) Min() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolAutoscaler) int { return v.Min }).(pulumi.IntOutput)
+}
+
+type GetLkeClusterPoolAutoscalerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolAutoscalerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolAutoscaler)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolAutoscalerArrayOutput) ToGetLkeClusterPoolAutoscalerArrayOutput() GetLkeClusterPoolAutoscalerArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolAutoscalerArrayOutput) ToGetLkeClusterPoolAutoscalerArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolAutoscalerArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolAutoscalerArrayOutput) Index(i pulumi.IntInput) GetLkeClusterPoolAutoscalerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterPoolAutoscaler {
+		return vs[0].([]GetLkeClusterPoolAutoscaler)[vs[1].(int)]
+	}).(GetLkeClusterPoolAutoscalerOutput)
+}
+
+type GetLkeClusterPoolDisk struct {
+	// The size of this custom disk partition in MB.
+	Size int `pulumi:"size"`
+	// This custom disk partition’s filesystem type.
+	Type string `pulumi:"type"`
+}
+
+// GetLkeClusterPoolDiskInput is an input type that accepts GetLkeClusterPoolDiskArgs and GetLkeClusterPoolDiskOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolDiskInput` via:
+//
+//	GetLkeClusterPoolDiskArgs{...}
+type GetLkeClusterPoolDiskInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolDiskOutput() GetLkeClusterPoolDiskOutput
+	ToGetLkeClusterPoolDiskOutputWithContext(context.Context) GetLkeClusterPoolDiskOutput
+}
+
+type GetLkeClusterPoolDiskArgs struct {
+	// The size of this custom disk partition in MB.
+	Size pulumi.IntInput `pulumi:"size"`
+	// This custom disk partition’s filesystem type.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetLkeClusterPoolDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolDisk)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolDiskArgs) ToGetLkeClusterPoolDiskOutput() GetLkeClusterPoolDiskOutput {
+	return i.ToGetLkeClusterPoolDiskOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolDiskArgs) ToGetLkeClusterPoolDiskOutputWithContext(ctx context.Context) GetLkeClusterPoolDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolDiskOutput)
+}
+
+// GetLkeClusterPoolDiskArrayInput is an input type that accepts GetLkeClusterPoolDiskArray and GetLkeClusterPoolDiskArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolDiskArrayInput` via:
+//
+//	GetLkeClusterPoolDiskArray{ GetLkeClusterPoolDiskArgs{...} }
+type GetLkeClusterPoolDiskArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolDiskArrayOutput() GetLkeClusterPoolDiskArrayOutput
+	ToGetLkeClusterPoolDiskArrayOutputWithContext(context.Context) GetLkeClusterPoolDiskArrayOutput
+}
+
+type GetLkeClusterPoolDiskArray []GetLkeClusterPoolDiskInput
+
+func (GetLkeClusterPoolDiskArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolDisk)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolDiskArray) ToGetLkeClusterPoolDiskArrayOutput() GetLkeClusterPoolDiskArrayOutput {
+	return i.ToGetLkeClusterPoolDiskArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolDiskArray) ToGetLkeClusterPoolDiskArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolDiskArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolDiskArrayOutput)
+}
+
+type GetLkeClusterPoolDiskOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolDisk)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolDiskOutput) ToGetLkeClusterPoolDiskOutput() GetLkeClusterPoolDiskOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolDiskOutput) ToGetLkeClusterPoolDiskOutputWithContext(ctx context.Context) GetLkeClusterPoolDiskOutput {
+	return o
+}
+
+// The size of this custom disk partition in MB.
+func (o GetLkeClusterPoolDiskOutput) Size() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolDisk) int { return v.Size }).(pulumi.IntOutput)
+}
+
+// This custom disk partition’s filesystem type.
+func (o GetLkeClusterPoolDiskOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolDisk) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetLkeClusterPoolDiskArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolDiskArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolDisk)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolDiskArrayOutput) ToGetLkeClusterPoolDiskArrayOutput() GetLkeClusterPoolDiskArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolDiskArrayOutput) ToGetLkeClusterPoolDiskArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolDiskArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolDiskArrayOutput) Index(i pulumi.IntInput) GetLkeClusterPoolDiskOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterPoolDisk {
+		return vs[0].([]GetLkeClusterPoolDisk)[vs[1].(int)]
+	}).(GetLkeClusterPoolDiskOutput)
+}
+
+type GetLkeClusterPoolNode struct {
+	// The LKE Cluster's ID.
+	Id string `pulumi:"id"`
+	// The ID of the underlying Linode instance.
+	InstanceId int `pulumi:"instanceId"`
+	// The status of the node. (`ready`, `notReady`)
+	Status string `pulumi:"status"`
+}
+
+// GetLkeClusterPoolNodeInput is an input type that accepts GetLkeClusterPoolNodeArgs and GetLkeClusterPoolNodeOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolNodeInput` via:
+//
+//	GetLkeClusterPoolNodeArgs{...}
+type GetLkeClusterPoolNodeInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolNodeOutput() GetLkeClusterPoolNodeOutput
+	ToGetLkeClusterPoolNodeOutputWithContext(context.Context) GetLkeClusterPoolNodeOutput
+}
+
+type GetLkeClusterPoolNodeArgs struct {
+	// The LKE Cluster's ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of the underlying Linode instance.
+	InstanceId pulumi.IntInput `pulumi:"instanceId"`
+	// The status of the node. (`ready`, `notReady`)
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetLkeClusterPoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolNode)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolNodeArgs) ToGetLkeClusterPoolNodeOutput() GetLkeClusterPoolNodeOutput {
+	return i.ToGetLkeClusterPoolNodeOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolNodeArgs) ToGetLkeClusterPoolNodeOutputWithContext(ctx context.Context) GetLkeClusterPoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolNodeOutput)
+}
+
+// GetLkeClusterPoolNodeArrayInput is an input type that accepts GetLkeClusterPoolNodeArray and GetLkeClusterPoolNodeArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolNodeArrayInput` via:
+//
+//	GetLkeClusterPoolNodeArray{ GetLkeClusterPoolNodeArgs{...} }
+type GetLkeClusterPoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolNodeArrayOutput() GetLkeClusterPoolNodeArrayOutput
+	ToGetLkeClusterPoolNodeArrayOutputWithContext(context.Context) GetLkeClusterPoolNodeArrayOutput
+}
+
+type GetLkeClusterPoolNodeArray []GetLkeClusterPoolNodeInput
+
+func (GetLkeClusterPoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolNode)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolNodeArray) ToGetLkeClusterPoolNodeArrayOutput() GetLkeClusterPoolNodeArrayOutput {
+	return i.ToGetLkeClusterPoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolNodeArray) ToGetLkeClusterPoolNodeArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolNodeArrayOutput)
+}
+
+type GetLkeClusterPoolNodeOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolNode)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolNodeOutput) ToGetLkeClusterPoolNodeOutput() GetLkeClusterPoolNodeOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolNodeOutput) ToGetLkeClusterPoolNodeOutputWithContext(ctx context.Context) GetLkeClusterPoolNodeOutput {
+	return o
+}
+
+// The LKE Cluster's ID.
+func (o GetLkeClusterPoolNodeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolNode) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The ID of the underlying Linode instance.
+func (o GetLkeClusterPoolNodeOutput) InstanceId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolNode) int { return v.InstanceId }).(pulumi.IntOutput)
+}
+
+// The status of the node. (`ready`, `notReady`)
+func (o GetLkeClusterPoolNodeOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolNode) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetLkeClusterPoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolNode)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolNodeArrayOutput) ToGetLkeClusterPoolNodeArrayOutput() GetLkeClusterPoolNodeArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolNodeArrayOutput) ToGetLkeClusterPoolNodeArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolNodeArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolNodeArrayOutput) Index(i pulumi.IntInput) GetLkeClusterPoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterPoolNode {
+		return vs[0].([]GetLkeClusterPoolNode)[vs[1].(int)]
+	}).(GetLkeClusterPoolNodeOutput)
+}
+
+type GetLkeClusterPoolTaint struct {
+	// The Kubernetes taint effect. The accepted values are `NoSchedule`, `PreferNoSchedule` and `NoExecute`. For the descriptions of these values, see [Kubernetes Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
+	Effect string `pulumi:"effect"`
+	// The Kubernetes taint key.
+	Key string `pulumi:"key"`
+	// The Kubernetes taint value.
+	Value string `pulumi:"value"`
+}
+
+// GetLkeClusterPoolTaintInput is an input type that accepts GetLkeClusterPoolTaintArgs and GetLkeClusterPoolTaintOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolTaintInput` via:
+//
+//	GetLkeClusterPoolTaintArgs{...}
+type GetLkeClusterPoolTaintInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolTaintOutput() GetLkeClusterPoolTaintOutput
+	ToGetLkeClusterPoolTaintOutputWithContext(context.Context) GetLkeClusterPoolTaintOutput
+}
+
+type GetLkeClusterPoolTaintArgs struct {
+	// The Kubernetes taint effect. The accepted values are `NoSchedule`, `PreferNoSchedule` and `NoExecute`. For the descriptions of these values, see [Kubernetes Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// The Kubernetes taint key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The Kubernetes taint value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetLkeClusterPoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolTaint)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolTaintArgs) ToGetLkeClusterPoolTaintOutput() GetLkeClusterPoolTaintOutput {
+	return i.ToGetLkeClusterPoolTaintOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolTaintArgs) ToGetLkeClusterPoolTaintOutputWithContext(ctx context.Context) GetLkeClusterPoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolTaintOutput)
+}
+
+// GetLkeClusterPoolTaintArrayInput is an input type that accepts GetLkeClusterPoolTaintArray and GetLkeClusterPoolTaintArrayOutput values.
+// You can construct a concrete instance of `GetLkeClusterPoolTaintArrayInput` via:
+//
+//	GetLkeClusterPoolTaintArray{ GetLkeClusterPoolTaintArgs{...} }
+type GetLkeClusterPoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClusterPoolTaintArrayOutput() GetLkeClusterPoolTaintArrayOutput
+	ToGetLkeClusterPoolTaintArrayOutputWithContext(context.Context) GetLkeClusterPoolTaintArrayOutput
+}
+
+type GetLkeClusterPoolTaintArray []GetLkeClusterPoolTaintInput
+
+func (GetLkeClusterPoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolTaint)(nil)).Elem()
+}
+
+func (i GetLkeClusterPoolTaintArray) ToGetLkeClusterPoolTaintArrayOutput() GetLkeClusterPoolTaintArrayOutput {
+	return i.ToGetLkeClusterPoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClusterPoolTaintArray) ToGetLkeClusterPoolTaintArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClusterPoolTaintArrayOutput)
+}
+
+type GetLkeClusterPoolTaintOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClusterPoolTaint)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolTaintOutput) ToGetLkeClusterPoolTaintOutput() GetLkeClusterPoolTaintOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolTaintOutput) ToGetLkeClusterPoolTaintOutputWithContext(ctx context.Context) GetLkeClusterPoolTaintOutput {
+	return o
+}
+
+// The Kubernetes taint effect. The accepted values are `NoSchedule`, `PreferNoSchedule` and `NoExecute`. For the descriptions of these values, see [Kubernetes Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
+func (o GetLkeClusterPoolTaintOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolTaint) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// The Kubernetes taint key.
+func (o GetLkeClusterPoolTaintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolTaint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The Kubernetes taint value.
+func (o GetLkeClusterPoolTaintOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClusterPoolTaint) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetLkeClusterPoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClusterPoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClusterPoolTaint)(nil)).Elem()
+}
+
+func (o GetLkeClusterPoolTaintArrayOutput) ToGetLkeClusterPoolTaintArrayOutput() GetLkeClusterPoolTaintArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolTaintArrayOutput) ToGetLkeClusterPoolTaintArrayOutputWithContext(ctx context.Context) GetLkeClusterPoolTaintArrayOutput {
+	return o
+}
+
+func (o GetLkeClusterPoolTaintArrayOutput) Index(i pulumi.IntInput) GetLkeClusterPoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClusterPoolTaint {
+		return vs[0].([]GetLkeClusterPoolTaint)[vs[1].(int)]
+	}).(GetLkeClusterPoolTaintOutput)
+}
+
+type GetLkeClustersFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetLkeClustersFilterInput is an input type that accepts GetLkeClustersFilterArgs and GetLkeClustersFilterOutput values.
+// You can construct a concrete instance of `GetLkeClustersFilterInput` via:
+//
+//	GetLkeClustersFilterArgs{...}
+type GetLkeClustersFilterInput interface {
+	pulumi.Input
+
+	ToGetLkeClustersFilterOutput() GetLkeClustersFilterOutput
+	ToGetLkeClustersFilterOutputWithContext(context.Context) GetLkeClustersFilterOutput
+}
+
+type GetLkeClustersFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetLkeClustersFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersFilter)(nil)).Elem()
+}
+
+func (i GetLkeClustersFilterArgs) ToGetLkeClustersFilterOutput() GetLkeClustersFilterOutput {
+	return i.ToGetLkeClustersFilterOutputWithContext(context.Background())
+}
+
+func (i GetLkeClustersFilterArgs) ToGetLkeClustersFilterOutputWithContext(ctx context.Context) GetLkeClustersFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClustersFilterOutput)
+}
+
+// GetLkeClustersFilterArrayInput is an input type that accepts GetLkeClustersFilterArray and GetLkeClustersFilterArrayOutput values.
+// You can construct a concrete instance of `GetLkeClustersFilterArrayInput` via:
+//
+//	GetLkeClustersFilterArray{ GetLkeClustersFilterArgs{...} }
+type GetLkeClustersFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClustersFilterArrayOutput() GetLkeClustersFilterArrayOutput
+	ToGetLkeClustersFilterArrayOutputWithContext(context.Context) GetLkeClustersFilterArrayOutput
+}
+
+type GetLkeClustersFilterArray []GetLkeClustersFilterInput
+
+func (GetLkeClustersFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClustersFilter)(nil)).Elem()
+}
+
+func (i GetLkeClustersFilterArray) ToGetLkeClustersFilterArrayOutput() GetLkeClustersFilterArrayOutput {
+	return i.ToGetLkeClustersFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClustersFilterArray) ToGetLkeClustersFilterArrayOutputWithContext(ctx context.Context) GetLkeClustersFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClustersFilterArrayOutput)
+}
+
+type GetLkeClustersFilterOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClustersFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersFilter)(nil)).Elem()
+}
+
+func (o GetLkeClustersFilterOutput) ToGetLkeClustersFilterOutput() GetLkeClustersFilterOutput {
+	return o
+}
+
+func (o GetLkeClustersFilterOutput) ToGetLkeClustersFilterOutputWithContext(ctx context.Context) GetLkeClustersFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetLkeClustersFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLkeClustersFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetLkeClustersFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetLkeClustersFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLkeClustersFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetLkeClustersFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClustersFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClustersFilter)(nil)).Elem()
+}
+
+func (o GetLkeClustersFilterArrayOutput) ToGetLkeClustersFilterArrayOutput() GetLkeClustersFilterArrayOutput {
+	return o
+}
+
+func (o GetLkeClustersFilterArrayOutput) ToGetLkeClustersFilterArrayOutputWithContext(ctx context.Context) GetLkeClustersFilterArrayOutput {
+	return o
+}
+
+func (o GetLkeClustersFilterArrayOutput) Index(i pulumi.IntInput) GetLkeClustersFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClustersFilter {
+		return vs[0].([]GetLkeClustersFilter)[vs[1].(int)]
+	}).(GetLkeClustersFilterOutput)
+}
+
+type GetLkeClustersLkeCluster struct {
+	// Enables the App Platform Layer for this cluster. Note: v4beta only and may not currently be available to all users.
+	AplEnabled bool `pulumi:"aplEnabled"`
+	// (Nested Attribute) The cluster Control Plane configuration. Referenced directly (e.g. `lke_clusters[0].control_plane.high_availability`).
+	ControlPlane GetLkeClustersLkeClusterControlPlane `pulumi:"controlPlane"`
+	// When this Kubernetes cluster was created.
+	Created string `pulumi:"created"`
+	// The LKE Cluster's ID.
+	Id int `pulumi:"id"`
+	// The Kubernetes version for this Kubernetes cluster in the format of `major.minor` (e.g. `1.17`).
+	K8sVersion string `pulumi:"k8sVersion"`
+	// The unique label for the cluster.
+	Label string `pulumi:"label"`
+	// This Kubernetes cluster's location.
+	Region string `pulumi:"region"`
+	// The networking stack type of the Kubernetes cluster.
+	StackType string `pulumi:"stackType"`
+	// The status of the cluster.
+	Status string `pulumi:"status"`
+	// The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must be dual stack (IPv4 and IPv6 should both be enabled).
+	SubnetId int `pulumi:"subnetId"`
+	// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+	Tags []string `pulumi:"tags"`
+	// The desired Kubernetes tier. **NOTE: This field may not be available to all users and is only accepted and populated when apiVersion is set to `v4beta`.**
+	Tier string `pulumi:"tier"`
+	// When this Kubernetes cluster was updated.
+	Updated string `pulumi:"updated"`
+	// The ID of the VPC to use for the Kubernetes cluster.
+	VpcId int `pulumi:"vpcId"`
+}
+
+// GetLkeClustersLkeClusterInput is an input type that accepts GetLkeClustersLkeClusterArgs and GetLkeClustersLkeClusterOutput values.
+// You can construct a concrete instance of `GetLkeClustersLkeClusterInput` via:
+//
+//	GetLkeClustersLkeClusterArgs{...}
+type GetLkeClustersLkeClusterInput interface {
+	pulumi.Input
+
+	ToGetLkeClustersLkeClusterOutput() GetLkeClustersLkeClusterOutput
+	ToGetLkeClustersLkeClusterOutputWithContext(context.Context) GetLkeClustersLkeClusterOutput
+}
+
+type GetLkeClustersLkeClusterArgs struct {
+	// Enables the App Platform Layer for this cluster. Note: v4beta only and may not currently be available to all users.
+	AplEnabled pulumi.BoolInput `pulumi:"aplEnabled"`
+	// (Nested Attribute) The cluster Control Plane configuration. Referenced directly (e.g. `lke_clusters[0].control_plane.high_availability`).
+	ControlPlane GetLkeClustersLkeClusterControlPlaneInput `pulumi:"controlPlane"`
+	// When this Kubernetes cluster was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// The LKE Cluster's ID.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The Kubernetes version for this Kubernetes cluster in the format of `major.minor` (e.g. `1.17`).
+	K8sVersion pulumi.StringInput `pulumi:"k8sVersion"`
+	// The unique label for the cluster.
+	Label pulumi.StringInput `pulumi:"label"`
+	// This Kubernetes cluster's location.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The networking stack type of the Kubernetes cluster.
+	StackType pulumi.StringInput `pulumi:"stackType"`
+	// The status of the cluster.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must be dual stack (IPv4 and IPv6 should both be enabled).
+	SubnetId pulumi.IntInput `pulumi:"subnetId"`
+	// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// The desired Kubernetes tier. **NOTE: This field may not be available to all users and is only accepted and populated when apiVersion is set to `v4beta`.**
+	Tier pulumi.StringInput `pulumi:"tier"`
+	// When this Kubernetes cluster was updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// The ID of the VPC to use for the Kubernetes cluster.
+	VpcId pulumi.IntInput `pulumi:"vpcId"`
+}
+
+func (GetLkeClustersLkeClusterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersLkeCluster)(nil)).Elem()
+}
+
+func (i GetLkeClustersLkeClusterArgs) ToGetLkeClustersLkeClusterOutput() GetLkeClustersLkeClusterOutput {
+	return i.ToGetLkeClustersLkeClusterOutputWithContext(context.Background())
+}
+
+func (i GetLkeClustersLkeClusterArgs) ToGetLkeClustersLkeClusterOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClustersLkeClusterOutput)
+}
+
+// GetLkeClustersLkeClusterArrayInput is an input type that accepts GetLkeClustersLkeClusterArray and GetLkeClustersLkeClusterArrayOutput values.
+// You can construct a concrete instance of `GetLkeClustersLkeClusterArrayInput` via:
+//
+//	GetLkeClustersLkeClusterArray{ GetLkeClustersLkeClusterArgs{...} }
+type GetLkeClustersLkeClusterArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeClustersLkeClusterArrayOutput() GetLkeClustersLkeClusterArrayOutput
+	ToGetLkeClustersLkeClusterArrayOutputWithContext(context.Context) GetLkeClustersLkeClusterArrayOutput
+}
+
+type GetLkeClustersLkeClusterArray []GetLkeClustersLkeClusterInput
+
+func (GetLkeClustersLkeClusterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClustersLkeCluster)(nil)).Elem()
+}
+
+func (i GetLkeClustersLkeClusterArray) ToGetLkeClustersLkeClusterArrayOutput() GetLkeClustersLkeClusterArrayOutput {
+	return i.ToGetLkeClustersLkeClusterArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeClustersLkeClusterArray) ToGetLkeClustersLkeClusterArrayOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClustersLkeClusterArrayOutput)
+}
+
+type GetLkeClustersLkeClusterOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClustersLkeClusterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersLkeCluster)(nil)).Elem()
+}
+
+func (o GetLkeClustersLkeClusterOutput) ToGetLkeClustersLkeClusterOutput() GetLkeClustersLkeClusterOutput {
+	return o
+}
+
+func (o GetLkeClustersLkeClusterOutput) ToGetLkeClustersLkeClusterOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterOutput {
+	return o
+}
+
+// Enables the App Platform Layer for this cluster. Note: v4beta only and may not currently be available to all users.
+func (o GetLkeClustersLkeClusterOutput) AplEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) bool { return v.AplEnabled }).(pulumi.BoolOutput)
+}
+
+// (Nested Attribute) The cluster Control Plane configuration. Referenced directly (e.g. `lke_clusters[0].control_plane.high_availability`).
+func (o GetLkeClustersLkeClusterOutput) ControlPlane() GetLkeClustersLkeClusterControlPlaneOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) GetLkeClustersLkeClusterControlPlane { return v.ControlPlane }).(GetLkeClustersLkeClusterControlPlaneOutput)
+}
+
+// When this Kubernetes cluster was created.
+func (o GetLkeClustersLkeClusterOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// The LKE Cluster's ID.
+func (o GetLkeClustersLkeClusterOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The Kubernetes version for this Kubernetes cluster in the format of `major.minor` (e.g. `1.17`).
+func (o GetLkeClustersLkeClusterOutput) K8sVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.K8sVersion }).(pulumi.StringOutput)
+}
+
+// The unique label for the cluster.
+func (o GetLkeClustersLkeClusterOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// This Kubernetes cluster's location.
+func (o GetLkeClustersLkeClusterOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The networking stack type of the Kubernetes cluster.
+func (o GetLkeClustersLkeClusterOutput) StackType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.StackType }).(pulumi.StringOutput)
+}
+
+// The status of the cluster.
+func (o GetLkeClustersLkeClusterOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The ID of the VPC subnet to use for the Kubernetes cluster. This subnet must be dual stack (IPv4 and IPv6 should both be enabled).
+func (o GetLkeClustersLkeClusterOutput) SubnetId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) int { return v.SubnetId }).(pulumi.IntOutput)
+}
+
+// An array of tags applied to this object. Tags are case-insensitive and are for organizational purposes only.
+func (o GetLkeClustersLkeClusterOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// The desired Kubernetes tier. **NOTE: This field may not be available to all users and is only accepted and populated when apiVersion is set to `v4beta`.**
+func (o GetLkeClustersLkeClusterOutput) Tier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Tier }).(pulumi.StringOutput)
+}
+
+// When this Kubernetes cluster was updated.
+func (o GetLkeClustersLkeClusterOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// The ID of the VPC to use for the Kubernetes cluster.
+func (o GetLkeClustersLkeClusterOutput) VpcId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeCluster) int { return v.VpcId }).(pulumi.IntOutput)
+}
+
+type GetLkeClustersLkeClusterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClustersLkeClusterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeClustersLkeCluster)(nil)).Elem()
+}
+
+func (o GetLkeClustersLkeClusterArrayOutput) ToGetLkeClustersLkeClusterArrayOutput() GetLkeClustersLkeClusterArrayOutput {
+	return o
+}
+
+func (o GetLkeClustersLkeClusterArrayOutput) ToGetLkeClustersLkeClusterArrayOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterArrayOutput {
+	return o
+}
+
+func (o GetLkeClustersLkeClusterArrayOutput) Index(i pulumi.IntInput) GetLkeClustersLkeClusterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeClustersLkeCluster {
+		return vs[0].([]GetLkeClustersLkeCluster)[vs[1].(int)]
+	}).(GetLkeClustersLkeClusterOutput)
+}
+
+type GetLkeClustersLkeClusterControlPlane struct {
+	// Enables audit logs on the cluster's control plane.
+	AuditLogsEnabled bool `pulumi:"auditLogsEnabled"`
+	// Whether High Availability is enabled for the cluster Control Plane.
+	HighAvailability bool `pulumi:"highAvailability"`
+}
+
+// GetLkeClustersLkeClusterControlPlaneInput is an input type that accepts GetLkeClustersLkeClusterControlPlaneArgs and GetLkeClustersLkeClusterControlPlaneOutput values.
+// You can construct a concrete instance of `GetLkeClustersLkeClusterControlPlaneInput` via:
+//
+//	GetLkeClustersLkeClusterControlPlaneArgs{...}
+type GetLkeClustersLkeClusterControlPlaneInput interface {
+	pulumi.Input
+
+	ToGetLkeClustersLkeClusterControlPlaneOutput() GetLkeClustersLkeClusterControlPlaneOutput
+	ToGetLkeClustersLkeClusterControlPlaneOutputWithContext(context.Context) GetLkeClustersLkeClusterControlPlaneOutput
+}
+
+type GetLkeClustersLkeClusterControlPlaneArgs struct {
+	// Enables audit logs on the cluster's control plane.
+	AuditLogsEnabled pulumi.BoolInput `pulumi:"auditLogsEnabled"`
+	// Whether High Availability is enabled for the cluster Control Plane.
+	HighAvailability pulumi.BoolInput `pulumi:"highAvailability"`
+}
+
+func (GetLkeClustersLkeClusterControlPlaneArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersLkeClusterControlPlane)(nil)).Elem()
+}
+
+func (i GetLkeClustersLkeClusterControlPlaneArgs) ToGetLkeClustersLkeClusterControlPlaneOutput() GetLkeClustersLkeClusterControlPlaneOutput {
+	return i.ToGetLkeClustersLkeClusterControlPlaneOutputWithContext(context.Background())
+}
+
+func (i GetLkeClustersLkeClusterControlPlaneArgs) ToGetLkeClustersLkeClusterControlPlaneOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterControlPlaneOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeClustersLkeClusterControlPlaneOutput)
+}
+
+type GetLkeClustersLkeClusterControlPlaneOutput struct{ *pulumi.OutputState }
+
+func (GetLkeClustersLkeClusterControlPlaneOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeClustersLkeClusterControlPlane)(nil)).Elem()
+}
+
+func (o GetLkeClustersLkeClusterControlPlaneOutput) ToGetLkeClustersLkeClusterControlPlaneOutput() GetLkeClustersLkeClusterControlPlaneOutput {
+	return o
+}
+
+func (o GetLkeClustersLkeClusterControlPlaneOutput) ToGetLkeClustersLkeClusterControlPlaneOutputWithContext(ctx context.Context) GetLkeClustersLkeClusterControlPlaneOutput {
+	return o
+}
+
+// Enables audit logs on the cluster's control plane.
+func (o GetLkeClustersLkeClusterControlPlaneOutput) AuditLogsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeClusterControlPlane) bool { return v.AuditLogsEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether High Availability is enabled for the cluster Control Plane.
+func (o GetLkeClustersLkeClusterControlPlaneOutput) HighAvailability() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLkeClustersLkeClusterControlPlane) bool { return v.HighAvailability }).(pulumi.BoolOutput)
+}
+
+type GetLkeNodePoolAutoscaler struct {
+	// Whether autoscaling is enabled for this node pool.
+	Enabled bool `pulumi:"enabled"`
+	// The maximum number of nodes to autoscale to.
+	Max int `pulumi:"max"`
+	// The minimum number of nodes to autoscale to.
+	Min int `pulumi:"min"`
+}
+
+// GetLkeNodePoolAutoscalerInput is an input type that accepts GetLkeNodePoolAutoscalerArgs and GetLkeNodePoolAutoscalerOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolAutoscalerInput` via:
+//
+//	GetLkeNodePoolAutoscalerArgs{...}
+type GetLkeNodePoolAutoscalerInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolAutoscalerOutput() GetLkeNodePoolAutoscalerOutput
+	ToGetLkeNodePoolAutoscalerOutputWithContext(context.Context) GetLkeNodePoolAutoscalerOutput
+}
+
+type GetLkeNodePoolAutoscalerArgs struct {
+	// Whether autoscaling is enabled for this node pool.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The maximum number of nodes to autoscale to.
+	Max pulumi.IntInput `pulumi:"max"`
+	// The minimum number of nodes to autoscale to.
+	Min pulumi.IntInput `pulumi:"min"`
+}
+
+func (GetLkeNodePoolAutoscalerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolAutoscaler)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolAutoscalerArgs) ToGetLkeNodePoolAutoscalerOutput() GetLkeNodePoolAutoscalerOutput {
+	return i.ToGetLkeNodePoolAutoscalerOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolAutoscalerArgs) ToGetLkeNodePoolAutoscalerOutputWithContext(ctx context.Context) GetLkeNodePoolAutoscalerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolAutoscalerOutput)
+}
+
+type GetLkeNodePoolAutoscalerOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolAutoscalerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolAutoscaler)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolAutoscalerOutput) ToGetLkeNodePoolAutoscalerOutput() GetLkeNodePoolAutoscalerOutput {
+	return o
+}
+
+func (o GetLkeNodePoolAutoscalerOutput) ToGetLkeNodePoolAutoscalerOutputWithContext(ctx context.Context) GetLkeNodePoolAutoscalerOutput {
+	return o
+}
+
+// Whether autoscaling is enabled for this node pool.
+func (o GetLkeNodePoolAutoscalerOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLkeNodePoolAutoscaler) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The maximum number of nodes to autoscale to.
+func (o GetLkeNodePoolAutoscalerOutput) Max() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeNodePoolAutoscaler) int { return v.Max }).(pulumi.IntOutput)
+}
+
+// The minimum number of nodes to autoscale to.
+func (o GetLkeNodePoolAutoscalerOutput) Min() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeNodePoolAutoscaler) int { return v.Min }).(pulumi.IntOutput)
+}
+
+type GetLkeNodePoolDisk struct {
+	// The size of this custom disk partition in MB.
+	Size int `pulumi:"size"`
+	// The Linode type for all of the nodes in the node pool.
+	Type string `pulumi:"type"`
+}
+
+// GetLkeNodePoolDiskInput is an input type that accepts GetLkeNodePoolDiskArgs and GetLkeNodePoolDiskOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolDiskInput` via:
+//
+//	GetLkeNodePoolDiskArgs{...}
+type GetLkeNodePoolDiskInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolDiskOutput() GetLkeNodePoolDiskOutput
+	ToGetLkeNodePoolDiskOutputWithContext(context.Context) GetLkeNodePoolDiskOutput
+}
+
+type GetLkeNodePoolDiskArgs struct {
+	// The size of this custom disk partition in MB.
+	Size pulumi.IntInput `pulumi:"size"`
+	// The Linode type for all of the nodes in the node pool.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetLkeNodePoolDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolDisk)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolDiskArgs) ToGetLkeNodePoolDiskOutput() GetLkeNodePoolDiskOutput {
+	return i.ToGetLkeNodePoolDiskOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolDiskArgs) ToGetLkeNodePoolDiskOutputWithContext(ctx context.Context) GetLkeNodePoolDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolDiskOutput)
+}
+
+// GetLkeNodePoolDiskArrayInput is an input type that accepts GetLkeNodePoolDiskArray and GetLkeNodePoolDiskArrayOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolDiskArrayInput` via:
+//
+//	GetLkeNodePoolDiskArray{ GetLkeNodePoolDiskArgs{...} }
+type GetLkeNodePoolDiskArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolDiskArrayOutput() GetLkeNodePoolDiskArrayOutput
+	ToGetLkeNodePoolDiskArrayOutputWithContext(context.Context) GetLkeNodePoolDiskArrayOutput
+}
+
+type GetLkeNodePoolDiskArray []GetLkeNodePoolDiskInput
+
+func (GetLkeNodePoolDiskArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolDisk)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolDiskArray) ToGetLkeNodePoolDiskArrayOutput() GetLkeNodePoolDiskArrayOutput {
+	return i.ToGetLkeNodePoolDiskArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolDiskArray) ToGetLkeNodePoolDiskArrayOutputWithContext(ctx context.Context) GetLkeNodePoolDiskArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolDiskArrayOutput)
+}
+
+type GetLkeNodePoolDiskOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolDisk)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolDiskOutput) ToGetLkeNodePoolDiskOutput() GetLkeNodePoolDiskOutput {
+	return o
+}
+
+func (o GetLkeNodePoolDiskOutput) ToGetLkeNodePoolDiskOutputWithContext(ctx context.Context) GetLkeNodePoolDiskOutput {
+	return o
+}
+
+// The size of this custom disk partition in MB.
+func (o GetLkeNodePoolDiskOutput) Size() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeNodePoolDisk) int { return v.Size }).(pulumi.IntOutput)
+}
+
+// The Linode type for all of the nodes in the node pool.
+func (o GetLkeNodePoolDiskOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolDisk) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetLkeNodePoolDiskArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolDiskArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolDisk)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolDiskArrayOutput) ToGetLkeNodePoolDiskArrayOutput() GetLkeNodePoolDiskArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolDiskArrayOutput) ToGetLkeNodePoolDiskArrayOutputWithContext(ctx context.Context) GetLkeNodePoolDiskArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolDiskArrayOutput) Index(i pulumi.IntInput) GetLkeNodePoolDiskOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeNodePoolDisk {
+		return vs[0].([]GetLkeNodePoolDisk)[vs[1].(int)]
+	}).(GetLkeNodePoolDiskOutput)
+}
+
+type GetLkeNodePoolNode struct {
+	// The LKE Cluster's Node Pool ID.
+	Id string `pulumi:"id"`
+	// The Linode's ID. When no Linode is currently provisioned for this node, this is null.
+	InstanceId int `pulumi:"instanceId"`
+	// The creation status of this node.
+	Status string `pulumi:"status"`
+}
+
+// GetLkeNodePoolNodeInput is an input type that accepts GetLkeNodePoolNodeArgs and GetLkeNodePoolNodeOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolNodeInput` via:
+//
+//	GetLkeNodePoolNodeArgs{...}
+type GetLkeNodePoolNodeInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolNodeOutput() GetLkeNodePoolNodeOutput
+	ToGetLkeNodePoolNodeOutputWithContext(context.Context) GetLkeNodePoolNodeOutput
+}
+
+type GetLkeNodePoolNodeArgs struct {
+	// The LKE Cluster's Node Pool ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The Linode's ID. When no Linode is currently provisioned for this node, this is null.
+	InstanceId pulumi.IntInput `pulumi:"instanceId"`
+	// The creation status of this node.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetLkeNodePoolNodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolNode)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolNodeArgs) ToGetLkeNodePoolNodeOutput() GetLkeNodePoolNodeOutput {
+	return i.ToGetLkeNodePoolNodeOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolNodeArgs) ToGetLkeNodePoolNodeOutputWithContext(ctx context.Context) GetLkeNodePoolNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolNodeOutput)
+}
+
+// GetLkeNodePoolNodeArrayInput is an input type that accepts GetLkeNodePoolNodeArray and GetLkeNodePoolNodeArrayOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolNodeArrayInput` via:
+//
+//	GetLkeNodePoolNodeArray{ GetLkeNodePoolNodeArgs{...} }
+type GetLkeNodePoolNodeArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolNodeArrayOutput() GetLkeNodePoolNodeArrayOutput
+	ToGetLkeNodePoolNodeArrayOutputWithContext(context.Context) GetLkeNodePoolNodeArrayOutput
+}
+
+type GetLkeNodePoolNodeArray []GetLkeNodePoolNodeInput
+
+func (GetLkeNodePoolNodeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolNode)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolNodeArray) ToGetLkeNodePoolNodeArrayOutput() GetLkeNodePoolNodeArrayOutput {
+	return i.ToGetLkeNodePoolNodeArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolNodeArray) ToGetLkeNodePoolNodeArrayOutputWithContext(ctx context.Context) GetLkeNodePoolNodeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolNodeArrayOutput)
+}
+
+type GetLkeNodePoolNodeOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolNode)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolNodeOutput) ToGetLkeNodePoolNodeOutput() GetLkeNodePoolNodeOutput {
+	return o
+}
+
+func (o GetLkeNodePoolNodeOutput) ToGetLkeNodePoolNodeOutputWithContext(ctx context.Context) GetLkeNodePoolNodeOutput {
+	return o
+}
+
+// The LKE Cluster's Node Pool ID.
+func (o GetLkeNodePoolNodeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolNode) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The Linode's ID. When no Linode is currently provisioned for this node, this is null.
+func (o GetLkeNodePoolNodeOutput) InstanceId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeNodePoolNode) int { return v.InstanceId }).(pulumi.IntOutput)
+}
+
+// The creation status of this node.
+func (o GetLkeNodePoolNodeOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolNode) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetLkeNodePoolNodeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolNodeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolNode)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolNodeArrayOutput) ToGetLkeNodePoolNodeArrayOutput() GetLkeNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolNodeArrayOutput) ToGetLkeNodePoolNodeArrayOutputWithContext(ctx context.Context) GetLkeNodePoolNodeArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolNodeArrayOutput) Index(i pulumi.IntInput) GetLkeNodePoolNodeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeNodePoolNode {
+		return vs[0].([]GetLkeNodePoolNode)[vs[1].(int)]
+	}).(GetLkeNodePoolNodeOutput)
+}
+
+type GetLkeNodePoolTaint struct {
+	// The Kubernetes taint effect.
+	Effect string `pulumi:"effect"`
+	// The Kubernetes taint key.
+	Key string `pulumi:"key"`
+	// The Kubernetes taint value.
+	Value string `pulumi:"value"`
+}
+
+// GetLkeNodePoolTaintInput is an input type that accepts GetLkeNodePoolTaintArgs and GetLkeNodePoolTaintOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolTaintInput` via:
+//
+//	GetLkeNodePoolTaintArgs{...}
+type GetLkeNodePoolTaintInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolTaintOutput() GetLkeNodePoolTaintOutput
+	ToGetLkeNodePoolTaintOutputWithContext(context.Context) GetLkeNodePoolTaintOutput
+}
+
+type GetLkeNodePoolTaintArgs struct {
+	// The Kubernetes taint effect.
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// The Kubernetes taint key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The Kubernetes taint value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetLkeNodePoolTaintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolTaintArgs) ToGetLkeNodePoolTaintOutput() GetLkeNodePoolTaintOutput {
+	return i.ToGetLkeNodePoolTaintOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolTaintArgs) ToGetLkeNodePoolTaintOutputWithContext(ctx context.Context) GetLkeNodePoolTaintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolTaintOutput)
+}
+
+// GetLkeNodePoolTaintArrayInput is an input type that accepts GetLkeNodePoolTaintArray and GetLkeNodePoolTaintArrayOutput values.
+// You can construct a concrete instance of `GetLkeNodePoolTaintArrayInput` via:
+//
+//	GetLkeNodePoolTaintArray{ GetLkeNodePoolTaintArgs{...} }
+type GetLkeNodePoolTaintArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeNodePoolTaintArrayOutput() GetLkeNodePoolTaintArrayOutput
+	ToGetLkeNodePoolTaintArrayOutputWithContext(context.Context) GetLkeNodePoolTaintArrayOutput
+}
+
+type GetLkeNodePoolTaintArray []GetLkeNodePoolTaintInput
+
+func (GetLkeNodePoolTaintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolTaint)(nil)).Elem()
+}
+
+func (i GetLkeNodePoolTaintArray) ToGetLkeNodePoolTaintArrayOutput() GetLkeNodePoolTaintArrayOutput {
+	return i.ToGetLkeNodePoolTaintArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeNodePoolTaintArray) ToGetLkeNodePoolTaintArrayOutputWithContext(ctx context.Context) GetLkeNodePoolTaintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeNodePoolTaintArrayOutput)
+}
+
+type GetLkeNodePoolTaintOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolTaintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolTaintOutput) ToGetLkeNodePoolTaintOutput() GetLkeNodePoolTaintOutput {
+	return o
+}
+
+func (o GetLkeNodePoolTaintOutput) ToGetLkeNodePoolTaintOutputWithContext(ctx context.Context) GetLkeNodePoolTaintOutput {
+	return o
+}
+
+// The Kubernetes taint effect.
+func (o GetLkeNodePoolTaintOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolTaint) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// The Kubernetes taint key.
+func (o GetLkeNodePoolTaintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolTaint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The Kubernetes taint value.
+func (o GetLkeNodePoolTaintOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeNodePoolTaint) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetLkeNodePoolTaintArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeNodePoolTaintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeNodePoolTaint)(nil)).Elem()
+}
+
+func (o GetLkeNodePoolTaintArrayOutput) ToGetLkeNodePoolTaintArrayOutput() GetLkeNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolTaintArrayOutput) ToGetLkeNodePoolTaintArrayOutputWithContext(ctx context.Context) GetLkeNodePoolTaintArrayOutput {
+	return o
+}
+
+func (o GetLkeNodePoolTaintArrayOutput) Index(i pulumi.IntInput) GetLkeNodePoolTaintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeNodePoolTaint {
+		return vs[0].([]GetLkeNodePoolTaint)[vs[1].(int)]
+	}).(GetLkeNodePoolTaintOutput)
+}
+
+type GetLkeTypesFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetLkeTypesFilterInput is an input type that accepts GetLkeTypesFilterArgs and GetLkeTypesFilterOutput values.
+// You can construct a concrete instance of `GetLkeTypesFilterInput` via:
+//
+//	GetLkeTypesFilterArgs{...}
+type GetLkeTypesFilterInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesFilterOutput() GetLkeTypesFilterOutput
+	ToGetLkeTypesFilterOutputWithContext(context.Context) GetLkeTypesFilterOutput
+}
+
+type GetLkeTypesFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetLkeTypesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesFilter)(nil)).Elem()
+}
+
+func (i GetLkeTypesFilterArgs) ToGetLkeTypesFilterOutput() GetLkeTypesFilterOutput {
+	return i.ToGetLkeTypesFilterOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesFilterArgs) ToGetLkeTypesFilterOutputWithContext(ctx context.Context) GetLkeTypesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesFilterOutput)
+}
+
+// GetLkeTypesFilterArrayInput is an input type that accepts GetLkeTypesFilterArray and GetLkeTypesFilterArrayOutput values.
+// You can construct a concrete instance of `GetLkeTypesFilterArrayInput` via:
+//
+//	GetLkeTypesFilterArray{ GetLkeTypesFilterArgs{...} }
+type GetLkeTypesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesFilterArrayOutput() GetLkeTypesFilterArrayOutput
+	ToGetLkeTypesFilterArrayOutputWithContext(context.Context) GetLkeTypesFilterArrayOutput
+}
+
+type GetLkeTypesFilterArray []GetLkeTypesFilterInput
+
+func (GetLkeTypesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesFilter)(nil)).Elem()
+}
+
+func (i GetLkeTypesFilterArray) ToGetLkeTypesFilterArrayOutput() GetLkeTypesFilterArrayOutput {
+	return i.ToGetLkeTypesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesFilterArray) ToGetLkeTypesFilterArrayOutputWithContext(ctx context.Context) GetLkeTypesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesFilterArrayOutput)
+}
+
+type GetLkeTypesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesFilter)(nil)).Elem()
+}
+
+func (o GetLkeTypesFilterOutput) ToGetLkeTypesFilterOutput() GetLkeTypesFilterOutput {
+	return o
+}
+
+func (o GetLkeTypesFilterOutput) ToGetLkeTypesFilterOutputWithContext(ctx context.Context) GetLkeTypesFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetLkeTypesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLkeTypesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetLkeTypesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeTypesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetLkeTypesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLkeTypesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetLkeTypesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesFilter)(nil)).Elem()
+}
+
+func (o GetLkeTypesFilterArrayOutput) ToGetLkeTypesFilterArrayOutput() GetLkeTypesFilterArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesFilterArrayOutput) ToGetLkeTypesFilterArrayOutputWithContext(ctx context.Context) GetLkeTypesFilterArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesFilterArrayOutput) Index(i pulumi.IntInput) GetLkeTypesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeTypesFilter {
+		return vs[0].([]GetLkeTypesFilter)[vs[1].(int)]
+	}).(GetLkeTypesFilterOutput)
+}
+
+type GetLkeTypesType struct {
+	// The ID representing the Kubernetes type.
+	Id string `pulumi:"id"`
+	// The Kubernetes type label is for display purposes only.
+	Label string `pulumi:"label"`
+	// (Read-Only Object List) Pricing information for this LKE type. Referenced with an index (e.g. `price[0].hourly`).
+	Prices []GetLkeTypesTypePrice `pulumi:"prices"`
+	// (Read-Only Object List) Region-specific pricing information for this LKE type. Referenced with an index (e.g. `region_prices[0].id`).
+	RegionPrices []GetLkeTypesTypeRegionPrice `pulumi:"regionPrices"`
+	// The monthly outbound transfer amount, in MB.
+	Transfer int `pulumi:"transfer"`
+}
+
+// GetLkeTypesTypeInput is an input type that accepts GetLkeTypesTypeArgs and GetLkeTypesTypeOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypeInput` via:
+//
+//	GetLkeTypesTypeArgs{...}
+type GetLkeTypesTypeInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypeOutput() GetLkeTypesTypeOutput
+	ToGetLkeTypesTypeOutputWithContext(context.Context) GetLkeTypesTypeOutput
+}
+
+type GetLkeTypesTypeArgs struct {
+	// The ID representing the Kubernetes type.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The Kubernetes type label is for display purposes only.
+	Label pulumi.StringInput `pulumi:"label"`
+	// (Read-Only Object List) Pricing information for this LKE type. Referenced with an index (e.g. `price[0].hourly`).
+	Prices GetLkeTypesTypePriceArrayInput `pulumi:"prices"`
+	// (Read-Only Object List) Region-specific pricing information for this LKE type. Referenced with an index (e.g. `region_prices[0].id`).
+	RegionPrices GetLkeTypesTypeRegionPriceArrayInput `pulumi:"regionPrices"`
+	// The monthly outbound transfer amount, in MB.
+	Transfer pulumi.IntInput `pulumi:"transfer"`
+}
+
+func (GetLkeTypesTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesType)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypeArgs) ToGetLkeTypesTypeOutput() GetLkeTypesTypeOutput {
+	return i.ToGetLkeTypesTypeOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypeArgs) ToGetLkeTypesTypeOutputWithContext(ctx context.Context) GetLkeTypesTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypeOutput)
+}
+
+// GetLkeTypesTypeArrayInput is an input type that accepts GetLkeTypesTypeArray and GetLkeTypesTypeArrayOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypeArrayInput` via:
+//
+//	GetLkeTypesTypeArray{ GetLkeTypesTypeArgs{...} }
+type GetLkeTypesTypeArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypeArrayOutput() GetLkeTypesTypeArrayOutput
+	ToGetLkeTypesTypeArrayOutputWithContext(context.Context) GetLkeTypesTypeArrayOutput
+}
+
+type GetLkeTypesTypeArray []GetLkeTypesTypeInput
+
+func (GetLkeTypesTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesType)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypeArray) ToGetLkeTypesTypeArrayOutput() GetLkeTypesTypeArrayOutput {
+	return i.ToGetLkeTypesTypeArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypeArray) ToGetLkeTypesTypeArrayOutputWithContext(ctx context.Context) GetLkeTypesTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypeArrayOutput)
+}
+
+type GetLkeTypesTypeOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesType)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypeOutput) ToGetLkeTypesTypeOutput() GetLkeTypesTypeOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeOutput) ToGetLkeTypesTypeOutputWithContext(ctx context.Context) GetLkeTypesTypeOutput {
+	return o
+}
+
+// The ID representing the Kubernetes type.
+func (o GetLkeTypesTypeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeTypesType) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The Kubernetes type label is for display purposes only.
+func (o GetLkeTypesTypeOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeTypesType) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// (Read-Only Object List) Pricing information for this LKE type. Referenced with an index (e.g. `price[0].hourly`).
+func (o GetLkeTypesTypeOutput) Prices() GetLkeTypesTypePriceArrayOutput {
+	return o.ApplyT(func(v GetLkeTypesType) []GetLkeTypesTypePrice { return v.Prices }).(GetLkeTypesTypePriceArrayOutput)
+}
+
+// (Read-Only Object List) Region-specific pricing information for this LKE type. Referenced with an index (e.g. `region_prices[0].id`).
+func (o GetLkeTypesTypeOutput) RegionPrices() GetLkeTypesTypeRegionPriceArrayOutput {
+	return o.ApplyT(func(v GetLkeTypesType) []GetLkeTypesTypeRegionPrice { return v.RegionPrices }).(GetLkeTypesTypeRegionPriceArrayOutput)
+}
+
+// The monthly outbound transfer amount, in MB.
+func (o GetLkeTypesTypeOutput) Transfer() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLkeTypesType) int { return v.Transfer }).(pulumi.IntOutput)
+}
+
+type GetLkeTypesTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesType)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypeArrayOutput) ToGetLkeTypesTypeArrayOutput() GetLkeTypesTypeArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeArrayOutput) ToGetLkeTypesTypeArrayOutputWithContext(ctx context.Context) GetLkeTypesTypeArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeArrayOutput) Index(i pulumi.IntInput) GetLkeTypesTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeTypesType {
+		return vs[0].([]GetLkeTypesType)[vs[1].(int)]
+	}).(GetLkeTypesTypeOutput)
+}
+
+type GetLkeTypesTypePrice struct {
+	Hourly  float64 `pulumi:"hourly"`
+	Monthly float64 `pulumi:"monthly"`
+}
+
+// GetLkeTypesTypePriceInput is an input type that accepts GetLkeTypesTypePriceArgs and GetLkeTypesTypePriceOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypePriceInput` via:
+//
+//	GetLkeTypesTypePriceArgs{...}
+type GetLkeTypesTypePriceInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypePriceOutput() GetLkeTypesTypePriceOutput
+	ToGetLkeTypesTypePriceOutputWithContext(context.Context) GetLkeTypesTypePriceOutput
+}
+
+type GetLkeTypesTypePriceArgs struct {
+	Hourly  pulumi.Float64Input `pulumi:"hourly"`
+	Monthly pulumi.Float64Input `pulumi:"monthly"`
+}
+
+func (GetLkeTypesTypePriceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesTypePrice)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypePriceArgs) ToGetLkeTypesTypePriceOutput() GetLkeTypesTypePriceOutput {
+	return i.ToGetLkeTypesTypePriceOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypePriceArgs) ToGetLkeTypesTypePriceOutputWithContext(ctx context.Context) GetLkeTypesTypePriceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypePriceOutput)
+}
+
+// GetLkeTypesTypePriceArrayInput is an input type that accepts GetLkeTypesTypePriceArray and GetLkeTypesTypePriceArrayOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypePriceArrayInput` via:
+//
+//	GetLkeTypesTypePriceArray{ GetLkeTypesTypePriceArgs{...} }
+type GetLkeTypesTypePriceArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypePriceArrayOutput() GetLkeTypesTypePriceArrayOutput
+	ToGetLkeTypesTypePriceArrayOutputWithContext(context.Context) GetLkeTypesTypePriceArrayOutput
+}
+
+type GetLkeTypesTypePriceArray []GetLkeTypesTypePriceInput
+
+func (GetLkeTypesTypePriceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesTypePrice)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypePriceArray) ToGetLkeTypesTypePriceArrayOutput() GetLkeTypesTypePriceArrayOutput {
+	return i.ToGetLkeTypesTypePriceArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypePriceArray) ToGetLkeTypesTypePriceArrayOutputWithContext(ctx context.Context) GetLkeTypesTypePriceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypePriceArrayOutput)
+}
+
+type GetLkeTypesTypePriceOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypePriceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesTypePrice)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypePriceOutput) ToGetLkeTypesTypePriceOutput() GetLkeTypesTypePriceOutput {
+	return o
+}
+
+func (o GetLkeTypesTypePriceOutput) ToGetLkeTypesTypePriceOutputWithContext(ctx context.Context) GetLkeTypesTypePriceOutput {
+	return o
+}
+
+func (o GetLkeTypesTypePriceOutput) Hourly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetLkeTypesTypePrice) float64 { return v.Hourly }).(pulumi.Float64Output)
+}
+
+func (o GetLkeTypesTypePriceOutput) Monthly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetLkeTypesTypePrice) float64 { return v.Monthly }).(pulumi.Float64Output)
+}
+
+type GetLkeTypesTypePriceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypePriceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesTypePrice)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypePriceArrayOutput) ToGetLkeTypesTypePriceArrayOutput() GetLkeTypesTypePriceArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypePriceArrayOutput) ToGetLkeTypesTypePriceArrayOutputWithContext(ctx context.Context) GetLkeTypesTypePriceArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypePriceArrayOutput) Index(i pulumi.IntInput) GetLkeTypesTypePriceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeTypesTypePrice {
+		return vs[0].([]GetLkeTypesTypePrice)[vs[1].(int)]
+	}).(GetLkeTypesTypePriceOutput)
+}
+
+type GetLkeTypesTypeRegionPrice struct {
+	Hourly float64 `pulumi:"hourly"`
+	// The ID representing the Kubernetes type.
+	Id      string  `pulumi:"id"`
+	Monthly float64 `pulumi:"monthly"`
+}
+
+// GetLkeTypesTypeRegionPriceInput is an input type that accepts GetLkeTypesTypeRegionPriceArgs and GetLkeTypesTypeRegionPriceOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypeRegionPriceInput` via:
+//
+//	GetLkeTypesTypeRegionPriceArgs{...}
+type GetLkeTypesTypeRegionPriceInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypeRegionPriceOutput() GetLkeTypesTypeRegionPriceOutput
+	ToGetLkeTypesTypeRegionPriceOutputWithContext(context.Context) GetLkeTypesTypeRegionPriceOutput
+}
+
+type GetLkeTypesTypeRegionPriceArgs struct {
+	Hourly pulumi.Float64Input `pulumi:"hourly"`
+	// The ID representing the Kubernetes type.
+	Id      pulumi.StringInput  `pulumi:"id"`
+	Monthly pulumi.Float64Input `pulumi:"monthly"`
+}
+
+func (GetLkeTypesTypeRegionPriceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypeRegionPriceArgs) ToGetLkeTypesTypeRegionPriceOutput() GetLkeTypesTypeRegionPriceOutput {
+	return i.ToGetLkeTypesTypeRegionPriceOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypeRegionPriceArgs) ToGetLkeTypesTypeRegionPriceOutputWithContext(ctx context.Context) GetLkeTypesTypeRegionPriceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypeRegionPriceOutput)
+}
+
+// GetLkeTypesTypeRegionPriceArrayInput is an input type that accepts GetLkeTypesTypeRegionPriceArray and GetLkeTypesTypeRegionPriceArrayOutput values.
+// You can construct a concrete instance of `GetLkeTypesTypeRegionPriceArrayInput` via:
+//
+//	GetLkeTypesTypeRegionPriceArray{ GetLkeTypesTypeRegionPriceArgs{...} }
+type GetLkeTypesTypeRegionPriceArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeTypesTypeRegionPriceArrayOutput() GetLkeTypesTypeRegionPriceArrayOutput
+	ToGetLkeTypesTypeRegionPriceArrayOutputWithContext(context.Context) GetLkeTypesTypeRegionPriceArrayOutput
+}
+
+type GetLkeTypesTypeRegionPriceArray []GetLkeTypesTypeRegionPriceInput
+
+func (GetLkeTypesTypeRegionPriceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (i GetLkeTypesTypeRegionPriceArray) ToGetLkeTypesTypeRegionPriceArrayOutput() GetLkeTypesTypeRegionPriceArrayOutput {
+	return i.ToGetLkeTypesTypeRegionPriceArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeTypesTypeRegionPriceArray) ToGetLkeTypesTypeRegionPriceArrayOutputWithContext(ctx context.Context) GetLkeTypesTypeRegionPriceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeTypesTypeRegionPriceArrayOutput)
+}
+
+type GetLkeTypesTypeRegionPriceOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypeRegionPriceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypeRegionPriceOutput) ToGetLkeTypesTypeRegionPriceOutput() GetLkeTypesTypeRegionPriceOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeRegionPriceOutput) ToGetLkeTypesTypeRegionPriceOutputWithContext(ctx context.Context) GetLkeTypesTypeRegionPriceOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeRegionPriceOutput) Hourly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetLkeTypesTypeRegionPrice) float64 { return v.Hourly }).(pulumi.Float64Output)
+}
+
+// The ID representing the Kubernetes type.
+func (o GetLkeTypesTypeRegionPriceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeTypesTypeRegionPrice) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetLkeTypesTypeRegionPriceOutput) Monthly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetLkeTypesTypeRegionPrice) float64 { return v.Monthly }).(pulumi.Float64Output)
+}
+
+type GetLkeTypesTypeRegionPriceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeTypesTypeRegionPriceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (o GetLkeTypesTypeRegionPriceArrayOutput) ToGetLkeTypesTypeRegionPriceArrayOutput() GetLkeTypesTypeRegionPriceArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeRegionPriceArrayOutput) ToGetLkeTypesTypeRegionPriceArrayOutputWithContext(ctx context.Context) GetLkeTypesTypeRegionPriceArrayOutput {
+	return o
+}
+
+func (o GetLkeTypesTypeRegionPriceArrayOutput) Index(i pulumi.IntInput) GetLkeTypesTypeRegionPriceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeTypesTypeRegionPrice {
+		return vs[0].([]GetLkeTypesTypeRegionPrice)[vs[1].(int)]
+	}).(GetLkeTypesTypeRegionPriceOutput)
+}
+
+type GetLkeVersionsVersion struct {
+	// The Kubernetes version numbers available for deployment to a Kubernetes cluster in the format of [major].[minor], and the latest supported patch version.
+	Id string `pulumi:"id"`
+	// The tier (`standard` or `enterprise`) of Linode LKE Versions to fetch.
+	Tier string `pulumi:"tier"`
+}
+
+// GetLkeVersionsVersionInput is an input type that accepts GetLkeVersionsVersionArgs and GetLkeVersionsVersionOutput values.
+// You can construct a concrete instance of `GetLkeVersionsVersionInput` via:
+//
+//	GetLkeVersionsVersionArgs{...}
+type GetLkeVersionsVersionInput interface {
+	pulumi.Input
+
+	ToGetLkeVersionsVersionOutput() GetLkeVersionsVersionOutput
+	ToGetLkeVersionsVersionOutputWithContext(context.Context) GetLkeVersionsVersionOutput
+}
+
+type GetLkeVersionsVersionArgs struct {
+	// The Kubernetes version numbers available for deployment to a Kubernetes cluster in the format of [major].[minor], and the latest supported patch version.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The tier (`standard` or `enterprise`) of Linode LKE Versions to fetch.
+	Tier pulumi.StringInput `pulumi:"tier"`
+}
+
+func (GetLkeVersionsVersionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeVersionsVersion)(nil)).Elem()
+}
+
+func (i GetLkeVersionsVersionArgs) ToGetLkeVersionsVersionOutput() GetLkeVersionsVersionOutput {
+	return i.ToGetLkeVersionsVersionOutputWithContext(context.Background())
+}
+
+func (i GetLkeVersionsVersionArgs) ToGetLkeVersionsVersionOutputWithContext(ctx context.Context) GetLkeVersionsVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeVersionsVersionOutput)
+}
+
+// GetLkeVersionsVersionArrayInput is an input type that accepts GetLkeVersionsVersionArray and GetLkeVersionsVersionArrayOutput values.
+// You can construct a concrete instance of `GetLkeVersionsVersionArrayInput` via:
+//
+//	GetLkeVersionsVersionArray{ GetLkeVersionsVersionArgs{...} }
+type GetLkeVersionsVersionArrayInput interface {
+	pulumi.Input
+
+	ToGetLkeVersionsVersionArrayOutput() GetLkeVersionsVersionArrayOutput
+	ToGetLkeVersionsVersionArrayOutputWithContext(context.Context) GetLkeVersionsVersionArrayOutput
+}
+
+type GetLkeVersionsVersionArray []GetLkeVersionsVersionInput
+
+func (GetLkeVersionsVersionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeVersionsVersion)(nil)).Elem()
+}
+
+func (i GetLkeVersionsVersionArray) ToGetLkeVersionsVersionArrayOutput() GetLkeVersionsVersionArrayOutput {
+	return i.ToGetLkeVersionsVersionArrayOutputWithContext(context.Background())
+}
+
+func (i GetLkeVersionsVersionArray) ToGetLkeVersionsVersionArrayOutputWithContext(ctx context.Context) GetLkeVersionsVersionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLkeVersionsVersionArrayOutput)
+}
+
+type GetLkeVersionsVersionOutput struct{ *pulumi.OutputState }
+
+func (GetLkeVersionsVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLkeVersionsVersion)(nil)).Elem()
+}
+
+func (o GetLkeVersionsVersionOutput) ToGetLkeVersionsVersionOutput() GetLkeVersionsVersionOutput {
+	return o
+}
+
+func (o GetLkeVersionsVersionOutput) ToGetLkeVersionsVersionOutputWithContext(ctx context.Context) GetLkeVersionsVersionOutput {
+	return o
+}
+
+// The Kubernetes version numbers available for deployment to a Kubernetes cluster in the format of [major].[minor], and the latest supported patch version.
+func (o GetLkeVersionsVersionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The tier (`standard` or `enterprise`) of Linode LKE Versions to fetch.
+func (o GetLkeVersionsVersionOutput) Tier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLkeVersionsVersion) string { return v.Tier }).(pulumi.StringOutput)
+}
+
+type GetLkeVersionsVersionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLkeVersionsVersionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLkeVersionsVersion)(nil)).Elem()
+}
+
+func (o GetLkeVersionsVersionArrayOutput) ToGetLkeVersionsVersionArrayOutput() GetLkeVersionsVersionArrayOutput {
+	return o
+}
+
+func (o GetLkeVersionsVersionArrayOutput) ToGetLkeVersionsVersionArrayOutputWithContext(ctx context.Context) GetLkeVersionsVersionArrayOutput {
+	return o
+}
+
+func (o GetLkeVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetLkeVersionsVersionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLkeVersionsVersion {
+		return vs[0].([]GetLkeVersionsVersion)[vs[1].(int)]
+	}).(GetLkeVersionsVersionOutput)
+}
+
+type GetLocksFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetLocksFilterInput is an input type that accepts GetLocksFilterArgs and GetLocksFilterOutput values.
+// You can construct a concrete instance of `GetLocksFilterInput` via:
+//
+//	GetLocksFilterArgs{...}
+type GetLocksFilterInput interface {
+	pulumi.Input
+
+	ToGetLocksFilterOutput() GetLocksFilterOutput
+	ToGetLocksFilterOutputWithContext(context.Context) GetLocksFilterOutput
+}
+
+type GetLocksFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetLocksFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLocksFilter)(nil)).Elem()
+}
+
+func (i GetLocksFilterArgs) ToGetLocksFilterOutput() GetLocksFilterOutput {
+	return i.ToGetLocksFilterOutputWithContext(context.Background())
+}
+
+func (i GetLocksFilterArgs) ToGetLocksFilterOutputWithContext(ctx context.Context) GetLocksFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLocksFilterOutput)
+}
+
+// GetLocksFilterArrayInput is an input type that accepts GetLocksFilterArray and GetLocksFilterArrayOutput values.
+// You can construct a concrete instance of `GetLocksFilterArrayInput` via:
+//
+//	GetLocksFilterArray{ GetLocksFilterArgs{...} }
+type GetLocksFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetLocksFilterArrayOutput() GetLocksFilterArrayOutput
+	ToGetLocksFilterArrayOutputWithContext(context.Context) GetLocksFilterArrayOutput
+}
+
+type GetLocksFilterArray []GetLocksFilterInput
+
+func (GetLocksFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLocksFilter)(nil)).Elem()
+}
+
+func (i GetLocksFilterArray) ToGetLocksFilterArrayOutput() GetLocksFilterArrayOutput {
+	return i.ToGetLocksFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetLocksFilterArray) ToGetLocksFilterArrayOutputWithContext(ctx context.Context) GetLocksFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLocksFilterArrayOutput)
+}
+
+type GetLocksFilterOutput struct{ *pulumi.OutputState }
+
+func (GetLocksFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLocksFilter)(nil)).Elem()
+}
+
+func (o GetLocksFilterOutput) ToGetLocksFilterOutput() GetLocksFilterOutput {
+	return o
+}
+
+func (o GetLocksFilterOutput) ToGetLocksFilterOutputWithContext(ctx context.Context) GetLocksFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetLocksFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLocksFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetLocksFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLocksFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetLocksFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLocksFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetLocksFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLocksFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLocksFilter)(nil)).Elem()
+}
+
+func (o GetLocksFilterArrayOutput) ToGetLocksFilterArrayOutput() GetLocksFilterArrayOutput {
+	return o
+}
+
+func (o GetLocksFilterArrayOutput) ToGetLocksFilterArrayOutputWithContext(ctx context.Context) GetLocksFilterArrayOutput {
+	return o
+}
+
+func (o GetLocksFilterArrayOutput) Index(i pulumi.IntInput) GetLocksFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLocksFilter {
+		return vs[0].([]GetLocksFilter)[vs[1].(int)]
+	}).(GetLocksFilterOutput)
+}
+
+type GetLocksLock struct {
+	// The ID of the locked entity.
+	EntityId int `pulumi:"entityId"`
+	// The label of the locked entity.
+	EntityLabel string `pulumi:"entityLabel"`
+	// The type of the locked entity.
+	EntityType string `pulumi:"entityType"`
+	// The URL of the locked entity.
+	EntityUrl string `pulumi:"entityUrl"`
+	// The unique ID of the Lock.
+	Id int `pulumi:"id"`
+	// The type of lock.
+	LockType string `pulumi:"lockType"`
+}
+
+// GetLocksLockInput is an input type that accepts GetLocksLockArgs and GetLocksLockOutput values.
+// You can construct a concrete instance of `GetLocksLockInput` via:
+//
+//	GetLocksLockArgs{...}
+type GetLocksLockInput interface {
+	pulumi.Input
+
+	ToGetLocksLockOutput() GetLocksLockOutput
+	ToGetLocksLockOutputWithContext(context.Context) GetLocksLockOutput
+}
+
+type GetLocksLockArgs struct {
+	// The ID of the locked entity.
+	EntityId pulumi.IntInput `pulumi:"entityId"`
+	// The label of the locked entity.
+	EntityLabel pulumi.StringInput `pulumi:"entityLabel"`
+	// The type of the locked entity.
+	EntityType pulumi.StringInput `pulumi:"entityType"`
+	// The URL of the locked entity.
+	EntityUrl pulumi.StringInput `pulumi:"entityUrl"`
+	// The unique ID of the Lock.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The type of lock.
+	LockType pulumi.StringInput `pulumi:"lockType"`
+}
+
+func (GetLocksLockArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLocksLock)(nil)).Elem()
+}
+
+func (i GetLocksLockArgs) ToGetLocksLockOutput() GetLocksLockOutput {
+	return i.ToGetLocksLockOutputWithContext(context.Background())
+}
+
+func (i GetLocksLockArgs) ToGetLocksLockOutputWithContext(ctx context.Context) GetLocksLockOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLocksLockOutput)
+}
+
+// GetLocksLockArrayInput is an input type that accepts GetLocksLockArray and GetLocksLockArrayOutput values.
+// You can construct a concrete instance of `GetLocksLockArrayInput` via:
+//
+//	GetLocksLockArray{ GetLocksLockArgs{...} }
+type GetLocksLockArrayInput interface {
+	pulumi.Input
+
+	ToGetLocksLockArrayOutput() GetLocksLockArrayOutput
+	ToGetLocksLockArrayOutputWithContext(context.Context) GetLocksLockArrayOutput
+}
+
+type GetLocksLockArray []GetLocksLockInput
+
+func (GetLocksLockArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLocksLock)(nil)).Elem()
+}
+
+func (i GetLocksLockArray) ToGetLocksLockArrayOutput() GetLocksLockArrayOutput {
+	return i.ToGetLocksLockArrayOutputWithContext(context.Background())
+}
+
+func (i GetLocksLockArray) ToGetLocksLockArrayOutputWithContext(ctx context.Context) GetLocksLockArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLocksLockArrayOutput)
+}
+
+type GetLocksLockOutput struct{ *pulumi.OutputState }
+
+func (GetLocksLockOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLocksLock)(nil)).Elem()
+}
+
+func (o GetLocksLockOutput) ToGetLocksLockOutput() GetLocksLockOutput {
+	return o
+}
+
+func (o GetLocksLockOutput) ToGetLocksLockOutputWithContext(ctx context.Context) GetLocksLockOutput {
+	return o
+}
+
+// The ID of the locked entity.
+func (o GetLocksLockOutput) EntityId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLocksLock) int { return v.EntityId }).(pulumi.IntOutput)
+}
+
+// The label of the locked entity.
+func (o GetLocksLockOutput) EntityLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLocksLock) string { return v.EntityLabel }).(pulumi.StringOutput)
+}
+
+// The type of the locked entity.
+func (o GetLocksLockOutput) EntityType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLocksLock) string { return v.EntityType }).(pulumi.StringOutput)
+}
+
+// The URL of the locked entity.
+func (o GetLocksLockOutput) EntityUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLocksLock) string { return v.EntityUrl }).(pulumi.StringOutput)
+}
+
+// The unique ID of the Lock.
+func (o GetLocksLockOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLocksLock) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The type of lock.
+func (o GetLocksLockOutput) LockType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLocksLock) string { return v.LockType }).(pulumi.StringOutput)
+}
+
+type GetLocksLockArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLocksLockArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLocksLock)(nil)).Elem()
+}
+
+func (o GetLocksLockArrayOutput) ToGetLocksLockArrayOutput() GetLocksLockArrayOutput {
+	return o
+}
+
+func (o GetLocksLockArrayOutput) ToGetLocksLockArrayOutputWithContext(ctx context.Context) GetLocksLockArrayOutput {
+	return o
+}
+
+func (o GetLocksLockArrayOutput) Index(i pulumi.IntInput) GetLocksLockOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLocksLock {
+		return vs[0].([]GetLocksLock)[vs[1].(int)]
+	}).(GetLocksLockOutput)
+}
+
+type GetMaintenancePoliciesFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetMaintenancePoliciesFilterInput is an input type that accepts GetMaintenancePoliciesFilterArgs and GetMaintenancePoliciesFilterOutput values.
+// You can construct a concrete instance of `GetMaintenancePoliciesFilterInput` via:
+//
+//	GetMaintenancePoliciesFilterArgs{...}
+type GetMaintenancePoliciesFilterInput interface {
+	pulumi.Input
+
+	ToGetMaintenancePoliciesFilterOutput() GetMaintenancePoliciesFilterOutput
+	ToGetMaintenancePoliciesFilterOutputWithContext(context.Context) GetMaintenancePoliciesFilterOutput
+}
+
+type GetMaintenancePoliciesFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetMaintenancePoliciesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMaintenancePoliciesFilter)(nil)).Elem()
+}
+
+func (i GetMaintenancePoliciesFilterArgs) ToGetMaintenancePoliciesFilterOutput() GetMaintenancePoliciesFilterOutput {
+	return i.ToGetMaintenancePoliciesFilterOutputWithContext(context.Background())
+}
+
+func (i GetMaintenancePoliciesFilterArgs) ToGetMaintenancePoliciesFilterOutputWithContext(ctx context.Context) GetMaintenancePoliciesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMaintenancePoliciesFilterOutput)
+}
+
+// GetMaintenancePoliciesFilterArrayInput is an input type that accepts GetMaintenancePoliciesFilterArray and GetMaintenancePoliciesFilterArrayOutput values.
+// You can construct a concrete instance of `GetMaintenancePoliciesFilterArrayInput` via:
+//
+//	GetMaintenancePoliciesFilterArray{ GetMaintenancePoliciesFilterArgs{...} }
+type GetMaintenancePoliciesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetMaintenancePoliciesFilterArrayOutput() GetMaintenancePoliciesFilterArrayOutput
+	ToGetMaintenancePoliciesFilterArrayOutputWithContext(context.Context) GetMaintenancePoliciesFilterArrayOutput
+}
+
+type GetMaintenancePoliciesFilterArray []GetMaintenancePoliciesFilterInput
+
+func (GetMaintenancePoliciesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMaintenancePoliciesFilter)(nil)).Elem()
+}
+
+func (i GetMaintenancePoliciesFilterArray) ToGetMaintenancePoliciesFilterArrayOutput() GetMaintenancePoliciesFilterArrayOutput {
+	return i.ToGetMaintenancePoliciesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetMaintenancePoliciesFilterArray) ToGetMaintenancePoliciesFilterArrayOutputWithContext(ctx context.Context) GetMaintenancePoliciesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMaintenancePoliciesFilterArrayOutput)
+}
+
+type GetMaintenancePoliciesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetMaintenancePoliciesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMaintenancePoliciesFilter)(nil)).Elem()
+}
+
+func (o GetMaintenancePoliciesFilterOutput) ToGetMaintenancePoliciesFilterOutput() GetMaintenancePoliciesFilterOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesFilterOutput) ToGetMaintenancePoliciesFilterOutputWithContext(ctx context.Context) GetMaintenancePoliciesFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetMaintenancePoliciesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetMaintenancePoliciesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetMaintenancePoliciesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetMaintenancePoliciesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMaintenancePoliciesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMaintenancePoliciesFilter)(nil)).Elem()
+}
+
+func (o GetMaintenancePoliciesFilterArrayOutput) ToGetMaintenancePoliciesFilterArrayOutput() GetMaintenancePoliciesFilterArrayOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesFilterArrayOutput) ToGetMaintenancePoliciesFilterArrayOutputWithContext(ctx context.Context) GetMaintenancePoliciesFilterArrayOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesFilterArrayOutput) Index(i pulumi.IntInput) GetMaintenancePoliciesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMaintenancePoliciesFilter {
+		return vs[0].([]GetMaintenancePoliciesFilter)[vs[1].(int)]
+	}).(GetMaintenancePoliciesFilterOutput)
+}
+
+type GetMaintenancePoliciesMaintenancePolicy struct {
+	// Description of this policy
+	Description string `pulumi:"description"`
+	// Whether this is the default policy for the account.
+	IsDefault bool `pulumi:"isDefault"`
+	// The label for this policy.
+	Label string `pulumi:"label"`
+	// The notification lead time in seconds.
+	NotificationPeriodSec int `pulumi:"notificationPeriodSec"`
+	// Unique identifier for this policy
+	Slug string `pulumi:"slug"`
+	// The type of action taken during maintenance.
+	Type string `pulumi:"type"`
+}
+
+// GetMaintenancePoliciesMaintenancePolicyInput is an input type that accepts GetMaintenancePoliciesMaintenancePolicyArgs and GetMaintenancePoliciesMaintenancePolicyOutput values.
+// You can construct a concrete instance of `GetMaintenancePoliciesMaintenancePolicyInput` via:
+//
+//	GetMaintenancePoliciesMaintenancePolicyArgs{...}
+type GetMaintenancePoliciesMaintenancePolicyInput interface {
+	pulumi.Input
+
+	ToGetMaintenancePoliciesMaintenancePolicyOutput() GetMaintenancePoliciesMaintenancePolicyOutput
+	ToGetMaintenancePoliciesMaintenancePolicyOutputWithContext(context.Context) GetMaintenancePoliciesMaintenancePolicyOutput
+}
+
+type GetMaintenancePoliciesMaintenancePolicyArgs struct {
+	// Description of this policy
+	Description pulumi.StringInput `pulumi:"description"`
+	// Whether this is the default policy for the account.
+	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
+	// The label for this policy.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The notification lead time in seconds.
+	NotificationPeriodSec pulumi.IntInput `pulumi:"notificationPeriodSec"`
+	// Unique identifier for this policy
+	Slug pulumi.StringInput `pulumi:"slug"`
+	// The type of action taken during maintenance.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetMaintenancePoliciesMaintenancePolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMaintenancePoliciesMaintenancePolicy)(nil)).Elem()
+}
+
+func (i GetMaintenancePoliciesMaintenancePolicyArgs) ToGetMaintenancePoliciesMaintenancePolicyOutput() GetMaintenancePoliciesMaintenancePolicyOutput {
+	return i.ToGetMaintenancePoliciesMaintenancePolicyOutputWithContext(context.Background())
+}
+
+func (i GetMaintenancePoliciesMaintenancePolicyArgs) ToGetMaintenancePoliciesMaintenancePolicyOutputWithContext(ctx context.Context) GetMaintenancePoliciesMaintenancePolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMaintenancePoliciesMaintenancePolicyOutput)
+}
+
+// GetMaintenancePoliciesMaintenancePolicyArrayInput is an input type that accepts GetMaintenancePoliciesMaintenancePolicyArray and GetMaintenancePoliciesMaintenancePolicyArrayOutput values.
+// You can construct a concrete instance of `GetMaintenancePoliciesMaintenancePolicyArrayInput` via:
+//
+//	GetMaintenancePoliciesMaintenancePolicyArray{ GetMaintenancePoliciesMaintenancePolicyArgs{...} }
+type GetMaintenancePoliciesMaintenancePolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetMaintenancePoliciesMaintenancePolicyArrayOutput() GetMaintenancePoliciesMaintenancePolicyArrayOutput
+	ToGetMaintenancePoliciesMaintenancePolicyArrayOutputWithContext(context.Context) GetMaintenancePoliciesMaintenancePolicyArrayOutput
+}
+
+type GetMaintenancePoliciesMaintenancePolicyArray []GetMaintenancePoliciesMaintenancePolicyInput
+
+func (GetMaintenancePoliciesMaintenancePolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMaintenancePoliciesMaintenancePolicy)(nil)).Elem()
+}
+
+func (i GetMaintenancePoliciesMaintenancePolicyArray) ToGetMaintenancePoliciesMaintenancePolicyArrayOutput() GetMaintenancePoliciesMaintenancePolicyArrayOutput {
+	return i.ToGetMaintenancePoliciesMaintenancePolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetMaintenancePoliciesMaintenancePolicyArray) ToGetMaintenancePoliciesMaintenancePolicyArrayOutputWithContext(ctx context.Context) GetMaintenancePoliciesMaintenancePolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMaintenancePoliciesMaintenancePolicyArrayOutput)
+}
+
+type GetMaintenancePoliciesMaintenancePolicyOutput struct{ *pulumi.OutputState }
+
+func (GetMaintenancePoliciesMaintenancePolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMaintenancePoliciesMaintenancePolicy)(nil)).Elem()
+}
+
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) ToGetMaintenancePoliciesMaintenancePolicyOutput() GetMaintenancePoliciesMaintenancePolicyOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) ToGetMaintenancePoliciesMaintenancePolicyOutputWithContext(ctx context.Context) GetMaintenancePoliciesMaintenancePolicyOutput {
+	return o
+}
+
+// Description of this policy
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Whether this is the default policy for the account.
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) IsDefault() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) bool { return v.IsDefault }).(pulumi.BoolOutput)
+}
+
+// The label for this policy.
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The notification lead time in seconds.
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) NotificationPeriodSec() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) int { return v.NotificationPeriodSec }).(pulumi.IntOutput)
+}
+
+// Unique identifier for this policy
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) Slug() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+// The type of action taken during maintenance.
+func (o GetMaintenancePoliciesMaintenancePolicyOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMaintenancePoliciesMaintenancePolicy) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetMaintenancePoliciesMaintenancePolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMaintenancePoliciesMaintenancePolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMaintenancePoliciesMaintenancePolicy)(nil)).Elem()
+}
+
+func (o GetMaintenancePoliciesMaintenancePolicyArrayOutput) ToGetMaintenancePoliciesMaintenancePolicyArrayOutput() GetMaintenancePoliciesMaintenancePolicyArrayOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesMaintenancePolicyArrayOutput) ToGetMaintenancePoliciesMaintenancePolicyArrayOutputWithContext(ctx context.Context) GetMaintenancePoliciesMaintenancePolicyArrayOutput {
+	return o
+}
+
+func (o GetMaintenancePoliciesMaintenancePolicyArrayOutput) Index(i pulumi.IntInput) GetMaintenancePoliciesMaintenancePolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMaintenancePoliciesMaintenancePolicy {
+		return vs[0].([]GetMaintenancePoliciesMaintenancePolicy)[vs[1].(int)]
+	}).(GetMaintenancePoliciesMaintenancePolicyOutput)
+}
+
+type GetMonitorAlertChannelsFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetMonitorAlertChannelsFilterInput is an input type that accepts GetMonitorAlertChannelsFilterArgs and GetMonitorAlertChannelsFilterOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsFilterInput` via:
+//
+//	GetMonitorAlertChannelsFilterArgs{...}
+type GetMonitorAlertChannelsFilterInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsFilterOutput() GetMonitorAlertChannelsFilterOutput
+	ToGetMonitorAlertChannelsFilterOutputWithContext(context.Context) GetMonitorAlertChannelsFilterOutput
+}
+
+type GetMonitorAlertChannelsFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetMonitorAlertChannelsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsFilterArgs) ToGetMonitorAlertChannelsFilterOutput() GetMonitorAlertChannelsFilterOutput {
+	return i.ToGetMonitorAlertChannelsFilterOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsFilterArgs) ToGetMonitorAlertChannelsFilterOutputWithContext(ctx context.Context) GetMonitorAlertChannelsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsFilterOutput)
+}
+
+// GetMonitorAlertChannelsFilterArrayInput is an input type that accepts GetMonitorAlertChannelsFilterArray and GetMonitorAlertChannelsFilterArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsFilterArrayInput` via:
+//
+//	GetMonitorAlertChannelsFilterArray{ GetMonitorAlertChannelsFilterArgs{...} }
+type GetMonitorAlertChannelsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsFilterArrayOutput() GetMonitorAlertChannelsFilterArrayOutput
+	ToGetMonitorAlertChannelsFilterArrayOutputWithContext(context.Context) GetMonitorAlertChannelsFilterArrayOutput
+}
+
+type GetMonitorAlertChannelsFilterArray []GetMonitorAlertChannelsFilterInput
+
+func (GetMonitorAlertChannelsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertChannelsFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsFilterArray) ToGetMonitorAlertChannelsFilterArrayOutput() GetMonitorAlertChannelsFilterArrayOutput {
+	return i.ToGetMonitorAlertChannelsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsFilterArray) ToGetMonitorAlertChannelsFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertChannelsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsFilterArrayOutput)
+}
+
+type GetMonitorAlertChannelsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsFilterOutput) ToGetMonitorAlertChannelsFilterOutput() GetMonitorAlertChannelsFilterOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsFilterOutput) ToGetMonitorAlertChannelsFilterOutputWithContext(ctx context.Context) GetMonitorAlertChannelsFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetMonitorAlertChannelsFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetMonitorAlertChannelsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetMonitorAlertChannelsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetMonitorAlertChannelsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertChannelsFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsFilterArrayOutput) ToGetMonitorAlertChannelsFilterArrayOutput() GetMonitorAlertChannelsFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsFilterArrayOutput) ToGetMonitorAlertChannelsFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertChannelsFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsFilterArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertChannelsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertChannelsFilter {
+		return vs[0].([]GetMonitorAlertChannelsFilter)[vs[1].(int)]
+	}).(GetMonitorAlertChannelsFilterOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannel struct {
+	// (Nested Attribute) Alert linkage metadata for this channel. Referenced directly (e.g. `alerts.alert_count`).
+	Alerts GetMonitorAlertChannelsMonitorAlertChannelAlerts `pulumi:"alerts"`
+	// The notification transport type (currently `email`).
+	ChannelType string `pulumi:"channelType"`
+	// When the channel was created.
+	Created string `pulumi:"created"`
+	// The user who created the channel, or `system`.
+	CreatedBy string `pulumi:"createdBy"`
+	// (Nested Attribute) Channel configuration details. Referenced directly (e.g. `details.email`).
+	Details GetMonitorAlertChannelsMonitorAlertChannelDetails `pulumi:"details"`
+	// The unique ID of the channel.
+	Id int `pulumi:"id"`
+	// The display label for the channel.
+	Label string `pulumi:"label"`
+	// The alert type associated with the channel.
+	Type string `pulumi:"type"`
+	// When the channel was last updated.
+	Updated string `pulumi:"updated"`
+	// The user who last updated the channel, or `system`.
+	UpdatedBy string `pulumi:"updatedBy"`
+}
+
+// GetMonitorAlertChannelsMonitorAlertChannelInput is an input type that accepts GetMonitorAlertChannelsMonitorAlertChannelArgs and GetMonitorAlertChannelsMonitorAlertChannelOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsMonitorAlertChannelInput` via:
+//
+//	GetMonitorAlertChannelsMonitorAlertChannelArgs{...}
+type GetMonitorAlertChannelsMonitorAlertChannelInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsMonitorAlertChannelOutput() GetMonitorAlertChannelsMonitorAlertChannelOutput
+	ToGetMonitorAlertChannelsMonitorAlertChannelOutputWithContext(context.Context) GetMonitorAlertChannelsMonitorAlertChannelOutput
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelArgs struct {
+	// (Nested Attribute) Alert linkage metadata for this channel. Referenced directly (e.g. `alerts.alert_count`).
+	Alerts GetMonitorAlertChannelsMonitorAlertChannelAlertsInput `pulumi:"alerts"`
+	// The notification transport type (currently `email`).
+	ChannelType pulumi.StringInput `pulumi:"channelType"`
+	// When the channel was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// The user who created the channel, or `system`.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// (Nested Attribute) Channel configuration details. Referenced directly (e.g. `details.email`).
+	Details GetMonitorAlertChannelsMonitorAlertChannelDetailsInput `pulumi:"details"`
+	// The unique ID of the channel.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The display label for the channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The alert type associated with the channel.
+	Type pulumi.StringInput `pulumi:"type"`
+	// When the channel was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// The user who last updated the channel, or `system`.
+	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
+}
+
+func (GetMonitorAlertChannelsMonitorAlertChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelArgs) ToGetMonitorAlertChannelsMonitorAlertChannelOutput() GetMonitorAlertChannelsMonitorAlertChannelOutput {
+	return i.ToGetMonitorAlertChannelsMonitorAlertChannelOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelArgs) ToGetMonitorAlertChannelsMonitorAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsMonitorAlertChannelOutput)
+}
+
+// GetMonitorAlertChannelsMonitorAlertChannelArrayInput is an input type that accepts GetMonitorAlertChannelsMonitorAlertChannelArray and GetMonitorAlertChannelsMonitorAlertChannelArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsMonitorAlertChannelArrayInput` via:
+//
+//	GetMonitorAlertChannelsMonitorAlertChannelArray{ GetMonitorAlertChannelsMonitorAlertChannelArgs{...} }
+type GetMonitorAlertChannelsMonitorAlertChannelArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutput() GetMonitorAlertChannelsMonitorAlertChannelArrayOutput
+	ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutputWithContext(context.Context) GetMonitorAlertChannelsMonitorAlertChannelArrayOutput
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelArray []GetMonitorAlertChannelsMonitorAlertChannelInput
+
+func (GetMonitorAlertChannelsMonitorAlertChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertChannelsMonitorAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelArray) ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutput() GetMonitorAlertChannelsMonitorAlertChannelArrayOutput {
+	return i.ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelArray) ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsMonitorAlertChannelArrayOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsMonitorAlertChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) ToGetMonitorAlertChannelsMonitorAlertChannelOutput() GetMonitorAlertChannelsMonitorAlertChannelOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) ToGetMonitorAlertChannelsMonitorAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelOutput {
+	return o
+}
+
+// (Nested Attribute) Alert linkage metadata for this channel. Referenced directly (e.g. `alerts.alert_count`).
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Alerts() GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) GetMonitorAlertChannelsMonitorAlertChannelAlerts {
+		return v.Alerts
+	}).(GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput)
+}
+
+// The notification transport type (currently `email`).
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) ChannelType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.ChannelType }).(pulumi.StringOutput)
+}
+
+// When the channel was created.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// The user who created the channel, or `system`.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// (Nested Attribute) Channel configuration details. Referenced directly (e.g. `details.email`).
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Details() GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) GetMonitorAlertChannelsMonitorAlertChannelDetails {
+		return v.Details
+	}).(GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput)
+}
+
+// The unique ID of the channel.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The display label for the channel.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The alert type associated with the channel.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// When the channel was last updated.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// The user who last updated the channel, or `system`.
+func (o GetMonitorAlertChannelsMonitorAlertChannelOutput) UpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannel) string { return v.UpdatedBy }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsMonitorAlertChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertChannelsMonitorAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelArrayOutput) ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutput() GetMonitorAlertChannelsMonitorAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelArrayOutput) ToGetMonitorAlertChannelsMonitorAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertChannelsMonitorAlertChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertChannelsMonitorAlertChannel {
+		return vs[0].([]GetMonitorAlertChannelsMonitorAlertChannel)[vs[1].(int)]
+	}).(GetMonitorAlertChannelsMonitorAlertChannelOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelAlerts struct {
+	// The number of associated alerts.
+	AlertCount int `pulumi:"alertCount"`
+	// The alert type associated with the channel.
+	Type string `pulumi:"type"`
+	// The API URL for associated alerts.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertChannelsMonitorAlertChannelAlertsInput is an input type that accepts GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs and GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsMonitorAlertChannelAlertsInput` via:
+//
+//	GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs{...}
+type GetMonitorAlertChannelsMonitorAlertChannelAlertsInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutput() GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput
+	ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutputWithContext(context.Context) GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs struct {
+	// The number of associated alerts.
+	AlertCount pulumi.IntInput `pulumi:"alertCount"`
+	// The alert type associated with the channel.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The API URL for associated alerts.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelAlerts)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs) ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutput() GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput {
+	return i.ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs) ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelAlerts)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutput() GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) ToGetMonitorAlertChannelsMonitorAlertChannelAlertsOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput {
+	return o
+}
+
+// The number of associated alerts.
+func (o GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) AlertCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelAlerts) int { return v.AlertCount }).(pulumi.IntOutput)
+}
+
+// The alert type associated with the channel.
+func (o GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelAlerts) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The API URL for associated alerts.
+func (o GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelAlerts) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetails struct {
+	// (Nested Attribute) Email-specific configuration details. Referenced directly (e.g. `email.recipient_type`).
+	Email GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail `pulumi:"email"`
+}
+
+// GetMonitorAlertChannelsMonitorAlertChannelDetailsInput is an input type that accepts GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs and GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsMonitorAlertChannelDetailsInput` via:
+//
+//	GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs{...}
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput
+	ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutputWithContext(context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs struct {
+	// (Nested Attribute) Email-specific configuration details. Referenced directly (e.g. `email.recipient_type`).
+	Email GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailInput `pulumi:"email"`
+}
+
+func (GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetails)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput {
+	return i.ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetails)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput {
+	return o
+}
+
+// (Nested Attribute) Email-specific configuration details. Referenced directly (e.g. `email.recipient_type`).
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput) Email() GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelDetails) GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail {
+		return v.Email
+	}).(GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail struct {
+	// Recipient selection mode (for example `readWriteUsers` or `user`).
+	RecipientType string `pulumi:"recipientType"`
+	// Usernames that receive notifications.
+	Usernames []string `pulumi:"usernames"`
+}
+
+// GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailInput is an input type that accepts GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs and GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput values.
+// You can construct a concrete instance of `GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailInput` via:
+//
+//	GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs{...}
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput
+	ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutputWithContext(context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs struct {
+	// Recipient selection mode (for example `readWriteUsers` or `user`).
+	RecipientType pulumi.StringInput `pulumi:"recipientType"`
+	// Usernames that receive notifications.
+	Usernames pulumi.StringArrayInput `pulumi:"usernames"`
+}
+
+func (GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail)(nil)).Elem()
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput {
+	return i.ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput)
+}
+
+type GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail)(nil)).Elem()
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput() GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput {
+	return o
+}
+
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput) ToGetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutputWithContext(ctx context.Context) GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput {
+	return o
+}
+
+// Recipient selection mode (for example `readWriteUsers` or `user`).
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput) RecipientType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail) string { return v.RecipientType }).(pulumi.StringOutput)
+}
+
+// Usernames that receive notifications.
+func (o GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput) Usernames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertChannelsMonitorAlertChannelDetailsEmail) []string { return v.Usernames }).(pulumi.StringArrayOutput)
+}
+
+type GetMonitorAlertDefinitionAlertChannel struct {
+	// The ID of the alert definition.
+	Id int `pulumi:"id"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The type of alert channel.
+	Type string `pulumi:"type"`
+	// The URL of the alert channel.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertDefinitionAlertChannelInput is an input type that accepts GetMonitorAlertDefinitionAlertChannelArgs and GetMonitorAlertDefinitionAlertChannelOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionAlertChannelInput` via:
+//
+//	GetMonitorAlertDefinitionAlertChannelArgs{...}
+type GetMonitorAlertDefinitionAlertChannelInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionAlertChannelOutput
+	ToGetMonitorAlertDefinitionAlertChannelOutputWithContext(context.Context) GetMonitorAlertDefinitionAlertChannelOutput
+}
+
+type GetMonitorAlertDefinitionAlertChannelArgs struct {
+	// The ID of the alert definition.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of alert channel.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The URL of the alert channel.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertDefinitionAlertChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionAlertChannelArgs) ToGetMonitorAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionAlertChannelOutput {
+	return i.ToGetMonitorAlertDefinitionAlertChannelOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionAlertChannelArgs) ToGetMonitorAlertDefinitionAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionAlertChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionAlertChannelOutput)
+}
+
+// GetMonitorAlertDefinitionAlertChannelArrayInput is an input type that accepts GetMonitorAlertDefinitionAlertChannelArray and GetMonitorAlertDefinitionAlertChannelArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionAlertChannelArrayInput` via:
+//
+//	GetMonitorAlertDefinitionAlertChannelArray{ GetMonitorAlertDefinitionAlertChannelArgs{...} }
+type GetMonitorAlertDefinitionAlertChannelArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionAlertChannelArrayOutput
+	ToGetMonitorAlertDefinitionAlertChannelArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionAlertChannelArrayOutput
+}
+
+type GetMonitorAlertDefinitionAlertChannelArray []GetMonitorAlertDefinitionAlertChannelInput
+
+func (GetMonitorAlertDefinitionAlertChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionAlertChannelArray) ToGetMonitorAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionAlertChannelArrayOutput {
+	return i.ToGetMonitorAlertDefinitionAlertChannelArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionAlertChannelArray) ToGetMonitorAlertDefinitionAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionAlertChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionAlertChannelArrayOutput)
+}
+
+type GetMonitorAlertDefinitionAlertChannelOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionAlertChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionAlertChannelOutput) ToGetMonitorAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionAlertChannelOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionAlertChannelOutput) ToGetMonitorAlertDefinitionAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionAlertChannelOutput {
+	return o
+}
+
+// The ID of the alert definition.
+func (o GetMonitorAlertDefinitionAlertChannelOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionAlertChannel) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionAlertChannelOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionAlertChannel) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of alert channel.
+func (o GetMonitorAlertDefinitionAlertChannelOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionAlertChannel) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The URL of the alert channel.
+func (o GetMonitorAlertDefinitionAlertChannelOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionAlertChannel) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionAlertChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionAlertChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionAlertChannelArrayOutput) ToGetMonitorAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionAlertChannelArrayOutput) ToGetMonitorAlertDefinitionAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionAlertChannelArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionAlertChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionAlertChannel {
+		return vs[0].([]GetMonitorAlertDefinitionAlertChannel)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionAlertChannelOutput)
+}
+
+type GetMonitorAlertDefinitionEntities struct {
+	// The number of entities associated with the alert definition.
+	Count int `pulumi:"count"`
+	// Whether there are additional entities associated with the alert.
+	HasMoreResources bool `pulumi:"hasMoreResources"`
+	// The URL of the alert channel.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertDefinitionEntitiesInput is an input type that accepts GetMonitorAlertDefinitionEntitiesArgs and GetMonitorAlertDefinitionEntitiesOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionEntitiesInput` via:
+//
+//	GetMonitorAlertDefinitionEntitiesArgs{...}
+type GetMonitorAlertDefinitionEntitiesInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionEntitiesOutput
+	ToGetMonitorAlertDefinitionEntitiesOutputWithContext(context.Context) GetMonitorAlertDefinitionEntitiesOutput
+}
+
+type GetMonitorAlertDefinitionEntitiesArgs struct {
+	// The number of entities associated with the alert definition.
+	Count pulumi.IntInput `pulumi:"count"`
+	// Whether there are additional entities associated with the alert.
+	HasMoreResources pulumi.BoolInput `pulumi:"hasMoreResources"`
+	// The URL of the alert channel.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertDefinitionEntitiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntities)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionEntitiesArgs) ToGetMonitorAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionEntitiesOutput {
+	return i.ToGetMonitorAlertDefinitionEntitiesOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionEntitiesArgs) ToGetMonitorAlertDefinitionEntitiesOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionEntitiesOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionEntitiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntities)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionEntitiesOutput) ToGetMonitorAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionEntitiesOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesOutput) ToGetMonitorAlertDefinitionEntitiesOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesOutput {
+	return o
+}
+
+// The number of entities associated with the alert definition.
+func (o GetMonitorAlertDefinitionEntitiesOutput) Count() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntities) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// Whether there are additional entities associated with the alert.
+func (o GetMonitorAlertDefinitionEntitiesOutput) HasMoreResources() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntities) bool { return v.HasMoreResources }).(pulumi.BoolOutput)
+}
+
+// The URL of the alert channel.
+func (o GetMonitorAlertDefinitionEntitiesOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntities) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesEntity struct {
+	// The unique identifier for this entity.
+	Id string `pulumi:"id"`
+	// The label of this entity.
+	Label string `pulumi:"label"`
+	// The type of this entity.
+	Type string `pulumi:"type"`
+	// The URL for this entity.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertDefinitionEntitiesEntityInput is an input type that accepts GetMonitorAlertDefinitionEntitiesEntityArgs and GetMonitorAlertDefinitionEntitiesEntityOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionEntitiesEntityInput` via:
+//
+//	GetMonitorAlertDefinitionEntitiesEntityArgs{...}
+type GetMonitorAlertDefinitionEntitiesEntityInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionEntitiesEntityOutput() GetMonitorAlertDefinitionEntitiesEntityOutput
+	ToGetMonitorAlertDefinitionEntitiesEntityOutputWithContext(context.Context) GetMonitorAlertDefinitionEntitiesEntityOutput
+}
+
+type GetMonitorAlertDefinitionEntitiesEntityArgs struct {
+	// The unique identifier for this entity.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The label of this entity.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of this entity.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The URL for this entity.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertDefinitionEntitiesEntityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesEntity)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionEntitiesEntityArgs) ToGetMonitorAlertDefinitionEntitiesEntityOutput() GetMonitorAlertDefinitionEntitiesEntityOutput {
+	return i.ToGetMonitorAlertDefinitionEntitiesEntityOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionEntitiesEntityArgs) ToGetMonitorAlertDefinitionEntitiesEntityOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesEntityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionEntitiesEntityOutput)
+}
+
+// GetMonitorAlertDefinitionEntitiesEntityArrayInput is an input type that accepts GetMonitorAlertDefinitionEntitiesEntityArray and GetMonitorAlertDefinitionEntitiesEntityArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionEntitiesEntityArrayInput` via:
+//
+//	GetMonitorAlertDefinitionEntitiesEntityArray{ GetMonitorAlertDefinitionEntitiesEntityArgs{...} }
+type GetMonitorAlertDefinitionEntitiesEntityArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionEntitiesEntityArrayOutput() GetMonitorAlertDefinitionEntitiesEntityArrayOutput
+	ToGetMonitorAlertDefinitionEntitiesEntityArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionEntitiesEntityArrayOutput
+}
+
+type GetMonitorAlertDefinitionEntitiesEntityArray []GetMonitorAlertDefinitionEntitiesEntityInput
+
+func (GetMonitorAlertDefinitionEntitiesEntityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionEntitiesEntity)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionEntitiesEntityArray) ToGetMonitorAlertDefinitionEntitiesEntityArrayOutput() GetMonitorAlertDefinitionEntitiesEntityArrayOutput {
+	return i.ToGetMonitorAlertDefinitionEntitiesEntityArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionEntitiesEntityArray) ToGetMonitorAlertDefinitionEntitiesEntityArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesEntityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionEntitiesEntityArrayOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesEntityOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionEntitiesEntityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesEntity)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) ToGetMonitorAlertDefinitionEntitiesEntityOutput() GetMonitorAlertDefinitionEntitiesEntityOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) ToGetMonitorAlertDefinitionEntitiesEntityOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesEntityOutput {
+	return o
+}
+
+// The unique identifier for this entity.
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesEntity) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The label of this entity.
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesEntity) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of this entity.
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesEntity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The URL for this entity.
+func (o GetMonitorAlertDefinitionEntitiesEntityOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesEntity) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesEntityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionEntitiesEntityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionEntitiesEntity)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionEntitiesEntityArrayOutput) ToGetMonitorAlertDefinitionEntitiesEntityArrayOutput() GetMonitorAlertDefinitionEntitiesEntityArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesEntityArrayOutput) ToGetMonitorAlertDefinitionEntitiesEntityArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesEntityArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesEntityArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionEntitiesEntityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionEntitiesEntity {
+		return vs[0].([]GetMonitorAlertDefinitionEntitiesEntity)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionEntitiesEntityOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetMonitorAlertDefinitionEntitiesFilterInput is an input type that accepts GetMonitorAlertDefinitionEntitiesFilterArgs and GetMonitorAlertDefinitionEntitiesFilterOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionEntitiesFilterInput` via:
+//
+//	GetMonitorAlertDefinitionEntitiesFilterArgs{...}
+type GetMonitorAlertDefinitionEntitiesFilterInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionEntitiesFilterOutput() GetMonitorAlertDefinitionEntitiesFilterOutput
+	ToGetMonitorAlertDefinitionEntitiesFilterOutputWithContext(context.Context) GetMonitorAlertDefinitionEntitiesFilterOutput
+}
+
+type GetMonitorAlertDefinitionEntitiesFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetMonitorAlertDefinitionEntitiesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionEntitiesFilterArgs) ToGetMonitorAlertDefinitionEntitiesFilterOutput() GetMonitorAlertDefinitionEntitiesFilterOutput {
+	return i.ToGetMonitorAlertDefinitionEntitiesFilterOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionEntitiesFilterArgs) ToGetMonitorAlertDefinitionEntitiesFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionEntitiesFilterOutput)
+}
+
+// GetMonitorAlertDefinitionEntitiesFilterArrayInput is an input type that accepts GetMonitorAlertDefinitionEntitiesFilterArray and GetMonitorAlertDefinitionEntitiesFilterArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionEntitiesFilterArrayInput` via:
+//
+//	GetMonitorAlertDefinitionEntitiesFilterArray{ GetMonitorAlertDefinitionEntitiesFilterArgs{...} }
+type GetMonitorAlertDefinitionEntitiesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionEntitiesFilterArrayOutput() GetMonitorAlertDefinitionEntitiesFilterArrayOutput
+	ToGetMonitorAlertDefinitionEntitiesFilterArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionEntitiesFilterArrayOutput
+}
+
+type GetMonitorAlertDefinitionEntitiesFilterArray []GetMonitorAlertDefinitionEntitiesFilterInput
+
+func (GetMonitorAlertDefinitionEntitiesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionEntitiesFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionEntitiesFilterArray) ToGetMonitorAlertDefinitionEntitiesFilterArrayOutput() GetMonitorAlertDefinitionEntitiesFilterArrayOutput {
+	return i.ToGetMonitorAlertDefinitionEntitiesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionEntitiesFilterArray) ToGetMonitorAlertDefinitionEntitiesFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionEntitiesFilterArrayOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionEntitiesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionEntitiesFilterOutput) ToGetMonitorAlertDefinitionEntitiesFilterOutput() GetMonitorAlertDefinitionEntitiesFilterOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesFilterOutput) ToGetMonitorAlertDefinitionEntitiesFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetMonitorAlertDefinitionEntitiesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetMonitorAlertDefinitionEntitiesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetMonitorAlertDefinitionEntitiesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionEntitiesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetMonitorAlertDefinitionEntitiesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionEntitiesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionEntitiesFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionEntitiesFilterArrayOutput) ToGetMonitorAlertDefinitionEntitiesFilterArrayOutput() GetMonitorAlertDefinitionEntitiesFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesFilterArrayOutput) ToGetMonitorAlertDefinitionEntitiesFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionEntitiesFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionEntitiesFilterArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionEntitiesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionEntitiesFilter {
+		return vs[0].([]GetMonitorAlertDefinitionEntitiesFilter)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionEntitiesFilterOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteria struct {
+	// The individual rules that make up the alert definition.
+	Rules []GetMonitorAlertDefinitionRuleCriteriaRule `pulumi:"rules"`
+}
+
+// GetMonitorAlertDefinitionRuleCriteriaInput is an input type that accepts GetMonitorAlertDefinitionRuleCriteriaArgs and GetMonitorAlertDefinitionRuleCriteriaOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionRuleCriteriaInput` via:
+//
+//	GetMonitorAlertDefinitionRuleCriteriaArgs{...}
+type GetMonitorAlertDefinitionRuleCriteriaInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionRuleCriteriaOutput
+	ToGetMonitorAlertDefinitionRuleCriteriaOutputWithContext(context.Context) GetMonitorAlertDefinitionRuleCriteriaOutput
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaArgs struct {
+	// The individual rules that make up the alert definition.
+	Rules GetMonitorAlertDefinitionRuleCriteriaRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetMonitorAlertDefinitionRuleCriteriaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteria)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaArgs) ToGetMonitorAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionRuleCriteriaOutput {
+	return i.ToGetMonitorAlertDefinitionRuleCriteriaOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaArgs) ToGetMonitorAlertDefinitionRuleCriteriaOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionRuleCriteriaOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionRuleCriteriaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteria)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaOutput) ToGetMonitorAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionRuleCriteriaOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaOutput) ToGetMonitorAlertDefinitionRuleCriteriaOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaOutput {
+	return o
+}
+
+// The individual rules that make up the alert definition.
+func (o GetMonitorAlertDefinitionRuleCriteriaOutput) Rules() GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteria) []GetMonitorAlertDefinitionRuleCriteriaRule {
+		return v.Rules
+	}).(GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRule struct {
+	// The aggregate function to apply to the metric data.
+	// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+	AggregateFunction string `pulumi:"aggregateFunction"`
+	// Individual objects that define dimension filters for the rule.
+	DimensionFilters []GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter `pulumi:"dimensionFilters"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The metric to query.
+	Metric string `pulumi:"metric"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator string `pulumi:"operator"`
+	// The predefined value or condition that triggers an alert when met or exceeded.
+	Threshold float64 `pulumi:"threshold"`
+	// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+	Unit string `pulumi:"unit"`
+}
+
+// GetMonitorAlertDefinitionRuleCriteriaRuleInput is an input type that accepts GetMonitorAlertDefinitionRuleCriteriaRuleArgs and GetMonitorAlertDefinitionRuleCriteriaRuleOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionRuleCriteriaRuleInput` via:
+//
+//	GetMonitorAlertDefinitionRuleCriteriaRuleArgs{...}
+type GetMonitorAlertDefinitionRuleCriteriaRuleInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionRuleCriteriaRuleOutput
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleOutputWithContext(context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleOutput
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleArgs struct {
+	// The aggregate function to apply to the metric data.
+	// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+	AggregateFunction pulumi.StringInput `pulumi:"aggregateFunction"`
+	// Individual objects that define dimension filters for the rule.
+	DimensionFilters GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput `pulumi:"dimensionFilters"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The metric to query.
+	Metric pulumi.StringInput `pulumi:"metric"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The predefined value or condition that triggers an alert when met or exceeded.
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+	// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+	Unit pulumi.StringInput `pulumi:"unit"`
+}
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleArgs) ToGetMonitorAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionRuleCriteriaRuleOutput {
+	return i.ToGetMonitorAlertDefinitionRuleCriteriaRuleOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleArgs) ToGetMonitorAlertDefinitionRuleCriteriaRuleOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionRuleCriteriaRuleOutput)
+}
+
+// GetMonitorAlertDefinitionRuleCriteriaRuleArrayInput is an input type that accepts GetMonitorAlertDefinitionRuleCriteriaRuleArray and GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionRuleCriteriaRuleArrayInput` via:
+//
+//	GetMonitorAlertDefinitionRuleCriteriaRuleArray{ GetMonitorAlertDefinitionRuleCriteriaRuleArgs{...} }
+type GetMonitorAlertDefinitionRuleCriteriaRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleArray []GetMonitorAlertDefinitionRuleCriteriaRuleInput
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleArray) ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return i.ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleArray) ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionRuleCriteriaRuleOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleOutput {
+	return o
+}
+
+// The aggregate function to apply to the metric data.
+// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) AggregateFunction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) string { return v.AggregateFunction }).(pulumi.StringOutput)
+}
+
+// Individual objects that define dimension filters for the rule.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) DimensionFilters() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) []GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter {
+		return v.DimensionFilters
+	}).(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The metric to query.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) Metric() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) string { return v.Metric }).(pulumi.StringOutput)
+}
+
+// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The predefined value or condition that triggers an alert when met or exceeded.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRule) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionRuleCriteriaRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionRuleCriteriaRule {
+		return vs[0].([]GetMonitorAlertDefinitionRuleCriteriaRule)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionRuleCriteriaRuleOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter struct {
+	// The label of the dimension to filter on.
+	DimensionLabel string `pulumi:"dimensionLabel"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator string `pulumi:"operator"`
+	// The value to compare the dimensionLabel against.
+	Value string `pulumi:"value"`
+}
+
+// GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterInput is an input type that accepts GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs and GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterInput` via:
+//
+//	GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{...}
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs struct {
+	// The label of the dimension to filter on.
+	DimensionLabel pulumi.StringInput `pulumi:"dimensionLabel"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The value to compare the dimensionLabel against.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return i.ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput)
+}
+
+// GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput is an input type that accepts GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray and GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput` via:
+//
+//	GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray{ GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{...} }
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput
+	ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray []GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterInput
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return i.ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return o
+}
+
+// The label of the dimension to filter on.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) DimensionLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter) string { return v.DimensionLabel }).(pulumi.StringOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The value to compare the dimensionLabel against.
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ToGetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter {
+		return vs[0].([]GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilter)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput)
+}
+
+type GetMonitorAlertDefinitionTriggerConditions struct {
+	// The logical operation applied. Currently only 'ALL' allowed.
+	CriteriaCondition string `pulumi:"criteriaCondition"`
+	// Time period over which data is collected before evaluating the threshold.
+	EvaluationPeriodSeconds int `pulumi:"evaluationPeriodSeconds"`
+	// Frequency at which the metric data is polled.
+	PollingIntervalSeconds int `pulumi:"pollingIntervalSeconds"`
+	// Number of times the condition must be met before triggering an alert.
+	TriggerOccurrences int `pulumi:"triggerOccurrences"`
+}
+
+// GetMonitorAlertDefinitionTriggerConditionsInput is an input type that accepts GetMonitorAlertDefinitionTriggerConditionsArgs and GetMonitorAlertDefinitionTriggerConditionsOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionTriggerConditionsInput` via:
+//
+//	GetMonitorAlertDefinitionTriggerConditionsArgs{...}
+type GetMonitorAlertDefinitionTriggerConditionsInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionTriggerConditionsOutput() GetMonitorAlertDefinitionTriggerConditionsOutput
+	ToGetMonitorAlertDefinitionTriggerConditionsOutputWithContext(context.Context) GetMonitorAlertDefinitionTriggerConditionsOutput
+}
+
+type GetMonitorAlertDefinitionTriggerConditionsArgs struct {
+	// The logical operation applied. Currently only 'ALL' allowed.
+	CriteriaCondition pulumi.StringInput `pulumi:"criteriaCondition"`
+	// Time period over which data is collected before evaluating the threshold.
+	EvaluationPeriodSeconds pulumi.IntInput `pulumi:"evaluationPeriodSeconds"`
+	// Frequency at which the metric data is polled.
+	PollingIntervalSeconds pulumi.IntInput `pulumi:"pollingIntervalSeconds"`
+	// Number of times the condition must be met before triggering an alert.
+	TriggerOccurrences pulumi.IntInput `pulumi:"triggerOccurrences"`
+}
+
+func (GetMonitorAlertDefinitionTriggerConditionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionTriggerConditions)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionTriggerConditionsArgs) ToGetMonitorAlertDefinitionTriggerConditionsOutput() GetMonitorAlertDefinitionTriggerConditionsOutput {
+	return i.ToGetMonitorAlertDefinitionTriggerConditionsOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionTriggerConditionsArgs) ToGetMonitorAlertDefinitionTriggerConditionsOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionTriggerConditionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionTriggerConditionsOutput)
+}
+
+type GetMonitorAlertDefinitionTriggerConditionsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionTriggerConditionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionTriggerConditions)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) ToGetMonitorAlertDefinitionTriggerConditionsOutput() GetMonitorAlertDefinitionTriggerConditionsOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) ToGetMonitorAlertDefinitionTriggerConditionsOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionTriggerConditionsOutput {
+	return o
+}
+
+// The logical operation applied. Currently only 'ALL' allowed.
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) CriteriaCondition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionTriggerConditions) string { return v.CriteriaCondition }).(pulumi.StringOutput)
+}
+
+// Time period over which data is collected before evaluating the threshold.
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) EvaluationPeriodSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionTriggerConditions) int { return v.EvaluationPeriodSeconds }).(pulumi.IntOutput)
+}
+
+// Frequency at which the metric data is polled.
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) PollingIntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionTriggerConditions) int { return v.PollingIntervalSeconds }).(pulumi.IntOutput)
+}
+
+// Number of times the condition must be met before triggering an alert.
+func (o GetMonitorAlertDefinitionTriggerConditionsOutput) TriggerOccurrences() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionTriggerConditions) int { return v.TriggerOccurrences }).(pulumi.IntOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinition struct {
+	// The alert channels set up for use with this alert.
+	AlertChannels []GetMonitorAlertDefinitionsAlertDefinitionAlertChannel `pulumi:"alertChannels"`
+	// "The plan type for the Managed Database cluster, either shared or dedicated. This only applies to a system alert for a serviceType of dbaas (Managed Databases). For user alerts for dbaas, this is returned as null.",
+	Class string `pulumi:"class"`
+	// The date and time the alert definition was created.
+	Created string `pulumi:"created"`
+	// For a user alert definition, this is the user on your account that created it. For a system alert definition, this is returned as system.
+	CreatedBy string `pulumi:"createdBy"`
+	// A description for the alert definition.
+	Description string `pulumi:"description"`
+	// Entity metadata for the alert definition.
+	Entities GetMonitorAlertDefinitionsAlertDefinitionEntities `pulumi:"entities"`
+	// A set of dimension fields used to group alert events, such as `entityId`.
+	GroupBies []string `pulumi:"groupBies"`
+	// The unique identifier assigned to the alert channel.
+	Id int `pulumi:"id"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The regions the alert definition applies to. Only used for region-scoped alerts.
+	// * `entities` - (Nested Attribute) Entity metadata for the alert definition. Referenced directly (e.g. `entities.count`).
+	// * `alertChannels` - (Nested Attribute List) A list of alert channel objects associated with the alert definition.
+	Regions []string `pulumi:"regions"`
+	// Details for the rules required to trigger the alert.
+	RuleCriteria GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria `pulumi:"ruleCriteria"`
+	// The scope of the alert definition. Possible values: `account`, `entity`, `region`.
+	Scope string `pulumi:"scope"`
+	// The service type (e.g., dbaas).
+	//
+	// * `filter` - (Optional, Block Set) A set of filters used to select IP addresses that meet certain requirements.
+	ServiceType string `pulumi:"serviceType"`
+	// The severity level of the alert definition.
+	// * `ruleCriteria` - (Nested Attribute) The criteria expression for the alert. Referenced directly (e.g. `rule_criteria.rules`).
+	// * `triggerConditions` - (Nested Attribute) The conditions that need to be met to send a notification for the alert. Referenced directly (e.g. `trigger_conditions.criteria_condition`).
+	Severity int `pulumi:"severity"`
+	// The status of the alert definition.
+	Status string `pulumi:"status"`
+	// The conditions that need to be met to send a notification for the alert.
+	TriggerConditions GetMonitorAlertDefinitionsAlertDefinitionTriggerConditions `pulumi:"triggerConditions"`
+	// The type of alert channel.
+	Type string `pulumi:"type"`
+	// The date and time the alert definition was last updated.
+	Updated string `pulumi:"updated"`
+	// For a user alert definition, this is the user on your account that last updated it. For a system alert definition, this is returned as system. If it hasn't been updated, this value is the same as created_by.
+	UpdatedBy string `pulumi:"updatedBy"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionArgs and GetMonitorAlertDefinitionsAlertDefinitionOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionOutput() GetMonitorAlertDefinitionsAlertDefinitionOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionArgs struct {
+	// The alert channels set up for use with this alert.
+	AlertChannels GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayInput `pulumi:"alertChannels"`
+	// "The plan type for the Managed Database cluster, either shared or dedicated. This only applies to a system alert for a serviceType of dbaas (Managed Databases). For user alerts for dbaas, this is returned as null.",
+	Class pulumi.StringInput `pulumi:"class"`
+	// The date and time the alert definition was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// For a user alert definition, this is the user on your account that created it. For a system alert definition, this is returned as system.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// A description for the alert definition.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Entity metadata for the alert definition.
+	Entities GetMonitorAlertDefinitionsAlertDefinitionEntitiesInput `pulumi:"entities"`
+	// A set of dimension fields used to group alert events, such as `entityId`.
+	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
+	// The unique identifier assigned to the alert channel.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The regions the alert definition applies to. Only used for region-scoped alerts.
+	// * `entities` - (Nested Attribute) Entity metadata for the alert definition. Referenced directly (e.g. `entities.count`).
+	// * `alertChannels` - (Nested Attribute List) A list of alert channel objects associated with the alert definition.
+	Regions pulumi.StringArrayInput `pulumi:"regions"`
+	// Details for the rules required to trigger the alert.
+	RuleCriteria GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaInput `pulumi:"ruleCriteria"`
+	// The scope of the alert definition. Possible values: `account`, `entity`, `region`.
+	Scope pulumi.StringInput `pulumi:"scope"`
+	// The service type (e.g., dbaas).
+	//
+	// * `filter` - (Optional, Block Set) A set of filters used to select IP addresses that meet certain requirements.
+	ServiceType pulumi.StringInput `pulumi:"serviceType"`
+	// The severity level of the alert definition.
+	// * `ruleCriteria` - (Nested Attribute) The criteria expression for the alert. Referenced directly (e.g. `rule_criteria.rules`).
+	// * `triggerConditions` - (Nested Attribute) The conditions that need to be met to send a notification for the alert. Referenced directly (e.g. `trigger_conditions.criteria_condition`).
+	Severity pulumi.IntInput `pulumi:"severity"`
+	// The status of the alert definition.
+	Status pulumi.StringInput `pulumi:"status"`
+	// The conditions that need to be met to send a notification for the alert.
+	TriggerConditions GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsInput `pulumi:"triggerConditions"`
+	// The type of alert channel.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The date and time the alert definition was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// For a user alert definition, this is the user on your account that last updated it. For a system alert definition, this is returned as system. If it hasn't been updated, this value is the same as created_by.
+	UpdatedBy pulumi.StringInput `pulumi:"updatedBy"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinition)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionArgs) ToGetMonitorAlertDefinitionsAlertDefinitionOutput() GetMonitorAlertDefinitionsAlertDefinitionOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionArgs) ToGetMonitorAlertDefinitionsAlertDefinitionOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionOutput)
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionArrayInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionArray and GetMonitorAlertDefinitionsAlertDefinitionArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionArrayInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionArray{ GetMonitorAlertDefinitionsAlertDefinitionArgs{...} }
+type GetMonitorAlertDefinitionsAlertDefinitionArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionArrayOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionArrayOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionArray []GetMonitorAlertDefinitionsAlertDefinitionInput
+
+func (GetMonitorAlertDefinitionsAlertDefinitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinition)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionArray) ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionArrayOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionArray) ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionArrayOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinition)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) ToGetMonitorAlertDefinitionsAlertDefinitionOutput() GetMonitorAlertDefinitionsAlertDefinitionOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) ToGetMonitorAlertDefinitionsAlertDefinitionOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionOutput {
+	return o
+}
+
+// The alert channels set up for use with this alert.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) AlertChannels() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) []GetMonitorAlertDefinitionsAlertDefinitionAlertChannel {
+		return v.AlertChannels
+	}).(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput)
+}
+
+// "The plan type for the Managed Database cluster, either shared or dedicated. This only applies to a system alert for a serviceType of dbaas (Managed Databases). For user alerts for dbaas, this is returned as null.",
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Class() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Class }).(pulumi.StringOutput)
+}
+
+// The date and time the alert definition was created.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// For a user alert definition, this is the user on your account that created it. For a system alert definition, this is returned as system.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// A description for the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Entity metadata for the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Entities() GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) GetMonitorAlertDefinitionsAlertDefinitionEntities {
+		return v.Entities
+	}).(GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput)
+}
+
+// A set of dimension fields used to group alert events, such as `entityId`.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) GroupBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
+}
+
+// The unique identifier assigned to the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The regions the alert definition applies to. Only used for region-scoped alerts.
+// * `entities` - (Nested Attribute) Entity metadata for the alert definition. Referenced directly (e.g. `entities.count`).
+// * `alertChannels` - (Nested Attribute List) A list of alert channel objects associated with the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Regions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) []string { return v.Regions }).(pulumi.StringArrayOutput)
+}
+
+// Details for the rules required to trigger the alert.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) RuleCriteria() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria {
+		return v.RuleCriteria
+	}).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput)
+}
+
+// The scope of the alert definition. Possible values: `account`, `entity`, `region`.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Scope() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Scope }).(pulumi.StringOutput)
+}
+
+// The service type (e.g., dbaas).
+//
+// * `filter` - (Optional, Block Set) A set of filters used to select IP addresses that meet certain requirements.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) ServiceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.ServiceType }).(pulumi.StringOutput)
+}
+
+// The severity level of the alert definition.
+// * `ruleCriteria` - (Nested Attribute) The criteria expression for the alert. Referenced directly (e.g. `rule_criteria.rules`).
+// * `triggerConditions` - (Nested Attribute) The conditions that need to be met to send a notification for the alert. Referenced directly (e.g. `trigger_conditions.criteria_condition`).
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Severity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) int { return v.Severity }).(pulumi.IntOutput)
+}
+
+// The status of the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// The conditions that need to be met to send a notification for the alert.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) TriggerConditions() GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) GetMonitorAlertDefinitionsAlertDefinitionTriggerConditions {
+		return v.TriggerConditions
+	}).(GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsOutput)
+}
+
+// The type of alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The date and time the alert definition was last updated.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// For a user alert definition, this is the user on your account that last updated it. For a system alert definition, this is returned as system. If it hasn't been updated, this value is the same as created_by.
+func (o GetMonitorAlertDefinitionsAlertDefinitionOutput) UpdatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinition) string { return v.UpdatedBy }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinition)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionsAlertDefinitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionsAlertDefinition {
+		return vs[0].([]GetMonitorAlertDefinitionsAlertDefinition)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionsAlertDefinitionOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannel struct {
+	// The unique identifier assigned to the alert channel.
+	Id int `pulumi:"id"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The type of alert channel.
+	Type string `pulumi:"type"`
+	// The URL of the alert channel.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionAlertChannelInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs and GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionAlertChannelInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs struct {
+	// The unique identifier assigned to the alert channel.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of alert channel.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The URL of the alert channel.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput)
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray and GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray{ GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs{...} }
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray []GetMonitorAlertDefinitionsAlertDefinitionAlertChannelInput
+
+func (GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput {
+	return o
+}
+
+// The unique identifier assigned to the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionAlertChannel) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionAlertChannel) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionAlertChannel) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The URL of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionAlertChannel) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionAlertChannel)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionsAlertDefinitionAlertChannel {
+		return vs[0].([]GetMonitorAlertDefinitionsAlertDefinitionAlertChannel)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionEntities struct {
+	// The number of entities associated with the alert definition.
+	Count int `pulumi:"count"`
+	// Whether there are additional entities associated with the alert.
+	HasMoreResources bool `pulumi:"hasMoreResources"`
+	// The URL of the alert channel.
+	Url string `pulumi:"url"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionEntitiesInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs and GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionEntitiesInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionEntitiesInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs struct {
+	// The number of entities associated with the alert definition.
+	Count pulumi.IntInput `pulumi:"count"`
+	// Whether there are additional entities associated with the alert.
+	HasMoreResources pulumi.BoolInput `pulumi:"hasMoreResources"`
+	// The URL of the alert channel.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionEntities)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs) ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs) ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionEntities)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput() GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) ToGetMonitorAlertDefinitionsAlertDefinitionEntitiesOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput {
+	return o
+}
+
+// The number of entities associated with the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) Count() pulumi.IntOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionEntities) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// Whether there are additional entities associated with the alert.
+func (o GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) HasMoreResources() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionEntities) bool { return v.HasMoreResources }).(pulumi.BoolOutput)
+}
+
+// The URL of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionEntities) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria struct {
+	// The individual rules that make up the alert definition.
+	Rules []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule `pulumi:"rules"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs and GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs struct {
+	// The individual rules that make up the alert definition.
+	Rules GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput {
+	return o
+}
+
+// The individual rules that make up the alert definition.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput) Rules() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteria) []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule {
+		return v.Rules
+	}).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule struct {
+	// The aggregate function to apply to the metric data.
+	// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+	AggregateFunction string `pulumi:"aggregateFunction"`
+	// Individual objects that define dimension filters for the rule.
+	DimensionFilters []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter `pulumi:"dimensionFilters"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The metric to query.
+	Metric string `pulumi:"metric"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator string `pulumi:"operator"`
+	// The predefined value or condition that triggers an alert when met or exceeded.
+	Threshold float64 `pulumi:"threshold"`
+	// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+	Unit string `pulumi:"unit"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs and GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs struct {
+	// The aggregate function to apply to the metric data.
+	// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+	AggregateFunction pulumi.StringInput `pulumi:"aggregateFunction"`
+	// Individual objects that define dimension filters for the rule.
+	DimensionFilters GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput `pulumi:"dimensionFilters"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The metric to query.
+	Metric pulumi.StringInput `pulumi:"metric"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The predefined value or condition that triggers an alert when met or exceeded.
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+	// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+	Unit pulumi.StringInput `pulumi:"unit"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput)
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray and GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray{ GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs{...} }
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleInput
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput {
+	return o
+}
+
+// The aggregate function to apply to the metric data.
+// * `dimensionFilters` - (Nested Attribute List) A list of dimension filter objects to filter the metric data.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) AggregateFunction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) string { return v.AggregateFunction }).(pulumi.StringOutput)
+}
+
+// Individual objects that define dimension filters for the rule.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) DimensionFilters() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter {
+		return v.DimensionFilters
+	}).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The metric to query.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) Metric() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) string { return v.Metric }).(pulumi.StringOutput)
+}
+
+// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The predefined value or condition that triggers an alert when met or exceeded.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+// The unit of the metric. This can be values like percent for percentage or GB for gigabyte.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule {
+		return vs[0].([]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRule)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter struct {
+	// The label of the dimension to filter on.
+	DimensionLabel string `pulumi:"dimensionLabel"`
+	// The label of the alert channel.
+	Label string `pulumi:"label"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator string `pulumi:"operator"`
+	// The value to compare the dimensionLabel against.
+	Value string `pulumi:"value"`
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs and GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{...}
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs struct {
+	// The label of the dimension to filter on.
+	DimensionLabel pulumi.StringInput `pulumi:"dimensionLabel"`
+	// The label of the alert channel.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The value to compare the dimensionLabel against.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput)
+}
+
+// GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput is an input type that accepts GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray and GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput values.
+// You can construct a concrete instance of `GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput` via:
+//
+//	GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray{ GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{...} }
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput
+	ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray []GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterInput
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return i.ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return o
+}
+
+// The label of the dimension to filter on.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) DimensionLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter) string {
+		return v.DimensionLabel
+	}).(pulumi.StringOutput)
+}
+
+// The label of the alert channel.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter) string {
+		return v.Label
+	}).(pulumi.StringOutput)
+}
+
+// The operator to apply to the dimension. Allowed values: eq, neq, startswith, endswith.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter) string {
+		return v.Operator
+	}).(pulumi.StringOutput)
+}
+
+// The value to compare the dimensionLabel against.
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter) string {
+		return v.Value
+	}).(pulumi.StringOutput)
+}
+
+type GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter)(nil)).Elem()
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput() GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) ToGetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutputWithContext(ctx context.Context) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput {
+	return o
+}
+
+func (o GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput) Index(i pulumi.IntInput) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter {
+		return vs[0].([]GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilter)[vs[1].(int)]
+	}).(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput)
+}
+
 type GetMonitorAlertDefinitionsAlertDefinitionTriggerConditions struct {
 	// The logical operation applied. Currently only 'ALL' allowed.
 	CriteriaCondition string `pulumi:"criteriaCondition"`
@@ -1345,6 +6201,1833 @@ func (o GetMonitorLogsStreamsStreamArrayOutput) Index(i pulumi.IntInput) GetMoni
 	}).(GetMonitorLogsStreamsStreamOutput)
 }
 
+type GetNatgatewayAddress struct {
+	// The public IP address assigned to this NAT Gateway.
+	Address string `pulumi:"address"`
+}
+
+// GetNatgatewayAddressInput is an input type that accepts GetNatgatewayAddressArgs and GetNatgatewayAddressOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressInput` via:
+//
+//	GetNatgatewayAddressArgs{...}
+type GetNatgatewayAddressInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressOutput() GetNatgatewayAddressOutput
+	ToGetNatgatewayAddressOutputWithContext(context.Context) GetNatgatewayAddressOutput
+}
+
+type GetNatgatewayAddressArgs struct {
+	// The public IP address assigned to this NAT Gateway.
+	Address pulumi.StringInput `pulumi:"address"`
+}
+
+func (GetNatgatewayAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressArgs) ToGetNatgatewayAddressOutput() GetNatgatewayAddressOutput {
+	return i.ToGetNatgatewayAddressOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressArgs) ToGetNatgatewayAddressOutputWithContext(ctx context.Context) GetNatgatewayAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressOutput)
+}
+
+// GetNatgatewayAddressArrayInput is an input type that accepts GetNatgatewayAddressArray and GetNatgatewayAddressArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressArrayInput` via:
+//
+//	GetNatgatewayAddressArray{ GetNatgatewayAddressArgs{...} }
+type GetNatgatewayAddressArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressArrayOutput() GetNatgatewayAddressArrayOutput
+	ToGetNatgatewayAddressArrayOutputWithContext(context.Context) GetNatgatewayAddressArrayOutput
+}
+
+type GetNatgatewayAddressArray []GetNatgatewayAddressInput
+
+func (GetNatgatewayAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressArray) ToGetNatgatewayAddressArrayOutput() GetNatgatewayAddressArrayOutput {
+	return i.ToGetNatgatewayAddressArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressArray) ToGetNatgatewayAddressArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressArrayOutput)
+}
+
+type GetNatgatewayAddressOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressOutput) ToGetNatgatewayAddressOutput() GetNatgatewayAddressOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressOutput) ToGetNatgatewayAddressOutputWithContext(ctx context.Context) GetNatgatewayAddressOutput {
+	return o
+}
+
+// The public IP address assigned to this NAT Gateway.
+func (o GetNatgatewayAddressOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayAddress) string { return v.Address }).(pulumi.StringOutput)
+}
+
+type GetNatgatewayAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressArrayOutput) ToGetNatgatewayAddressArrayOutput() GetNatgatewayAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressArrayOutput) ToGetNatgatewayAddressArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressArrayOutput) Index(i pulumi.IntInput) GetNatgatewayAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayAddress {
+		return vs[0].([]GetNatgatewayAddress)[vs[1].(int)]
+	}).(GetNatgatewayAddressOutput)
+}
+
+type GetNatgatewayAddressesAddress struct {
+	// The public IPv4 address assigned to the NAT Gateway.
+	Address string `pulumi:"address"`
+	// Whether the address is currently in use by one or more interfaces.
+	InUse bool `pulumi:"inUse"`
+	// The number of interfaces using this address.
+	InterfaceCount int `pulumi:"interfaceCount"`
+	// The API URL of the interfaces using this address.
+	InterfaceUrl string `pulumi:"interfaceUrl"`
+	// The number of portsets currently assigned to interfaces using this address, excluding system-reserved ports.
+	PortsetAssignments int `pulumi:"portsetAssignments"`
+	// The total number of portsets available to allocate for this address, excluding system-reserved ports.
+	PortsetCapacity int `pulumi:"portsetCapacity"`
+}
+
+// GetNatgatewayAddressesAddressInput is an input type that accepts GetNatgatewayAddressesAddressArgs and GetNatgatewayAddressesAddressOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressesAddressInput` via:
+//
+//	GetNatgatewayAddressesAddressArgs{...}
+type GetNatgatewayAddressesAddressInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressesAddressOutput() GetNatgatewayAddressesAddressOutput
+	ToGetNatgatewayAddressesAddressOutputWithContext(context.Context) GetNatgatewayAddressesAddressOutput
+}
+
+type GetNatgatewayAddressesAddressArgs struct {
+	// The public IPv4 address assigned to the NAT Gateway.
+	Address pulumi.StringInput `pulumi:"address"`
+	// Whether the address is currently in use by one or more interfaces.
+	InUse pulumi.BoolInput `pulumi:"inUse"`
+	// The number of interfaces using this address.
+	InterfaceCount pulumi.IntInput `pulumi:"interfaceCount"`
+	// The API URL of the interfaces using this address.
+	InterfaceUrl pulumi.StringInput `pulumi:"interfaceUrl"`
+	// The number of portsets currently assigned to interfaces using this address, excluding system-reserved ports.
+	PortsetAssignments pulumi.IntInput `pulumi:"portsetAssignments"`
+	// The total number of portsets available to allocate for this address, excluding system-reserved ports.
+	PortsetCapacity pulumi.IntInput `pulumi:"portsetCapacity"`
+}
+
+func (GetNatgatewayAddressesAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddressesAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressesAddressArgs) ToGetNatgatewayAddressesAddressOutput() GetNatgatewayAddressesAddressOutput {
+	return i.ToGetNatgatewayAddressesAddressOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressesAddressArgs) ToGetNatgatewayAddressesAddressOutputWithContext(ctx context.Context) GetNatgatewayAddressesAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressesAddressOutput)
+}
+
+// GetNatgatewayAddressesAddressArrayInput is an input type that accepts GetNatgatewayAddressesAddressArray and GetNatgatewayAddressesAddressArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressesAddressArrayInput` via:
+//
+//	GetNatgatewayAddressesAddressArray{ GetNatgatewayAddressesAddressArgs{...} }
+type GetNatgatewayAddressesAddressArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressesAddressArrayOutput() GetNatgatewayAddressesAddressArrayOutput
+	ToGetNatgatewayAddressesAddressArrayOutputWithContext(context.Context) GetNatgatewayAddressesAddressArrayOutput
+}
+
+type GetNatgatewayAddressesAddressArray []GetNatgatewayAddressesAddressInput
+
+func (GetNatgatewayAddressesAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddressesAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressesAddressArray) ToGetNatgatewayAddressesAddressArrayOutput() GetNatgatewayAddressesAddressArrayOutput {
+	return i.ToGetNatgatewayAddressesAddressArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressesAddressArray) ToGetNatgatewayAddressesAddressArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressesAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressesAddressArrayOutput)
+}
+
+type GetNatgatewayAddressesAddressOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressesAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddressesAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressesAddressOutput) ToGetNatgatewayAddressesAddressOutput() GetNatgatewayAddressesAddressOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesAddressOutput) ToGetNatgatewayAddressesAddressOutputWithContext(ctx context.Context) GetNatgatewayAddressesAddressOutput {
+	return o
+}
+
+// The public IPv4 address assigned to the NAT Gateway.
+func (o GetNatgatewayAddressesAddressOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) string { return v.Address }).(pulumi.StringOutput)
+}
+
+// Whether the address is currently in use by one or more interfaces.
+func (o GetNatgatewayAddressesAddressOutput) InUse() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) bool { return v.InUse }).(pulumi.BoolOutput)
+}
+
+// The number of interfaces using this address.
+func (o GetNatgatewayAddressesAddressOutput) InterfaceCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) int { return v.InterfaceCount }).(pulumi.IntOutput)
+}
+
+// The API URL of the interfaces using this address.
+func (o GetNatgatewayAddressesAddressOutput) InterfaceUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) string { return v.InterfaceUrl }).(pulumi.StringOutput)
+}
+
+// The number of portsets currently assigned to interfaces using this address, excluding system-reserved ports.
+func (o GetNatgatewayAddressesAddressOutput) PortsetAssignments() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) int { return v.PortsetAssignments }).(pulumi.IntOutput)
+}
+
+// The total number of portsets available to allocate for this address, excluding system-reserved ports.
+func (o GetNatgatewayAddressesAddressOutput) PortsetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesAddress) int { return v.PortsetCapacity }).(pulumi.IntOutput)
+}
+
+type GetNatgatewayAddressesAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressesAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddressesAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressesAddressArrayOutput) ToGetNatgatewayAddressesAddressArrayOutput() GetNatgatewayAddressesAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesAddressArrayOutput) ToGetNatgatewayAddressesAddressArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressesAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesAddressArrayOutput) Index(i pulumi.IntInput) GetNatgatewayAddressesAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayAddressesAddress {
+		return vs[0].([]GetNatgatewayAddressesAddress)[vs[1].(int)]
+	}).(GetNatgatewayAddressesAddressOutput)
+}
+
+type GetNatgatewayAddressesFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetNatgatewayAddressesFilterInput is an input type that accepts GetNatgatewayAddressesFilterArgs and GetNatgatewayAddressesFilterOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressesFilterInput` via:
+//
+//	GetNatgatewayAddressesFilterArgs{...}
+type GetNatgatewayAddressesFilterInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressesFilterOutput() GetNatgatewayAddressesFilterOutput
+	ToGetNatgatewayAddressesFilterOutputWithContext(context.Context) GetNatgatewayAddressesFilterOutput
+}
+
+type GetNatgatewayAddressesFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNatgatewayAddressesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddressesFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressesFilterArgs) ToGetNatgatewayAddressesFilterOutput() GetNatgatewayAddressesFilterOutput {
+	return i.ToGetNatgatewayAddressesFilterOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressesFilterArgs) ToGetNatgatewayAddressesFilterOutputWithContext(ctx context.Context) GetNatgatewayAddressesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressesFilterOutput)
+}
+
+// GetNatgatewayAddressesFilterArrayInput is an input type that accepts GetNatgatewayAddressesFilterArray and GetNatgatewayAddressesFilterArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayAddressesFilterArrayInput` via:
+//
+//	GetNatgatewayAddressesFilterArray{ GetNatgatewayAddressesFilterArgs{...} }
+type GetNatgatewayAddressesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayAddressesFilterArrayOutput() GetNatgatewayAddressesFilterArrayOutput
+	ToGetNatgatewayAddressesFilterArrayOutputWithContext(context.Context) GetNatgatewayAddressesFilterArrayOutput
+}
+
+type GetNatgatewayAddressesFilterArray []GetNatgatewayAddressesFilterInput
+
+func (GetNatgatewayAddressesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddressesFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewayAddressesFilterArray) ToGetNatgatewayAddressesFilterArrayOutput() GetNatgatewayAddressesFilterArrayOutput {
+	return i.ToGetNatgatewayAddressesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayAddressesFilterArray) ToGetNatgatewayAddressesFilterArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayAddressesFilterArrayOutput)
+}
+
+type GetNatgatewayAddressesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayAddressesFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressesFilterOutput) ToGetNatgatewayAddressesFilterOutput() GetNatgatewayAddressesFilterOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesFilterOutput) ToGetNatgatewayAddressesFilterOutputWithContext(ctx context.Context) GetNatgatewayAddressesFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetNatgatewayAddressesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetNatgatewayAddressesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetNatgatewayAddressesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayAddressesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNatgatewayAddressesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayAddressesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayAddressesFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewayAddressesFilterArrayOutput) ToGetNatgatewayAddressesFilterArrayOutput() GetNatgatewayAddressesFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesFilterArrayOutput) ToGetNatgatewayAddressesFilterArrayOutputWithContext(ctx context.Context) GetNatgatewayAddressesFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayAddressesFilterArrayOutput) Index(i pulumi.IntInput) GetNatgatewayAddressesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayAddressesFilter {
+		return vs[0].([]GetNatgatewayAddressesFilter)[vs[1].(int)]
+	}).(GetNatgatewayAddressesFilterOutput)
+}
+
+type GetNatgatewayInterfacesInterface struct {
+	// The public IPv4 addresses assigned to the interface.
+	Addresses []string `pulumi:"addresses"`
+	// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+	Id int `pulumi:"id"`
+	// The Linode the interface belongs to.
+	Linode GetNatgatewayInterfacesInterfaceLinode `pulumi:"linode"`
+	// The portsets assigned to the interface. May not be available for all accounts.
+	Portsets []GetNatgatewayInterfacesInterfacePortset `pulumi:"portsets"`
+}
+
+// GetNatgatewayInterfacesInterfaceInput is an input type that accepts GetNatgatewayInterfacesInterfaceArgs and GetNatgatewayInterfacesInterfaceOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfaceInput` via:
+//
+//	GetNatgatewayInterfacesInterfaceArgs{...}
+type GetNatgatewayInterfacesInterfaceInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfaceOutput() GetNatgatewayInterfacesInterfaceOutput
+	ToGetNatgatewayInterfacesInterfaceOutputWithContext(context.Context) GetNatgatewayInterfacesInterfaceOutput
+}
+
+type GetNatgatewayInterfacesInterfaceArgs struct {
+	// The public IPv4 addresses assigned to the interface.
+	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
+	// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The Linode the interface belongs to.
+	Linode GetNatgatewayInterfacesInterfaceLinodeInput `pulumi:"linode"`
+	// The portsets assigned to the interface. May not be available for all accounts.
+	Portsets GetNatgatewayInterfacesInterfacePortsetArrayInput `pulumi:"portsets"`
+}
+
+func (GetNatgatewayInterfacesInterfaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterface)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfaceArgs) ToGetNatgatewayInterfacesInterfaceOutput() GetNatgatewayInterfacesInterfaceOutput {
+	return i.ToGetNatgatewayInterfacesInterfaceOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfaceArgs) ToGetNatgatewayInterfacesInterfaceOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfaceOutput)
+}
+
+// GetNatgatewayInterfacesInterfaceArrayInput is an input type that accepts GetNatgatewayInterfacesInterfaceArray and GetNatgatewayInterfacesInterfaceArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfaceArrayInput` via:
+//
+//	GetNatgatewayInterfacesInterfaceArray{ GetNatgatewayInterfacesInterfaceArgs{...} }
+type GetNatgatewayInterfacesInterfaceArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfaceArrayOutput() GetNatgatewayInterfacesInterfaceArrayOutput
+	ToGetNatgatewayInterfacesInterfaceArrayOutputWithContext(context.Context) GetNatgatewayInterfacesInterfaceArrayOutput
+}
+
+type GetNatgatewayInterfacesInterfaceArray []GetNatgatewayInterfacesInterfaceInput
+
+func (GetNatgatewayInterfacesInterfaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterface)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfaceArray) ToGetNatgatewayInterfacesInterfaceArrayOutput() GetNatgatewayInterfacesInterfaceArrayOutput {
+	return i.ToGetNatgatewayInterfacesInterfaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfaceArray) ToGetNatgatewayInterfacesInterfaceArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfaceArrayOutput)
+}
+
+type GetNatgatewayInterfacesInterfaceOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterface)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfaceOutput) ToGetNatgatewayInterfacesInterfaceOutput() GetNatgatewayInterfacesInterfaceOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfaceOutput) ToGetNatgatewayInterfacesInterfaceOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceOutput {
+	return o
+}
+
+// The public IPv4 addresses assigned to the interface.
+func (o GetNatgatewayInterfacesInterfaceOutput) Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterface) []string { return v.Addresses }).(pulumi.StringArrayOutput)
+}
+
+// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+func (o GetNatgatewayInterfacesInterfaceOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterface) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The Linode the interface belongs to.
+func (o GetNatgatewayInterfacesInterfaceOutput) Linode() GetNatgatewayInterfacesInterfaceLinodeOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterface) GetNatgatewayInterfacesInterfaceLinode { return v.Linode }).(GetNatgatewayInterfacesInterfaceLinodeOutput)
+}
+
+// The portsets assigned to the interface. May not be available for all accounts.
+func (o GetNatgatewayInterfacesInterfaceOutput) Portsets() GetNatgatewayInterfacesInterfacePortsetArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterface) []GetNatgatewayInterfacesInterfacePortset { return v.Portsets }).(GetNatgatewayInterfacesInterfacePortsetArrayOutput)
+}
+
+type GetNatgatewayInterfacesInterfaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterface)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfaceArrayOutput) ToGetNatgatewayInterfacesInterfaceArrayOutput() GetNatgatewayInterfacesInterfaceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfaceArrayOutput) ToGetNatgatewayInterfacesInterfaceArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfaceArrayOutput) Index(i pulumi.IntInput) GetNatgatewayInterfacesInterfaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayInterfacesInterface {
+		return vs[0].([]GetNatgatewayInterfacesInterface)[vs[1].(int)]
+	}).(GetNatgatewayInterfacesInterfaceOutput)
+}
+
+type GetNatgatewayInterfacesInterfaceLinode struct {
+	// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+	Id int `pulumi:"id"`
+	// The label of the Linode the interface belongs to.
+	Label string `pulumi:"label"`
+	// The type of the attached resource. Always linode.
+	Type string `pulumi:"type"`
+	// The API URL of the Linode the interface belongs to.
+	Url string `pulumi:"url"`
+}
+
+// GetNatgatewayInterfacesInterfaceLinodeInput is an input type that accepts GetNatgatewayInterfacesInterfaceLinodeArgs and GetNatgatewayInterfacesInterfaceLinodeOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfaceLinodeInput` via:
+//
+//	GetNatgatewayInterfacesInterfaceLinodeArgs{...}
+type GetNatgatewayInterfacesInterfaceLinodeInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfaceLinodeOutput() GetNatgatewayInterfacesInterfaceLinodeOutput
+	ToGetNatgatewayInterfacesInterfaceLinodeOutputWithContext(context.Context) GetNatgatewayInterfacesInterfaceLinodeOutput
+}
+
+type GetNatgatewayInterfacesInterfaceLinodeArgs struct {
+	// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the Linode the interface belongs to.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of the attached resource. Always linode.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The API URL of the Linode the interface belongs to.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetNatgatewayInterfacesInterfaceLinodeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfaceLinode)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfaceLinodeArgs) ToGetNatgatewayInterfacesInterfaceLinodeOutput() GetNatgatewayInterfacesInterfaceLinodeOutput {
+	return i.ToGetNatgatewayInterfacesInterfaceLinodeOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfaceLinodeArgs) ToGetNatgatewayInterfacesInterfaceLinodeOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceLinodeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfaceLinodeOutput)
+}
+
+type GetNatgatewayInterfacesInterfaceLinodeOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfaceLinodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfaceLinode)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) ToGetNatgatewayInterfacesInterfaceLinodeOutput() GetNatgatewayInterfacesInterfaceLinodeOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) ToGetNatgatewayInterfacesInterfaceLinodeOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfaceLinodeOutput {
+	return o
+}
+
+// The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfaceLinode) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the Linode the interface belongs to.
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfaceLinode) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of the attached resource. Always linode.
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfaceLinode) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The API URL of the Linode the interface belongs to.
+func (o GetNatgatewayInterfacesInterfaceLinodeOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfaceLinode) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortset struct {
+	// A public IPv4 address of the NAT Gateway. When set, only interfaces using this address are returned.
+	Address string `pulumi:"address"`
+	// The port ranges in this portset.
+	Ports []GetNatgatewayInterfacesInterfacePortsetPort `pulumi:"ports"`
+}
+
+// GetNatgatewayInterfacesInterfacePortsetInput is an input type that accepts GetNatgatewayInterfacesInterfacePortsetArgs and GetNatgatewayInterfacesInterfacePortsetOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfacePortsetInput` via:
+//
+//	GetNatgatewayInterfacesInterfacePortsetArgs{...}
+type GetNatgatewayInterfacesInterfacePortsetInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfacePortsetOutput() GetNatgatewayInterfacesInterfacePortsetOutput
+	ToGetNatgatewayInterfacesInterfacePortsetOutputWithContext(context.Context) GetNatgatewayInterfacesInterfacePortsetOutput
+}
+
+type GetNatgatewayInterfacesInterfacePortsetArgs struct {
+	// A public IPv4 address of the NAT Gateway. When set, only interfaces using this address are returned.
+	Address pulumi.StringInput `pulumi:"address"`
+	// The port ranges in this portset.
+	Ports GetNatgatewayInterfacesInterfacePortsetPortArrayInput `pulumi:"ports"`
+}
+
+func (GetNatgatewayInterfacesInterfacePortsetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortset)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetArgs) ToGetNatgatewayInterfacesInterfacePortsetOutput() GetNatgatewayInterfacesInterfacePortsetOutput {
+	return i.ToGetNatgatewayInterfacesInterfacePortsetOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetArgs) ToGetNatgatewayInterfacesInterfacePortsetOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfacePortsetOutput)
+}
+
+// GetNatgatewayInterfacesInterfacePortsetArrayInput is an input type that accepts GetNatgatewayInterfacesInterfacePortsetArray and GetNatgatewayInterfacesInterfacePortsetArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfacePortsetArrayInput` via:
+//
+//	GetNatgatewayInterfacesInterfacePortsetArray{ GetNatgatewayInterfacesInterfacePortsetArgs{...} }
+type GetNatgatewayInterfacesInterfacePortsetArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfacePortsetArrayOutput() GetNatgatewayInterfacesInterfacePortsetArrayOutput
+	ToGetNatgatewayInterfacesInterfacePortsetArrayOutputWithContext(context.Context) GetNatgatewayInterfacesInterfacePortsetArrayOutput
+}
+
+type GetNatgatewayInterfacesInterfacePortsetArray []GetNatgatewayInterfacesInterfacePortsetInput
+
+func (GetNatgatewayInterfacesInterfacePortsetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterfacePortset)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetArray) ToGetNatgatewayInterfacesInterfacePortsetArrayOutput() GetNatgatewayInterfacesInterfacePortsetArrayOutput {
+	return i.ToGetNatgatewayInterfacesInterfacePortsetArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetArray) ToGetNatgatewayInterfacesInterfacePortsetArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfacePortsetArrayOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortsetOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfacePortsetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortset)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetOutput) ToGetNatgatewayInterfacesInterfacePortsetOutput() GetNatgatewayInterfacesInterfacePortsetOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetOutput) ToGetNatgatewayInterfacesInterfacePortsetOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetOutput {
+	return o
+}
+
+// A public IPv4 address of the NAT Gateway. When set, only interfaces using this address are returned.
+func (o GetNatgatewayInterfacesInterfacePortsetOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfacePortset) string { return v.Address }).(pulumi.StringOutput)
+}
+
+// The port ranges in this portset.
+func (o GetNatgatewayInterfacesInterfacePortsetOutput) Ports() GetNatgatewayInterfacesInterfacePortsetPortArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfacePortset) []GetNatgatewayInterfacesInterfacePortsetPort {
+		return v.Ports
+	}).(GetNatgatewayInterfacesInterfacePortsetPortArrayOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortsetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfacePortsetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterfacePortset)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetArrayOutput) ToGetNatgatewayInterfacesInterfacePortsetArrayOutput() GetNatgatewayInterfacesInterfacePortsetArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetArrayOutput) ToGetNatgatewayInterfacesInterfacePortsetArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetArrayOutput) Index(i pulumi.IntInput) GetNatgatewayInterfacesInterfacePortsetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayInterfacesInterfacePortset {
+		return vs[0].([]GetNatgatewayInterfacesInterfacePortset)[vs[1].(int)]
+	}).(GetNatgatewayInterfacesInterfacePortsetOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortsetPort struct {
+	// The last port in the range.
+	End int `pulumi:"end"`
+	// The first port in the range.
+	Start int `pulumi:"start"`
+}
+
+// GetNatgatewayInterfacesInterfacePortsetPortInput is an input type that accepts GetNatgatewayInterfacesInterfacePortsetPortArgs and GetNatgatewayInterfacesInterfacePortsetPortOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfacePortsetPortInput` via:
+//
+//	GetNatgatewayInterfacesInterfacePortsetPortArgs{...}
+type GetNatgatewayInterfacesInterfacePortsetPortInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfacePortsetPortOutput() GetNatgatewayInterfacesInterfacePortsetPortOutput
+	ToGetNatgatewayInterfacesInterfacePortsetPortOutputWithContext(context.Context) GetNatgatewayInterfacesInterfacePortsetPortOutput
+}
+
+type GetNatgatewayInterfacesInterfacePortsetPortArgs struct {
+	// The last port in the range.
+	End pulumi.IntInput `pulumi:"end"`
+	// The first port in the range.
+	Start pulumi.IntInput `pulumi:"start"`
+}
+
+func (GetNatgatewayInterfacesInterfacePortsetPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetPort)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetPortArgs) ToGetNatgatewayInterfacesInterfacePortsetPortOutput() GetNatgatewayInterfacesInterfacePortsetPortOutput {
+	return i.ToGetNatgatewayInterfacesInterfacePortsetPortOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetPortArgs) ToGetNatgatewayInterfacesInterfacePortsetPortOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfacePortsetPortOutput)
+}
+
+// GetNatgatewayInterfacesInterfacePortsetPortArrayInput is an input type that accepts GetNatgatewayInterfacesInterfacePortsetPortArray and GetNatgatewayInterfacesInterfacePortsetPortArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayInterfacesInterfacePortsetPortArrayInput` via:
+//
+//	GetNatgatewayInterfacesInterfacePortsetPortArray{ GetNatgatewayInterfacesInterfacePortsetPortArgs{...} }
+type GetNatgatewayInterfacesInterfacePortsetPortArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutput() GetNatgatewayInterfacesInterfacePortsetPortArrayOutput
+	ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutputWithContext(context.Context) GetNatgatewayInterfacesInterfacePortsetPortArrayOutput
+}
+
+type GetNatgatewayInterfacesInterfacePortsetPortArray []GetNatgatewayInterfacesInterfacePortsetPortInput
+
+func (GetNatgatewayInterfacesInterfacePortsetPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterfacePortsetPort)(nil)).Elem()
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetPortArray) ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutput() GetNatgatewayInterfacesInterfacePortsetPortArrayOutput {
+	return i.ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayInterfacesInterfacePortsetPortArray) ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayInterfacesInterfacePortsetPortArrayOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortsetPortOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfacePortsetPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetPort)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetPortOutput) ToGetNatgatewayInterfacesInterfacePortsetPortOutput() GetNatgatewayInterfacesInterfacePortsetPortOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetPortOutput) ToGetNatgatewayInterfacesInterfacePortsetPortOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetPortOutput {
+	return o
+}
+
+// The last port in the range.
+func (o GetNatgatewayInterfacesInterfacePortsetPortOutput) End() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfacePortsetPort) int { return v.End }).(pulumi.IntOutput)
+}
+
+// The first port in the range.
+func (o GetNatgatewayInterfacesInterfacePortsetPortOutput) Start() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayInterfacesInterfacePortsetPort) int { return v.Start }).(pulumi.IntOutput)
+}
+
+type GetNatgatewayInterfacesInterfacePortsetPortArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayInterfacesInterfacePortsetPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayInterfacesInterfacePortsetPort)(nil)).Elem()
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetPortArrayOutput) ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutput() GetNatgatewayInterfacesInterfacePortsetPortArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetPortArrayOutput) ToGetNatgatewayInterfacesInterfacePortsetPortArrayOutputWithContext(ctx context.Context) GetNatgatewayInterfacesInterfacePortsetPortArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayInterfacesInterfacePortsetPortArrayOutput) Index(i pulumi.IntInput) GetNatgatewayInterfacesInterfacePortsetPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayInterfacesInterfacePortsetPort {
+		return vs[0].([]GetNatgatewayInterfacesInterfacePortsetPort)[vs[1].(int)]
+	}).(GetNatgatewayInterfacesInterfacePortsetPortOutput)
+}
+
+type GetNatgatewayTypesFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetNatgatewayTypesFilterInput is an input type that accepts GetNatgatewayTypesFilterArgs and GetNatgatewayTypesFilterOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesFilterInput` via:
+//
+//	GetNatgatewayTypesFilterArgs{...}
+type GetNatgatewayTypesFilterInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesFilterOutput() GetNatgatewayTypesFilterOutput
+	ToGetNatgatewayTypesFilterOutputWithContext(context.Context) GetNatgatewayTypesFilterOutput
+}
+
+type GetNatgatewayTypesFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNatgatewayTypesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesFilterArgs) ToGetNatgatewayTypesFilterOutput() GetNatgatewayTypesFilterOutput {
+	return i.ToGetNatgatewayTypesFilterOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesFilterArgs) ToGetNatgatewayTypesFilterOutputWithContext(ctx context.Context) GetNatgatewayTypesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesFilterOutput)
+}
+
+// GetNatgatewayTypesFilterArrayInput is an input type that accepts GetNatgatewayTypesFilterArray and GetNatgatewayTypesFilterArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesFilterArrayInput` via:
+//
+//	GetNatgatewayTypesFilterArray{ GetNatgatewayTypesFilterArgs{...} }
+type GetNatgatewayTypesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesFilterArrayOutput() GetNatgatewayTypesFilterArrayOutput
+	ToGetNatgatewayTypesFilterArrayOutputWithContext(context.Context) GetNatgatewayTypesFilterArrayOutput
+}
+
+type GetNatgatewayTypesFilterArray []GetNatgatewayTypesFilterInput
+
+func (GetNatgatewayTypesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesFilterArray) ToGetNatgatewayTypesFilterArrayOutput() GetNatgatewayTypesFilterArrayOutput {
+	return i.ToGetNatgatewayTypesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesFilterArray) ToGetNatgatewayTypesFilterArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesFilterArrayOutput)
+}
+
+type GetNatgatewayTypesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesFilterOutput) ToGetNatgatewayTypesFilterOutput() GetNatgatewayTypesFilterOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesFilterOutput) ToGetNatgatewayTypesFilterOutputWithContext(ctx context.Context) GetNatgatewayTypesFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetNatgatewayTypesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetNatgatewayTypesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetNatgatewayTypesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNatgatewayTypesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesFilterArrayOutput) ToGetNatgatewayTypesFilterArrayOutput() GetNatgatewayTypesFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesFilterArrayOutput) ToGetNatgatewayTypesFilterArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesFilterArrayOutput) Index(i pulumi.IntInput) GetNatgatewayTypesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayTypesFilter {
+		return vs[0].([]GetNatgatewayTypesFilter)[vs[1].(int)]
+	}).(GetNatgatewayTypesFilterOutput)
+}
+
+type GetNatgatewayTypesType struct {
+	// The ID representing the NAT Gateway type.
+	Id string `pulumi:"id"`
+	// The NAT Gateway type label is for display purposes only.
+	Label string `pulumi:"label"`
+	// (Read-Only Object List) Pricing information for this NAT Gateway type. Referenced with an index (e.g. `price.0.hourly`).
+	Prices []GetNatgatewayTypesTypePrice `pulumi:"prices"`
+	// (Read-Only Object List) Region-specific pricing information for this NAT Gateway type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	RegionPrices []GetNatgatewayTypesTypeRegionPrice `pulumi:"regionPrices"`
+	// The monthly outbound transfer amount, in MB.
+	Transfer int `pulumi:"transfer"`
+}
+
+// GetNatgatewayTypesTypeInput is an input type that accepts GetNatgatewayTypesTypeArgs and GetNatgatewayTypesTypeOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypeInput` via:
+//
+//	GetNatgatewayTypesTypeArgs{...}
+type GetNatgatewayTypesTypeInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypeOutput() GetNatgatewayTypesTypeOutput
+	ToGetNatgatewayTypesTypeOutputWithContext(context.Context) GetNatgatewayTypesTypeOutput
+}
+
+type GetNatgatewayTypesTypeArgs struct {
+	// The ID representing the NAT Gateway type.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The NAT Gateway type label is for display purposes only.
+	Label pulumi.StringInput `pulumi:"label"`
+	// (Read-Only Object List) Pricing information for this NAT Gateway type. Referenced with an index (e.g. `price.0.hourly`).
+	Prices GetNatgatewayTypesTypePriceArrayInput `pulumi:"prices"`
+	// (Read-Only Object List) Region-specific pricing information for this NAT Gateway type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	RegionPrices GetNatgatewayTypesTypeRegionPriceArrayInput `pulumi:"regionPrices"`
+	// The monthly outbound transfer amount, in MB.
+	Transfer pulumi.IntInput `pulumi:"transfer"`
+}
+
+func (GetNatgatewayTypesTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesType)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypeArgs) ToGetNatgatewayTypesTypeOutput() GetNatgatewayTypesTypeOutput {
+	return i.ToGetNatgatewayTypesTypeOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypeArgs) ToGetNatgatewayTypesTypeOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypeOutput)
+}
+
+// GetNatgatewayTypesTypeArrayInput is an input type that accepts GetNatgatewayTypesTypeArray and GetNatgatewayTypesTypeArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypeArrayInput` via:
+//
+//	GetNatgatewayTypesTypeArray{ GetNatgatewayTypesTypeArgs{...} }
+type GetNatgatewayTypesTypeArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypeArrayOutput() GetNatgatewayTypesTypeArrayOutput
+	ToGetNatgatewayTypesTypeArrayOutputWithContext(context.Context) GetNatgatewayTypesTypeArrayOutput
+}
+
+type GetNatgatewayTypesTypeArray []GetNatgatewayTypesTypeInput
+
+func (GetNatgatewayTypesTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesType)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypeArray) ToGetNatgatewayTypesTypeArrayOutput() GetNatgatewayTypesTypeArrayOutput {
+	return i.ToGetNatgatewayTypesTypeArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypeArray) ToGetNatgatewayTypesTypeArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypeArrayOutput)
+}
+
+type GetNatgatewayTypesTypeOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesType)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypeOutput) ToGetNatgatewayTypesTypeOutput() GetNatgatewayTypesTypeOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeOutput) ToGetNatgatewayTypesTypeOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeOutput {
+	return o
+}
+
+// The ID representing the NAT Gateway type.
+func (o GetNatgatewayTypesTypeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesType) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The NAT Gateway type label is for display purposes only.
+func (o GetNatgatewayTypesTypeOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesType) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// (Read-Only Object List) Pricing information for this NAT Gateway type. Referenced with an index (e.g. `price.0.hourly`).
+func (o GetNatgatewayTypesTypeOutput) Prices() GetNatgatewayTypesTypePriceArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesType) []GetNatgatewayTypesTypePrice { return v.Prices }).(GetNatgatewayTypesTypePriceArrayOutput)
+}
+
+// (Read-Only Object List) Region-specific pricing information for this NAT Gateway type. Referenced with an index (e.g. `region_prices.0.hourly`).
+func (o GetNatgatewayTypesTypeOutput) RegionPrices() GetNatgatewayTypesTypeRegionPriceArrayOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesType) []GetNatgatewayTypesTypeRegionPrice { return v.RegionPrices }).(GetNatgatewayTypesTypeRegionPriceArrayOutput)
+}
+
+// The monthly outbound transfer amount, in MB.
+func (o GetNatgatewayTypesTypeOutput) Transfer() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesType) int { return v.Transfer }).(pulumi.IntOutput)
+}
+
+type GetNatgatewayTypesTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesType)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypeArrayOutput) ToGetNatgatewayTypesTypeArrayOutput() GetNatgatewayTypesTypeArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeArrayOutput) ToGetNatgatewayTypesTypeArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeArrayOutput) Index(i pulumi.IntInput) GetNatgatewayTypesTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayTypesType {
+		return vs[0].([]GetNatgatewayTypesType)[vs[1].(int)]
+	}).(GetNatgatewayTypesTypeOutput)
+}
+
+type GetNatgatewayTypesTypePrice struct {
+	// Cost (in US dollars) per hour.
+	Hourly float64 `pulumi:"hourly"`
+	// Cost (in US dollars) per month.
+	Monthly float64 `pulumi:"monthly"`
+}
+
+// GetNatgatewayTypesTypePriceInput is an input type that accepts GetNatgatewayTypesTypePriceArgs and GetNatgatewayTypesTypePriceOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypePriceInput` via:
+//
+//	GetNatgatewayTypesTypePriceArgs{...}
+type GetNatgatewayTypesTypePriceInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypePriceOutput() GetNatgatewayTypesTypePriceOutput
+	ToGetNatgatewayTypesTypePriceOutputWithContext(context.Context) GetNatgatewayTypesTypePriceOutput
+}
+
+type GetNatgatewayTypesTypePriceArgs struct {
+	// Cost (in US dollars) per hour.
+	Hourly pulumi.Float64Input `pulumi:"hourly"`
+	// Cost (in US dollars) per month.
+	Monthly pulumi.Float64Input `pulumi:"monthly"`
+}
+
+func (GetNatgatewayTypesTypePriceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesTypePrice)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypePriceArgs) ToGetNatgatewayTypesTypePriceOutput() GetNatgatewayTypesTypePriceOutput {
+	return i.ToGetNatgatewayTypesTypePriceOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypePriceArgs) ToGetNatgatewayTypesTypePriceOutputWithContext(ctx context.Context) GetNatgatewayTypesTypePriceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypePriceOutput)
+}
+
+// GetNatgatewayTypesTypePriceArrayInput is an input type that accepts GetNatgatewayTypesTypePriceArray and GetNatgatewayTypesTypePriceArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypePriceArrayInput` via:
+//
+//	GetNatgatewayTypesTypePriceArray{ GetNatgatewayTypesTypePriceArgs{...} }
+type GetNatgatewayTypesTypePriceArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypePriceArrayOutput() GetNatgatewayTypesTypePriceArrayOutput
+	ToGetNatgatewayTypesTypePriceArrayOutputWithContext(context.Context) GetNatgatewayTypesTypePriceArrayOutput
+}
+
+type GetNatgatewayTypesTypePriceArray []GetNatgatewayTypesTypePriceInput
+
+func (GetNatgatewayTypesTypePriceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesTypePrice)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypePriceArray) ToGetNatgatewayTypesTypePriceArrayOutput() GetNatgatewayTypesTypePriceArrayOutput {
+	return i.ToGetNatgatewayTypesTypePriceArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypePriceArray) ToGetNatgatewayTypesTypePriceArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypePriceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypePriceArrayOutput)
+}
+
+type GetNatgatewayTypesTypePriceOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypePriceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesTypePrice)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypePriceOutput) ToGetNatgatewayTypesTypePriceOutput() GetNatgatewayTypesTypePriceOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypePriceOutput) ToGetNatgatewayTypesTypePriceOutputWithContext(ctx context.Context) GetNatgatewayTypesTypePriceOutput {
+	return o
+}
+
+// Cost (in US dollars) per hour.
+func (o GetNatgatewayTypesTypePriceOutput) Hourly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetNatgatewayTypesTypePrice) float64 { return v.Hourly }).(pulumi.Float64Output)
+}
+
+// Cost (in US dollars) per month.
+func (o GetNatgatewayTypesTypePriceOutput) Monthly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetNatgatewayTypesTypePrice) float64 { return v.Monthly }).(pulumi.Float64Output)
+}
+
+type GetNatgatewayTypesTypePriceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypePriceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesTypePrice)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypePriceArrayOutput) ToGetNatgatewayTypesTypePriceArrayOutput() GetNatgatewayTypesTypePriceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypePriceArrayOutput) ToGetNatgatewayTypesTypePriceArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypePriceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypePriceArrayOutput) Index(i pulumi.IntInput) GetNatgatewayTypesTypePriceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayTypesTypePrice {
+		return vs[0].([]GetNatgatewayTypesTypePrice)[vs[1].(int)]
+	}).(GetNatgatewayTypesTypePriceOutput)
+}
+
+type GetNatgatewayTypesTypeRegionPrice struct {
+	Hourly float64 `pulumi:"hourly"`
+	// The ID representing the NAT Gateway type.
+	Id      string  `pulumi:"id"`
+	Monthly float64 `pulumi:"monthly"`
+}
+
+// GetNatgatewayTypesTypeRegionPriceInput is an input type that accepts GetNatgatewayTypesTypeRegionPriceArgs and GetNatgatewayTypesTypeRegionPriceOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypeRegionPriceInput` via:
+//
+//	GetNatgatewayTypesTypeRegionPriceArgs{...}
+type GetNatgatewayTypesTypeRegionPriceInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypeRegionPriceOutput() GetNatgatewayTypesTypeRegionPriceOutput
+	ToGetNatgatewayTypesTypeRegionPriceOutputWithContext(context.Context) GetNatgatewayTypesTypeRegionPriceOutput
+}
+
+type GetNatgatewayTypesTypeRegionPriceArgs struct {
+	Hourly pulumi.Float64Input `pulumi:"hourly"`
+	// The ID representing the NAT Gateway type.
+	Id      pulumi.StringInput  `pulumi:"id"`
+	Monthly pulumi.Float64Input `pulumi:"monthly"`
+}
+
+func (GetNatgatewayTypesTypeRegionPriceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypeRegionPriceArgs) ToGetNatgatewayTypesTypeRegionPriceOutput() GetNatgatewayTypesTypeRegionPriceOutput {
+	return i.ToGetNatgatewayTypesTypeRegionPriceOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypeRegionPriceArgs) ToGetNatgatewayTypesTypeRegionPriceOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeRegionPriceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypeRegionPriceOutput)
+}
+
+// GetNatgatewayTypesTypeRegionPriceArrayInput is an input type that accepts GetNatgatewayTypesTypeRegionPriceArray and GetNatgatewayTypesTypeRegionPriceArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewayTypesTypeRegionPriceArrayInput` via:
+//
+//	GetNatgatewayTypesTypeRegionPriceArray{ GetNatgatewayTypesTypeRegionPriceArgs{...} }
+type GetNatgatewayTypesTypeRegionPriceArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayTypesTypeRegionPriceArrayOutput() GetNatgatewayTypesTypeRegionPriceArrayOutput
+	ToGetNatgatewayTypesTypeRegionPriceArrayOutputWithContext(context.Context) GetNatgatewayTypesTypeRegionPriceArrayOutput
+}
+
+type GetNatgatewayTypesTypeRegionPriceArray []GetNatgatewayTypesTypeRegionPriceInput
+
+func (GetNatgatewayTypesTypeRegionPriceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (i GetNatgatewayTypesTypeRegionPriceArray) ToGetNatgatewayTypesTypeRegionPriceArrayOutput() GetNatgatewayTypesTypeRegionPriceArrayOutput {
+	return i.ToGetNatgatewayTypesTypeRegionPriceArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayTypesTypeRegionPriceArray) ToGetNatgatewayTypesTypeRegionPriceArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeRegionPriceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayTypesTypeRegionPriceArrayOutput)
+}
+
+type GetNatgatewayTypesTypeRegionPriceOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypeRegionPriceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceOutput) ToGetNatgatewayTypesTypeRegionPriceOutput() GetNatgatewayTypesTypeRegionPriceOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceOutput) ToGetNatgatewayTypesTypeRegionPriceOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeRegionPriceOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceOutput) Hourly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetNatgatewayTypesTypeRegionPrice) float64 { return v.Hourly }).(pulumi.Float64Output)
+}
+
+// The ID representing the NAT Gateway type.
+func (o GetNatgatewayTypesTypeRegionPriceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayTypesTypeRegionPrice) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceOutput) Monthly() pulumi.Float64Output {
+	return o.ApplyT(func(v GetNatgatewayTypesTypeRegionPrice) float64 { return v.Monthly }).(pulumi.Float64Output)
+}
+
+type GetNatgatewayTypesTypeRegionPriceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayTypesTypeRegionPriceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewayTypesTypeRegionPrice)(nil)).Elem()
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceArrayOutput) ToGetNatgatewayTypesTypeRegionPriceArrayOutput() GetNatgatewayTypesTypeRegionPriceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceArrayOutput) ToGetNatgatewayTypesTypeRegionPriceArrayOutputWithContext(ctx context.Context) GetNatgatewayTypesTypeRegionPriceArrayOutput {
+	return o
+}
+
+func (o GetNatgatewayTypesTypeRegionPriceArrayOutput) Index(i pulumi.IntInput) GetNatgatewayTypesTypeRegionPriceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewayTypesTypeRegionPrice {
+		return vs[0].([]GetNatgatewayTypesTypeRegionPrice)[vs[1].(int)]
+	}).(GetNatgatewayTypesTypeRegionPriceOutput)
+}
+
+type GetNatgatewayVpcSubnet struct {
+	// The unique ID of this NAT Gateway.
+	Id string `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label string `pulumi:"label"`
+	// The type of the attached resource. Always vpc_subnet.
+	Type string `pulumi:"type"`
+	// The API URL of the attached VPC subnet.
+	Url string `pulumi:"url"`
+	// The unique ID of the parent VPC.
+	VpcId string `pulumi:"vpcId"`
+	// The label of the parent VPC.
+	VpcLabel string `pulumi:"vpcLabel"`
+}
+
+// GetNatgatewayVpcSubnetInput is an input type that accepts GetNatgatewayVpcSubnetArgs and GetNatgatewayVpcSubnetOutput values.
+// You can construct a concrete instance of `GetNatgatewayVpcSubnetInput` via:
+//
+//	GetNatgatewayVpcSubnetArgs{...}
+type GetNatgatewayVpcSubnetInput interface {
+	pulumi.Input
+
+	ToGetNatgatewayVpcSubnetOutput() GetNatgatewayVpcSubnetOutput
+	ToGetNatgatewayVpcSubnetOutputWithContext(context.Context) GetNatgatewayVpcSubnetOutput
+}
+
+type GetNatgatewayVpcSubnetArgs struct {
+	// The unique ID of this NAT Gateway.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of the attached resource. Always vpc_subnet.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The API URL of the attached VPC subnet.
+	Url pulumi.StringInput `pulumi:"url"`
+	// The unique ID of the parent VPC.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// The label of the parent VPC.
+	VpcLabel pulumi.StringInput `pulumi:"vpcLabel"`
+}
+
+func (GetNatgatewayVpcSubnetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayVpcSubnet)(nil)).Elem()
+}
+
+func (i GetNatgatewayVpcSubnetArgs) ToGetNatgatewayVpcSubnetOutput() GetNatgatewayVpcSubnetOutput {
+	return i.ToGetNatgatewayVpcSubnetOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewayVpcSubnetArgs) ToGetNatgatewayVpcSubnetOutputWithContext(ctx context.Context) GetNatgatewayVpcSubnetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewayVpcSubnetOutput)
+}
+
+type GetNatgatewayVpcSubnetOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewayVpcSubnetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewayVpcSubnet)(nil)).Elem()
+}
+
+func (o GetNatgatewayVpcSubnetOutput) ToGetNatgatewayVpcSubnetOutput() GetNatgatewayVpcSubnetOutput {
+	return o
+}
+
+func (o GetNatgatewayVpcSubnetOutput) ToGetNatgatewayVpcSubnetOutputWithContext(ctx context.Context) GetNatgatewayVpcSubnetOutput {
+	return o
+}
+
+// The unique ID of this NAT Gateway.
+func (o GetNatgatewayVpcSubnetOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The label of the NAT Gateway.
+func (o GetNatgatewayVpcSubnetOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of the attached resource. Always vpc_subnet.
+func (o GetNatgatewayVpcSubnetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The API URL of the attached VPC subnet.
+func (o GetNatgatewayVpcSubnetOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// The unique ID of the parent VPC.
+func (o GetNatgatewayVpcSubnetOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// The label of the parent VPC.
+func (o GetNatgatewayVpcSubnetOutput) VpcLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewayVpcSubnet) string { return v.VpcLabel }).(pulumi.StringOutput)
+}
+
+type GetNatgatewaysFilter struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name string `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values []string `pulumi:"values"`
+}
+
+// GetNatgatewaysFilterInput is an input type that accepts GetNatgatewaysFilterArgs and GetNatgatewaysFilterOutput values.
+// You can construct a concrete instance of `GetNatgatewaysFilterInput` via:
+//
+//	GetNatgatewaysFilterArgs{...}
+type GetNatgatewaysFilterInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysFilterOutput() GetNatgatewaysFilterOutput
+	ToGetNatgatewaysFilterOutputWithContext(context.Context) GetNatgatewaysFilterOutput
+}
+
+type GetNatgatewaysFilterArgs struct {
+	// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A list of values for the filter to allow. These values should all be in string form.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNatgatewaysFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewaysFilterArgs) ToGetNatgatewaysFilterOutput() GetNatgatewaysFilterOutput {
+	return i.ToGetNatgatewaysFilterOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysFilterArgs) ToGetNatgatewaysFilterOutputWithContext(ctx context.Context) GetNatgatewaysFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysFilterOutput)
+}
+
+// GetNatgatewaysFilterArrayInput is an input type that accepts GetNatgatewaysFilterArray and GetNatgatewaysFilterArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewaysFilterArrayInput` via:
+//
+//	GetNatgatewaysFilterArray{ GetNatgatewaysFilterArgs{...} }
+type GetNatgatewaysFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysFilterArrayOutput() GetNatgatewaysFilterArrayOutput
+	ToGetNatgatewaysFilterArrayOutputWithContext(context.Context) GetNatgatewaysFilterArrayOutput
+}
+
+type GetNatgatewaysFilterArray []GetNatgatewaysFilterInput
+
+func (GetNatgatewaysFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysFilter)(nil)).Elem()
+}
+
+func (i GetNatgatewaysFilterArray) ToGetNatgatewaysFilterArrayOutput() GetNatgatewaysFilterArrayOutput {
+	return i.ToGetNatgatewaysFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysFilterArray) ToGetNatgatewaysFilterArrayOutputWithContext(ctx context.Context) GetNatgatewaysFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysFilterArrayOutput)
+}
+
+type GetNatgatewaysFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewaysFilterOutput) ToGetNatgatewaysFilterOutput() GetNatgatewaysFilterOutput {
+	return o
+}
+
+func (o GetNatgatewaysFilterOutput) ToGetNatgatewaysFilterOutputWithContext(ctx context.Context) GetNatgatewaysFilterOutput {
+	return o
+}
+
+// The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+func (o GetNatgatewaysFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNatgatewaysFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+func (o GetNatgatewaysFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A list of values for the filter to allow. These values should all be in string form.
+func (o GetNatgatewaysFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNatgatewaysFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNatgatewaysFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysFilter)(nil)).Elem()
+}
+
+func (o GetNatgatewaysFilterArrayOutput) ToGetNatgatewaysFilterArrayOutput() GetNatgatewaysFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysFilterArrayOutput) ToGetNatgatewaysFilterArrayOutputWithContext(ctx context.Context) GetNatgatewaysFilterArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysFilterArrayOutput) Index(i pulumi.IntInput) GetNatgatewaysFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewaysFilter {
+		return vs[0].([]GetNatgatewaysFilter)[vs[1].(int)]
+	}).(GetNatgatewaysFilterOutput)
+}
+
+type GetNatgatewaysNatgateway struct {
+	// The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance.
+	AddressAutoscaleMax int `pulumi:"addressAutoscaleMax"`
+	// The public IP addresses assigned to this NAT Gateway.
+	Addresses []GetNatgatewaysNatgatewayAddress `pulumi:"addresses"`
+	// The date and time when the NAT Gateway was created.
+	Created string `pulumi:"created"`
+	// The default number of ports per interface for the NAT Gateway.
+	DefaultPortsPerInterface int `pulumi:"defaultPortsPerInterface"`
+	// The unique ID of the NAT Gateway.
+	Id int `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label string `pulumi:"label"`
+	// The number of portsets currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports.
+	PortsetAssignments int `pulumi:"portsetAssignments"`
+	// The total number of portsets available to allocate across all current and potential autoscaled public IP addresses assigned to this NAT Gateway, excluding system-reserved ports.
+	PortsetCapacity int `pulumi:"portsetCapacity"`
+	// The region where the NAT Gateway is located.
+	Region string `pulumi:"region"`
+	// The date and time when the NAT Gateway was last updated.
+	Updated string `pulumi:"updated"`
+	// Information about the VPC subnet attached to this NAT Gateway, if there is one attached.
+	VpcSubnet GetNatgatewaysNatgatewayVpcSubnet `pulumi:"vpcSubnet"`
+}
+
+// GetNatgatewaysNatgatewayInput is an input type that accepts GetNatgatewaysNatgatewayArgs and GetNatgatewaysNatgatewayOutput values.
+// You can construct a concrete instance of `GetNatgatewaysNatgatewayInput` via:
+//
+//	GetNatgatewaysNatgatewayArgs{...}
+type GetNatgatewaysNatgatewayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysNatgatewayOutput() GetNatgatewaysNatgatewayOutput
+	ToGetNatgatewaysNatgatewayOutputWithContext(context.Context) GetNatgatewaysNatgatewayOutput
+}
+
+type GetNatgatewaysNatgatewayArgs struct {
+	// The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance.
+	AddressAutoscaleMax pulumi.IntInput `pulumi:"addressAutoscaleMax"`
+	// The public IP addresses assigned to this NAT Gateway.
+	Addresses GetNatgatewaysNatgatewayAddressArrayInput `pulumi:"addresses"`
+	// The date and time when the NAT Gateway was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// The default number of ports per interface for the NAT Gateway.
+	DefaultPortsPerInterface pulumi.IntInput `pulumi:"defaultPortsPerInterface"`
+	// The unique ID of the NAT Gateway.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The number of portsets currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports.
+	PortsetAssignments pulumi.IntInput `pulumi:"portsetAssignments"`
+	// The total number of portsets available to allocate across all current and potential autoscaled public IP addresses assigned to this NAT Gateway, excluding system-reserved ports.
+	PortsetCapacity pulumi.IntInput `pulumi:"portsetCapacity"`
+	// The region where the NAT Gateway is located.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The date and time when the NAT Gateway was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// Information about the VPC subnet attached to this NAT Gateway, if there is one attached.
+	VpcSubnet GetNatgatewaysNatgatewayVpcSubnetInput `pulumi:"vpcSubnet"`
+}
+
+func (GetNatgatewaysNatgatewayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgateway)(nil)).Elem()
+}
+
+func (i GetNatgatewaysNatgatewayArgs) ToGetNatgatewaysNatgatewayOutput() GetNatgatewaysNatgatewayOutput {
+	return i.ToGetNatgatewaysNatgatewayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysNatgatewayArgs) ToGetNatgatewaysNatgatewayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysNatgatewayOutput)
+}
+
+// GetNatgatewaysNatgatewayArrayInput is an input type that accepts GetNatgatewaysNatgatewayArray and GetNatgatewaysNatgatewayArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewaysNatgatewayArrayInput` via:
+//
+//	GetNatgatewaysNatgatewayArray{ GetNatgatewaysNatgatewayArgs{...} }
+type GetNatgatewaysNatgatewayArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysNatgatewayArrayOutput() GetNatgatewaysNatgatewayArrayOutput
+	ToGetNatgatewaysNatgatewayArrayOutputWithContext(context.Context) GetNatgatewaysNatgatewayArrayOutput
+}
+
+type GetNatgatewaysNatgatewayArray []GetNatgatewaysNatgatewayInput
+
+func (GetNatgatewaysNatgatewayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysNatgateway)(nil)).Elem()
+}
+
+func (i GetNatgatewaysNatgatewayArray) ToGetNatgatewaysNatgatewayArrayOutput() GetNatgatewaysNatgatewayArrayOutput {
+	return i.ToGetNatgatewaysNatgatewayArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysNatgatewayArray) ToGetNatgatewaysNatgatewayArrayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysNatgatewayArrayOutput)
+}
+
+type GetNatgatewaysNatgatewayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysNatgatewayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgateway)(nil)).Elem()
+}
+
+func (o GetNatgatewaysNatgatewayOutput) ToGetNatgatewaysNatgatewayOutput() GetNatgatewaysNatgatewayOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayOutput) ToGetNatgatewaysNatgatewayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayOutput {
+	return o
+}
+
+// The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance.
+func (o GetNatgatewaysNatgatewayOutput) AddressAutoscaleMax() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) int { return v.AddressAutoscaleMax }).(pulumi.IntOutput)
+}
+
+// The public IP addresses assigned to this NAT Gateway.
+func (o GetNatgatewaysNatgatewayOutput) Addresses() GetNatgatewaysNatgatewayAddressArrayOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) []GetNatgatewaysNatgatewayAddress { return v.Addresses }).(GetNatgatewaysNatgatewayAddressArrayOutput)
+}
+
+// The date and time when the NAT Gateway was created.
+func (o GetNatgatewaysNatgatewayOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// The default number of ports per interface for the NAT Gateway.
+func (o GetNatgatewaysNatgatewayOutput) DefaultPortsPerInterface() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) int { return v.DefaultPortsPerInterface }).(pulumi.IntOutput)
+}
+
+// The unique ID of the NAT Gateway.
+func (o GetNatgatewaysNatgatewayOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the NAT Gateway.
+func (o GetNatgatewaysNatgatewayOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The number of portsets currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports.
+func (o GetNatgatewaysNatgatewayOutput) PortsetAssignments() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) int { return v.PortsetAssignments }).(pulumi.IntOutput)
+}
+
+// The total number of portsets available to allocate across all current and potential autoscaled public IP addresses assigned to this NAT Gateway, excluding system-reserved ports.
+func (o GetNatgatewaysNatgatewayOutput) PortsetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) int { return v.PortsetCapacity }).(pulumi.IntOutput)
+}
+
+// The region where the NAT Gateway is located.
+func (o GetNatgatewaysNatgatewayOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The date and time when the NAT Gateway was last updated.
+func (o GetNatgatewaysNatgatewayOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// Information about the VPC subnet attached to this NAT Gateway, if there is one attached.
+func (o GetNatgatewaysNatgatewayOutput) VpcSubnet() GetNatgatewaysNatgatewayVpcSubnetOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgateway) GetNatgatewaysNatgatewayVpcSubnet { return v.VpcSubnet }).(GetNatgatewaysNatgatewayVpcSubnetOutput)
+}
+
+type GetNatgatewaysNatgatewayArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysNatgatewayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysNatgateway)(nil)).Elem()
+}
+
+func (o GetNatgatewaysNatgatewayArrayOutput) ToGetNatgatewaysNatgatewayArrayOutput() GetNatgatewaysNatgatewayArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayArrayOutput) ToGetNatgatewaysNatgatewayArrayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayArrayOutput) Index(i pulumi.IntInput) GetNatgatewaysNatgatewayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewaysNatgateway {
+		return vs[0].([]GetNatgatewaysNatgateway)[vs[1].(int)]
+	}).(GetNatgatewaysNatgatewayOutput)
+}
+
+type GetNatgatewaysNatgatewayAddress struct {
+	// The public IP address assigned to this NAT Gateway.
+	Address string `pulumi:"address"`
+}
+
+// GetNatgatewaysNatgatewayAddressInput is an input type that accepts GetNatgatewaysNatgatewayAddressArgs and GetNatgatewaysNatgatewayAddressOutput values.
+// You can construct a concrete instance of `GetNatgatewaysNatgatewayAddressInput` via:
+//
+//	GetNatgatewaysNatgatewayAddressArgs{...}
+type GetNatgatewaysNatgatewayAddressInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysNatgatewayAddressOutput() GetNatgatewaysNatgatewayAddressOutput
+	ToGetNatgatewaysNatgatewayAddressOutputWithContext(context.Context) GetNatgatewaysNatgatewayAddressOutput
+}
+
+type GetNatgatewaysNatgatewayAddressArgs struct {
+	// The public IP address assigned to this NAT Gateway.
+	Address pulumi.StringInput `pulumi:"address"`
+}
+
+func (GetNatgatewaysNatgatewayAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgatewayAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewaysNatgatewayAddressArgs) ToGetNatgatewaysNatgatewayAddressOutput() GetNatgatewaysNatgatewayAddressOutput {
+	return i.ToGetNatgatewaysNatgatewayAddressOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysNatgatewayAddressArgs) ToGetNatgatewaysNatgatewayAddressOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysNatgatewayAddressOutput)
+}
+
+// GetNatgatewaysNatgatewayAddressArrayInput is an input type that accepts GetNatgatewaysNatgatewayAddressArray and GetNatgatewaysNatgatewayAddressArrayOutput values.
+// You can construct a concrete instance of `GetNatgatewaysNatgatewayAddressArrayInput` via:
+//
+//	GetNatgatewaysNatgatewayAddressArray{ GetNatgatewaysNatgatewayAddressArgs{...} }
+type GetNatgatewaysNatgatewayAddressArrayInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysNatgatewayAddressArrayOutput() GetNatgatewaysNatgatewayAddressArrayOutput
+	ToGetNatgatewaysNatgatewayAddressArrayOutputWithContext(context.Context) GetNatgatewaysNatgatewayAddressArrayOutput
+}
+
+type GetNatgatewaysNatgatewayAddressArray []GetNatgatewaysNatgatewayAddressInput
+
+func (GetNatgatewaysNatgatewayAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysNatgatewayAddress)(nil)).Elem()
+}
+
+func (i GetNatgatewaysNatgatewayAddressArray) ToGetNatgatewaysNatgatewayAddressArrayOutput() GetNatgatewaysNatgatewayAddressArrayOutput {
+	return i.ToGetNatgatewaysNatgatewayAddressArrayOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysNatgatewayAddressArray) ToGetNatgatewaysNatgatewayAddressArrayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysNatgatewayAddressArrayOutput)
+}
+
+type GetNatgatewaysNatgatewayAddressOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysNatgatewayAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgatewayAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewaysNatgatewayAddressOutput) ToGetNatgatewaysNatgatewayAddressOutput() GetNatgatewaysNatgatewayAddressOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayAddressOutput) ToGetNatgatewaysNatgatewayAddressOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayAddressOutput {
+	return o
+}
+
+// The public IP address assigned to this NAT Gateway.
+func (o GetNatgatewaysNatgatewayAddressOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayAddress) string { return v.Address }).(pulumi.StringOutput)
+}
+
+type GetNatgatewaysNatgatewayAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysNatgatewayAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNatgatewaysNatgatewayAddress)(nil)).Elem()
+}
+
+func (o GetNatgatewaysNatgatewayAddressArrayOutput) ToGetNatgatewaysNatgatewayAddressArrayOutput() GetNatgatewaysNatgatewayAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayAddressArrayOutput) ToGetNatgatewaysNatgatewayAddressArrayOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayAddressArrayOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayAddressArrayOutput) Index(i pulumi.IntInput) GetNatgatewaysNatgatewayAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNatgatewaysNatgatewayAddress {
+		return vs[0].([]GetNatgatewaysNatgatewayAddress)[vs[1].(int)]
+	}).(GetNatgatewaysNatgatewayAddressOutput)
+}
+
+type GetNatgatewaysNatgatewayVpcSubnet struct {
+	// The unique ID of the NAT Gateway.
+	Id string `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label string `pulumi:"label"`
+	// The type of the attached resource. Always vpc_subnet.
+	Type string `pulumi:"type"`
+	// The API URL of the attached VPC subnet.
+	Url string `pulumi:"url"`
+	// The unique ID of the parent VPC.
+	VpcId string `pulumi:"vpcId"`
+	// The label of the parent VPC.
+	VpcLabel string `pulumi:"vpcLabel"`
+}
+
+// GetNatgatewaysNatgatewayVpcSubnetInput is an input type that accepts GetNatgatewaysNatgatewayVpcSubnetArgs and GetNatgatewaysNatgatewayVpcSubnetOutput values.
+// You can construct a concrete instance of `GetNatgatewaysNatgatewayVpcSubnetInput` via:
+//
+//	GetNatgatewaysNatgatewayVpcSubnetArgs{...}
+type GetNatgatewaysNatgatewayVpcSubnetInput interface {
+	pulumi.Input
+
+	ToGetNatgatewaysNatgatewayVpcSubnetOutput() GetNatgatewaysNatgatewayVpcSubnetOutput
+	ToGetNatgatewaysNatgatewayVpcSubnetOutputWithContext(context.Context) GetNatgatewaysNatgatewayVpcSubnetOutput
+}
+
+type GetNatgatewaysNatgatewayVpcSubnetArgs struct {
+	// The unique ID of the NAT Gateway.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The label of the NAT Gateway.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The type of the attached resource. Always vpc_subnet.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The API URL of the attached VPC subnet.
+	Url pulumi.StringInput `pulumi:"url"`
+	// The unique ID of the parent VPC.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// The label of the parent VPC.
+	VpcLabel pulumi.StringInput `pulumi:"vpcLabel"`
+}
+
+func (GetNatgatewaysNatgatewayVpcSubnetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgatewayVpcSubnet)(nil)).Elem()
+}
+
+func (i GetNatgatewaysNatgatewayVpcSubnetArgs) ToGetNatgatewaysNatgatewayVpcSubnetOutput() GetNatgatewaysNatgatewayVpcSubnetOutput {
+	return i.ToGetNatgatewaysNatgatewayVpcSubnetOutputWithContext(context.Background())
+}
+
+func (i GetNatgatewaysNatgatewayVpcSubnetArgs) ToGetNatgatewaysNatgatewayVpcSubnetOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayVpcSubnetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNatgatewaysNatgatewayVpcSubnetOutput)
+}
+
+type GetNatgatewaysNatgatewayVpcSubnetOutput struct{ *pulumi.OutputState }
+
+func (GetNatgatewaysNatgatewayVpcSubnetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNatgatewaysNatgatewayVpcSubnet)(nil)).Elem()
+}
+
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) ToGetNatgatewaysNatgatewayVpcSubnetOutput() GetNatgatewaysNatgatewayVpcSubnetOutput {
+	return o
+}
+
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) ToGetNatgatewaysNatgatewayVpcSubnetOutputWithContext(ctx context.Context) GetNatgatewaysNatgatewayVpcSubnetOutput {
+	return o
+}
+
+// The unique ID of the NAT Gateway.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The label of the NAT Gateway.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The type of the attached resource. Always vpc_subnet.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// The API URL of the attached VPC subnet.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// The unique ID of the parent VPC.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// The label of the parent VPC.
+func (o GetNatgatewaysNatgatewayVpcSubnetOutput) VpcLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNatgatewaysNatgatewayVpcSubnet) string { return v.VpcLabel }).(pulumi.StringOutput)
+}
+
 type GetNbTypesFilter struct {
 	// The type of comparison to use for this filter.
 	MatchBy *string `pulumi:"matchBy"`
@@ -1919,9 +8602,9 @@ type GetNetworkTransferPricesType struct {
 	Id string `pulumi:"id"`
 	// The Network Transfer Price label is for display purposes only.
 	Label string `pulumi:"label"`
-	// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price[0].hourly`).
 	Prices []GetNetworkTransferPricesTypePrice `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices.0.id`).
+	// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices[0].id`).
 	RegionPrices []GetNetworkTransferPricesTypeRegionPrice `pulumi:"regionPrices"`
 	// The monthly outbound transfer amount, in MB.
 	Transfer int `pulumi:"transfer"`
@@ -1943,9 +8626,9 @@ type GetNetworkTransferPricesTypeArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Network Transfer Price label is for display purposes only.
 	Label pulumi.StringInput `pulumi:"label"`
-	// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price[0].hourly`).
 	Prices GetNetworkTransferPricesTypePriceArrayInput `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices.0.id`).
+	// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices[0].id`).
 	RegionPrices GetNetworkTransferPricesTypeRegionPriceArrayInput `pulumi:"regionPrices"`
 	// The monthly outbound transfer amount, in MB.
 	Transfer pulumi.IntInput `pulumi:"transfer"`
@@ -2012,12 +8695,12 @@ func (o GetNetworkTransferPricesTypeOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkTransferPricesType) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price.0.hourly`).
+// (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price[0].hourly`).
 func (o GetNetworkTransferPricesTypeOutput) Prices() GetNetworkTransferPricesTypePriceArrayOutput {
 	return o.ApplyT(func(v GetNetworkTransferPricesType) []GetNetworkTransferPricesTypePrice { return v.Prices }).(GetNetworkTransferPricesTypePriceArrayOutput)
 }
 
-// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices.0.id`).
+// (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices[0].id`).
 func (o GetNetworkTransferPricesTypeOutput) RegionPrices() GetNetworkTransferPricesTypeRegionPriceArrayOutput {
 	return o.ApplyT(func(v GetNetworkTransferPricesType) []GetNetworkTransferPricesTypeRegionPrice { return v.RegionPrices }).(GetNetworkTransferPricesTypeRegionPriceArrayOutput)
 }
@@ -2048,9 +8731,7 @@ func (o GetNetworkTransferPricesTypeArrayOutput) Index(i pulumi.IntInput) GetNet
 }
 
 type GetNetworkTransferPricesTypePrice struct {
-	// Cost (in US dollars) per hour.
-	Hourly float64 `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  float64 `pulumi:"hourly"`
 	Monthly float64 `pulumi:"monthly"`
 }
 
@@ -2066,9 +8747,7 @@ type GetNetworkTransferPricesTypePriceInput interface {
 }
 
 type GetNetworkTransferPricesTypePriceArgs struct {
-	// Cost (in US dollars) per hour.
-	Hourly pulumi.Float64Input `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  pulumi.Float64Input `pulumi:"hourly"`
 	Monthly pulumi.Float64Input `pulumi:"monthly"`
 }
 
@@ -2123,12 +8802,10 @@ func (o GetNetworkTransferPricesTypePriceOutput) ToGetNetworkTransferPricesTypeP
 	return o
 }
 
-// Cost (in US dollars) per hour.
 func (o GetNetworkTransferPricesTypePriceOutput) Hourly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetNetworkTransferPricesTypePrice) float64 { return v.Hourly }).(pulumi.Float64Output)
 }
 
-// Cost (in US dollars) per month.
 func (o GetNetworkTransferPricesTypePriceOutput) Monthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetNetworkTransferPricesTypePrice) float64 { return v.Monthly }).(pulumi.Float64Output)
 }
@@ -2887,6 +9564,2545 @@ func (o GetNetworkingIpsIpAddressVpcNat11Output) SubnetId() pulumi.IntOutput {
 // The `id` of the VPC configured for this Interface.
 func (o GetNetworkingIpsIpAddressVpcNat11Output) VpcId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkingIpsIpAddressVpcNat11) int { return v.VpcId }).(pulumi.IntOutput)
+}
+
+type GetNfsFilesystemAccessPolicyLinodeAcl struct {
+	// The ID of the Linode.
+	Id int `pulumi:"id"`
+	// The resolved IPv6 address of the Linode.
+	Ipv6 string `pulumi:"ipv6"`
+	// The label of the Linode.
+	Label string `pulumi:"label"`
+	// The relative URL of the Linode.
+	Url string `pulumi:"url"`
+}
+
+// GetNfsFilesystemAccessPolicyLinodeAclInput is an input type that accepts GetNfsFilesystemAccessPolicyLinodeAclArgs and GetNfsFilesystemAccessPolicyLinodeAclOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemAccessPolicyLinodeAclInput` via:
+//
+//	GetNfsFilesystemAccessPolicyLinodeAclArgs{...}
+type GetNfsFilesystemAccessPolicyLinodeAclInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemAccessPolicyLinodeAclOutput() GetNfsFilesystemAccessPolicyLinodeAclOutput
+	ToGetNfsFilesystemAccessPolicyLinodeAclOutputWithContext(context.Context) GetNfsFilesystemAccessPolicyLinodeAclOutput
+}
+
+type GetNfsFilesystemAccessPolicyLinodeAclArgs struct {
+	// The ID of the Linode.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The resolved IPv6 address of the Linode.
+	Ipv6 pulumi.StringInput `pulumi:"ipv6"`
+	// The label of the Linode.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The relative URL of the Linode.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetNfsFilesystemAccessPolicyLinodeAclArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemAccessPolicyLinodeAcl)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemAccessPolicyLinodeAclArgs) ToGetNfsFilesystemAccessPolicyLinodeAclOutput() GetNfsFilesystemAccessPolicyLinodeAclOutput {
+	return i.ToGetNfsFilesystemAccessPolicyLinodeAclOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemAccessPolicyLinodeAclArgs) ToGetNfsFilesystemAccessPolicyLinodeAclOutputWithContext(ctx context.Context) GetNfsFilesystemAccessPolicyLinodeAclOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemAccessPolicyLinodeAclOutput)
+}
+
+// GetNfsFilesystemAccessPolicyLinodeAclArrayInput is an input type that accepts GetNfsFilesystemAccessPolicyLinodeAclArray and GetNfsFilesystemAccessPolicyLinodeAclArrayOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemAccessPolicyLinodeAclArrayInput` via:
+//
+//	GetNfsFilesystemAccessPolicyLinodeAclArray{ GetNfsFilesystemAccessPolicyLinodeAclArgs{...} }
+type GetNfsFilesystemAccessPolicyLinodeAclArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutput() GetNfsFilesystemAccessPolicyLinodeAclArrayOutput
+	ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutputWithContext(context.Context) GetNfsFilesystemAccessPolicyLinodeAclArrayOutput
+}
+
+type GetNfsFilesystemAccessPolicyLinodeAclArray []GetNfsFilesystemAccessPolicyLinodeAclInput
+
+func (GetNfsFilesystemAccessPolicyLinodeAclArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemAccessPolicyLinodeAcl)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemAccessPolicyLinodeAclArray) ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutput() GetNfsFilesystemAccessPolicyLinodeAclArrayOutput {
+	return i.ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemAccessPolicyLinodeAclArray) ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutputWithContext(ctx context.Context) GetNfsFilesystemAccessPolicyLinodeAclArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemAccessPolicyLinodeAclArrayOutput)
+}
+
+type GetNfsFilesystemAccessPolicyLinodeAclOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemAccessPolicyLinodeAclOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemAccessPolicyLinodeAcl)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) ToGetNfsFilesystemAccessPolicyLinodeAclOutput() GetNfsFilesystemAccessPolicyLinodeAclOutput {
+	return o
+}
+
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) ToGetNfsFilesystemAccessPolicyLinodeAclOutputWithContext(ctx context.Context) GetNfsFilesystemAccessPolicyLinodeAclOutput {
+	return o
+}
+
+// The ID of the Linode.
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemAccessPolicyLinodeAcl) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The resolved IPv6 address of the Linode.
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) Ipv6() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemAccessPolicyLinodeAcl) string { return v.Ipv6 }).(pulumi.StringOutput)
+}
+
+// The label of the Linode.
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemAccessPolicyLinodeAcl) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The relative URL of the Linode.
+func (o GetNfsFilesystemAccessPolicyLinodeAclOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemAccessPolicyLinodeAcl) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetNfsFilesystemAccessPolicyLinodeAclArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemAccessPolicyLinodeAclArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemAccessPolicyLinodeAcl)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemAccessPolicyLinodeAclArrayOutput) ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutput() GetNfsFilesystemAccessPolicyLinodeAclArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemAccessPolicyLinodeAclArrayOutput) ToGetNfsFilesystemAccessPolicyLinodeAclArrayOutputWithContext(ctx context.Context) GetNfsFilesystemAccessPolicyLinodeAclArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemAccessPolicyLinodeAclArrayOutput) Index(i pulumi.IntInput) GetNfsFilesystemAccessPolicyLinodeAclOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsFilesystemAccessPolicyLinodeAcl {
+		return vs[0].([]GetNfsFilesystemAccessPolicyLinodeAcl)[vs[1].(int)]
+	}).(GetNfsFilesystemAccessPolicyLinodeAclOutput)
+}
+
+type GetNfsFilesystemStats struct {
+	// When these statistics were collected.
+	CollectedAt string `pulumi:"collectedAt"`
+	// Capacity currently in use, in bytes.
+	UsedCapacityBytes int `pulumi:"usedCapacityBytes"`
+	// Number of files and directories currently in use.
+	UsedFileCount int `pulumi:"usedFileCount"`
+}
+
+// GetNfsFilesystemStatsInput is an input type that accepts GetNfsFilesystemStatsArgs and GetNfsFilesystemStatsOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemStatsInput` via:
+//
+//	GetNfsFilesystemStatsArgs{...}
+type GetNfsFilesystemStatsInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemStatsOutput() GetNfsFilesystemStatsOutput
+	ToGetNfsFilesystemStatsOutputWithContext(context.Context) GetNfsFilesystemStatsOutput
+}
+
+type GetNfsFilesystemStatsArgs struct {
+	// When these statistics were collected.
+	CollectedAt pulumi.StringInput `pulumi:"collectedAt"`
+	// Capacity currently in use, in bytes.
+	UsedCapacityBytes pulumi.IntInput `pulumi:"usedCapacityBytes"`
+	// Number of files and directories currently in use.
+	UsedFileCount pulumi.IntInput `pulumi:"usedFileCount"`
+}
+
+func (GetNfsFilesystemStatsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemStats)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemStatsArgs) ToGetNfsFilesystemStatsOutput() GetNfsFilesystemStatsOutput {
+	return i.ToGetNfsFilesystemStatsOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemStatsArgs) ToGetNfsFilesystemStatsOutputWithContext(ctx context.Context) GetNfsFilesystemStatsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemStatsOutput)
+}
+
+type GetNfsFilesystemStatsOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemStatsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemStats)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemStatsOutput) ToGetNfsFilesystemStatsOutput() GetNfsFilesystemStatsOutput {
+	return o
+}
+
+func (o GetNfsFilesystemStatsOutput) ToGetNfsFilesystemStatsOutputWithContext(ctx context.Context) GetNfsFilesystemStatsOutput {
+	return o
+}
+
+// When these statistics were collected.
+func (o GetNfsFilesystemStatsOutput) CollectedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemStats) string { return v.CollectedAt }).(pulumi.StringOutput)
+}
+
+// Capacity currently in use, in bytes.
+func (o GetNfsFilesystemStatsOutput) UsedCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemStats) int { return v.UsedCapacityBytes }).(pulumi.IntOutput)
+}
+
+// Number of files and directories currently in use.
+func (o GetNfsFilesystemStatsOutput) UsedFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemStats) int { return v.UsedFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsFilesystemsFilter struct {
+	// The type of comparison to use for this filter.
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name string `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values []string `pulumi:"values"`
+}
+
+// GetNfsFilesystemsFilterInput is an input type that accepts GetNfsFilesystemsFilterArgs and GetNfsFilesystemsFilterOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemsFilterInput` via:
+//
+//	GetNfsFilesystemsFilterArgs{...}
+type GetNfsFilesystemsFilterInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemsFilterOutput() GetNfsFilesystemsFilterOutput
+	ToGetNfsFilesystemsFilterOutputWithContext(context.Context) GetNfsFilesystemsFilterOutput
+}
+
+type GetNfsFilesystemsFilterArgs struct {
+	// The type of comparison to use for this filter.
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNfsFilesystemsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsFilter)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemsFilterArgs) ToGetNfsFilesystemsFilterOutput() GetNfsFilesystemsFilterOutput {
+	return i.ToGetNfsFilesystemsFilterOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemsFilterArgs) ToGetNfsFilesystemsFilterOutputWithContext(ctx context.Context) GetNfsFilesystemsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemsFilterOutput)
+}
+
+// GetNfsFilesystemsFilterArrayInput is an input type that accepts GetNfsFilesystemsFilterArray and GetNfsFilesystemsFilterArrayOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemsFilterArrayInput` via:
+//
+//	GetNfsFilesystemsFilterArray{ GetNfsFilesystemsFilterArgs{...} }
+type GetNfsFilesystemsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemsFilterArrayOutput() GetNfsFilesystemsFilterArrayOutput
+	ToGetNfsFilesystemsFilterArrayOutputWithContext(context.Context) GetNfsFilesystemsFilterArrayOutput
+}
+
+type GetNfsFilesystemsFilterArray []GetNfsFilesystemsFilterInput
+
+func (GetNfsFilesystemsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemsFilter)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemsFilterArray) ToGetNfsFilesystemsFilterArrayOutput() GetNfsFilesystemsFilterArrayOutput {
+	return i.ToGetNfsFilesystemsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemsFilterArray) ToGetNfsFilesystemsFilterArrayOutputWithContext(ctx context.Context) GetNfsFilesystemsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemsFilterArrayOutput)
+}
+
+type GetNfsFilesystemsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsFilter)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemsFilterOutput) ToGetNfsFilesystemsFilterOutput() GetNfsFilesystemsFilterOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsFilterOutput) ToGetNfsFilesystemsFilterOutputWithContext(ctx context.Context) GetNfsFilesystemsFilterOutput {
+	return o
+}
+
+// The type of comparison to use for this filter.
+func (o GetNfsFilesystemsFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the attribute to filter on.
+func (o GetNfsFilesystemsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The value(s) to be used in the filter.
+func (o GetNfsFilesystemsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNfsFilesystemsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemsFilter)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemsFilterArrayOutput) ToGetNfsFilesystemsFilterArrayOutput() GetNfsFilesystemsFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsFilterArrayOutput) ToGetNfsFilesystemsFilterArrayOutputWithContext(ctx context.Context) GetNfsFilesystemsFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsFilterArrayOutput) Index(i pulumi.IntInput) GetNfsFilesystemsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsFilesystemsFilter {
+		return vs[0].([]GetNfsFilesystemsFilter)[vs[1].(int)]
+	}).(GetNfsFilesystemsFilterOutput)
+}
+
+type GetNfsFilesystemsNfsFilesystem struct {
+	// When this filesystem was created.
+	Created string `pulumi:"created"`
+	// The unique numeric ID of the NFS Filesystem.
+	Id string `pulumi:"id"`
+	// The customer-provided label of the NFS Filesystem.
+	Label string `pulumi:"label"`
+	// The ID of the LDAP Config associated with this filesystem's parent NFS Space, if any.
+	LdapConfigId string `pulumi:"ldapConfigId"`
+	// The provisioned capacity of the filesystem, in bytes.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files and directories allowed in the filesystem. Null if unlimited.
+	MaxFileCount int `pulumi:"maxFileCount"`
+	// The full NFS mount string using the DNS-resolvable FQDN.
+	MountTargetFqdn string `pulumi:"mountTargetFqdn"`
+	// A list of NFS mount strings using NFS endpoint IPv6 addresses.
+	MountTargetIps []string `pulumi:"mountTargetIps"`
+	// The NFS protocol versions supported by this filesystem.
+	ProtocolVersions []string `pulumi:"protocolVersions"`
+	// The region where this filesystem is provisioned.
+	Region string `pulumi:"region"`
+	// The total unique snapshot capacity in bytes for this filesystem.
+	SnapshotUsageBytes int `pulumi:"snapshotUsageBytes"`
+	// The source snapshot ID if this filesystem was created via snapshot clone.
+	SourceSnapshotId int `pulumi:"sourceSnapshotId"`
+	// The ID of the NFS Space to list filesystems for.
+	//
+	// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+	//
+	// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Filesystems that meet certain requirements.
+	SpaceId int `pulumi:"spaceId"`
+	// Live usage statistics for this filesystem.
+	Stats GetNfsFilesystemsNfsFilesystemStats `pulumi:"stats"`
+	// The current lifecycle status of the filesystem.
+	Status string `pulumi:"status"`
+	// A set of customer-defined metadata tags.
+	Tags []string `pulumi:"tags"`
+	// When this filesystem was last updated.
+	Updated string `pulumi:"updated"`
+}
+
+// GetNfsFilesystemsNfsFilesystemInput is an input type that accepts GetNfsFilesystemsNfsFilesystemArgs and GetNfsFilesystemsNfsFilesystemOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemsNfsFilesystemInput` via:
+//
+//	GetNfsFilesystemsNfsFilesystemArgs{...}
+type GetNfsFilesystemsNfsFilesystemInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemsNfsFilesystemOutput() GetNfsFilesystemsNfsFilesystemOutput
+	ToGetNfsFilesystemsNfsFilesystemOutputWithContext(context.Context) GetNfsFilesystemsNfsFilesystemOutput
+}
+
+type GetNfsFilesystemsNfsFilesystemArgs struct {
+	// When this filesystem was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// The unique numeric ID of the NFS Filesystem.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The customer-provided label of the NFS Filesystem.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The ID of the LDAP Config associated with this filesystem's parent NFS Space, if any.
+	LdapConfigId pulumi.StringInput `pulumi:"ldapConfigId"`
+	// The provisioned capacity of the filesystem, in bytes.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files and directories allowed in the filesystem. Null if unlimited.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+	// The full NFS mount string using the DNS-resolvable FQDN.
+	MountTargetFqdn pulumi.StringInput `pulumi:"mountTargetFqdn"`
+	// A list of NFS mount strings using NFS endpoint IPv6 addresses.
+	MountTargetIps pulumi.StringArrayInput `pulumi:"mountTargetIps"`
+	// The NFS protocol versions supported by this filesystem.
+	ProtocolVersions pulumi.StringArrayInput `pulumi:"protocolVersions"`
+	// The region where this filesystem is provisioned.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The total unique snapshot capacity in bytes for this filesystem.
+	SnapshotUsageBytes pulumi.IntInput `pulumi:"snapshotUsageBytes"`
+	// The source snapshot ID if this filesystem was created via snapshot clone.
+	SourceSnapshotId pulumi.IntInput `pulumi:"sourceSnapshotId"`
+	// The ID of the NFS Space to list filesystems for.
+	//
+	// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+	//
+	// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Filesystems that meet certain requirements.
+	SpaceId pulumi.IntInput `pulumi:"spaceId"`
+	// Live usage statistics for this filesystem.
+	Stats GetNfsFilesystemsNfsFilesystemStatsInput `pulumi:"stats"`
+	// The current lifecycle status of the filesystem.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A set of customer-defined metadata tags.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// When this filesystem was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+}
+
+func (GetNfsFilesystemsNfsFilesystemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsNfsFilesystem)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemsNfsFilesystemArgs) ToGetNfsFilesystemsNfsFilesystemOutput() GetNfsFilesystemsNfsFilesystemOutput {
+	return i.ToGetNfsFilesystemsNfsFilesystemOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemsNfsFilesystemArgs) ToGetNfsFilesystemsNfsFilesystemOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemsNfsFilesystemOutput)
+}
+
+// GetNfsFilesystemsNfsFilesystemArrayInput is an input type that accepts GetNfsFilesystemsNfsFilesystemArray and GetNfsFilesystemsNfsFilesystemArrayOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemsNfsFilesystemArrayInput` via:
+//
+//	GetNfsFilesystemsNfsFilesystemArray{ GetNfsFilesystemsNfsFilesystemArgs{...} }
+type GetNfsFilesystemsNfsFilesystemArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemsNfsFilesystemArrayOutput() GetNfsFilesystemsNfsFilesystemArrayOutput
+	ToGetNfsFilesystemsNfsFilesystemArrayOutputWithContext(context.Context) GetNfsFilesystemsNfsFilesystemArrayOutput
+}
+
+type GetNfsFilesystemsNfsFilesystemArray []GetNfsFilesystemsNfsFilesystemInput
+
+func (GetNfsFilesystemsNfsFilesystemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemsNfsFilesystem)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemsNfsFilesystemArray) ToGetNfsFilesystemsNfsFilesystemArrayOutput() GetNfsFilesystemsNfsFilesystemArrayOutput {
+	return i.ToGetNfsFilesystemsNfsFilesystemArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemsNfsFilesystemArray) ToGetNfsFilesystemsNfsFilesystemArrayOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemsNfsFilesystemArrayOutput)
+}
+
+type GetNfsFilesystemsNfsFilesystemOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemsNfsFilesystemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsNfsFilesystem)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemsNfsFilesystemOutput) ToGetNfsFilesystemsNfsFilesystemOutput() GetNfsFilesystemsNfsFilesystemOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsNfsFilesystemOutput) ToGetNfsFilesystemsNfsFilesystemOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemOutput {
+	return o
+}
+
+// When this filesystem was created.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// The unique numeric ID of the NFS Filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The customer-provided label of the NFS Filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The ID of the LDAP Config associated with this filesystem's parent NFS Space, if any.
+func (o GetNfsFilesystemsNfsFilesystemOutput) LdapConfigId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.LdapConfigId }).(pulumi.StringOutput)
+}
+
+// The provisioned capacity of the filesystem, in bytes.
+func (o GetNfsFilesystemsNfsFilesystemOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files and directories allowed in the filesystem. Null if unlimited.
+func (o GetNfsFilesystemsNfsFilesystemOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+// The full NFS mount string using the DNS-resolvable FQDN.
+func (o GetNfsFilesystemsNfsFilesystemOutput) MountTargetFqdn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.MountTargetFqdn }).(pulumi.StringOutput)
+}
+
+// A list of NFS mount strings using NFS endpoint IPv6 addresses.
+func (o GetNfsFilesystemsNfsFilesystemOutput) MountTargetIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) []string { return v.MountTargetIps }).(pulumi.StringArrayOutput)
+}
+
+// The NFS protocol versions supported by this filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) ProtocolVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) []string { return v.ProtocolVersions }).(pulumi.StringArrayOutput)
+}
+
+// The region where this filesystem is provisioned.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The total unique snapshot capacity in bytes for this filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) SnapshotUsageBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) int { return v.SnapshotUsageBytes }).(pulumi.IntOutput)
+}
+
+// The source snapshot ID if this filesystem was created via snapshot clone.
+func (o GetNfsFilesystemsNfsFilesystemOutput) SourceSnapshotId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) int { return v.SourceSnapshotId }).(pulumi.IntOutput)
+}
+
+// The ID of the NFS Space to list filesystems for.
+//
+// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+//
+// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Filesystems that meet certain requirements.
+func (o GetNfsFilesystemsNfsFilesystemOutput) SpaceId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) int { return v.SpaceId }).(pulumi.IntOutput)
+}
+
+// Live usage statistics for this filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Stats() GetNfsFilesystemsNfsFilesystemStatsOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) GetNfsFilesystemsNfsFilesystemStats { return v.Stats }).(GetNfsFilesystemsNfsFilesystemStatsOutput)
+}
+
+// The current lifecycle status of the filesystem.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A set of customer-defined metadata tags.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// When this filesystem was last updated.
+func (o GetNfsFilesystemsNfsFilesystemOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystem) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+type GetNfsFilesystemsNfsFilesystemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemsNfsFilesystemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsFilesystemsNfsFilesystem)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemsNfsFilesystemArrayOutput) ToGetNfsFilesystemsNfsFilesystemArrayOutput() GetNfsFilesystemsNfsFilesystemArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsNfsFilesystemArrayOutput) ToGetNfsFilesystemsNfsFilesystemArrayOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemArrayOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsNfsFilesystemArrayOutput) Index(i pulumi.IntInput) GetNfsFilesystemsNfsFilesystemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsFilesystemsNfsFilesystem {
+		return vs[0].([]GetNfsFilesystemsNfsFilesystem)[vs[1].(int)]
+	}).(GetNfsFilesystemsNfsFilesystemOutput)
+}
+
+type GetNfsFilesystemsNfsFilesystemStats struct {
+	// When these statistics were collected.
+	CollectedAt string `pulumi:"collectedAt"`
+	// Capacity currently in use, in bytes.
+	UsedCapacityBytes int `pulumi:"usedCapacityBytes"`
+	// Number of files and directories currently in use.
+	UsedFileCount int `pulumi:"usedFileCount"`
+}
+
+// GetNfsFilesystemsNfsFilesystemStatsInput is an input type that accepts GetNfsFilesystemsNfsFilesystemStatsArgs and GetNfsFilesystemsNfsFilesystemStatsOutput values.
+// You can construct a concrete instance of `GetNfsFilesystemsNfsFilesystemStatsInput` via:
+//
+//	GetNfsFilesystemsNfsFilesystemStatsArgs{...}
+type GetNfsFilesystemsNfsFilesystemStatsInput interface {
+	pulumi.Input
+
+	ToGetNfsFilesystemsNfsFilesystemStatsOutput() GetNfsFilesystemsNfsFilesystemStatsOutput
+	ToGetNfsFilesystemsNfsFilesystemStatsOutputWithContext(context.Context) GetNfsFilesystemsNfsFilesystemStatsOutput
+}
+
+type GetNfsFilesystemsNfsFilesystemStatsArgs struct {
+	// When these statistics were collected.
+	CollectedAt pulumi.StringInput `pulumi:"collectedAt"`
+	// Capacity currently in use, in bytes.
+	UsedCapacityBytes pulumi.IntInput `pulumi:"usedCapacityBytes"`
+	// Number of files and directories currently in use.
+	UsedFileCount pulumi.IntInput `pulumi:"usedFileCount"`
+}
+
+func (GetNfsFilesystemsNfsFilesystemStatsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsNfsFilesystemStats)(nil)).Elem()
+}
+
+func (i GetNfsFilesystemsNfsFilesystemStatsArgs) ToGetNfsFilesystemsNfsFilesystemStatsOutput() GetNfsFilesystemsNfsFilesystemStatsOutput {
+	return i.ToGetNfsFilesystemsNfsFilesystemStatsOutputWithContext(context.Background())
+}
+
+func (i GetNfsFilesystemsNfsFilesystemStatsArgs) ToGetNfsFilesystemsNfsFilesystemStatsOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemStatsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsFilesystemsNfsFilesystemStatsOutput)
+}
+
+type GetNfsFilesystemsNfsFilesystemStatsOutput struct{ *pulumi.OutputState }
+
+func (GetNfsFilesystemsNfsFilesystemStatsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsFilesystemsNfsFilesystemStats)(nil)).Elem()
+}
+
+func (o GetNfsFilesystemsNfsFilesystemStatsOutput) ToGetNfsFilesystemsNfsFilesystemStatsOutput() GetNfsFilesystemsNfsFilesystemStatsOutput {
+	return o
+}
+
+func (o GetNfsFilesystemsNfsFilesystemStatsOutput) ToGetNfsFilesystemsNfsFilesystemStatsOutputWithContext(ctx context.Context) GetNfsFilesystemsNfsFilesystemStatsOutput {
+	return o
+}
+
+// When these statistics were collected.
+func (o GetNfsFilesystemsNfsFilesystemStatsOutput) CollectedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystemStats) string { return v.CollectedAt }).(pulumi.StringOutput)
+}
+
+// Capacity currently in use, in bytes.
+func (o GetNfsFilesystemsNfsFilesystemStatsOutput) UsedCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystemStats) int { return v.UsedCapacityBytes }).(pulumi.IntOutput)
+}
+
+// Number of files and directories currently in use.
+func (o GetNfsFilesystemsNfsFilesystemStatsOutput) UsedFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsFilesystemsNfsFilesystemStats) int { return v.UsedFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotaUserGroupConfig struct {
+	// The default limit applied to each group. See capacity limit for details.
+	DefaultGroupLimit GetNfsQuotaUserGroupConfigDefaultGroupLimit `pulumi:"defaultGroupLimit"`
+	// The default limit applied to each user. See capacity limit for details.
+	DefaultUserLimit GetNfsQuotaUserGroupConfigDefaultUserLimit `pulumi:"defaultUserLimit"`
+	// A list of per-group quota limits. See identified limit for details.
+	GroupLimits []GetNfsQuotaUserGroupConfigGroupLimit `pulumi:"groupLimits"`
+	// A list of per-user quota limits. See identified limit for details.
+	UserLimits []GetNfsQuotaUserGroupConfigUserLimit `pulumi:"userLimits"`
+}
+
+// GetNfsQuotaUserGroupConfigInput is an input type that accepts GetNfsQuotaUserGroupConfigArgs and GetNfsQuotaUserGroupConfigOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigInput` via:
+//
+//	GetNfsQuotaUserGroupConfigArgs{...}
+type GetNfsQuotaUserGroupConfigInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigOutput() GetNfsQuotaUserGroupConfigOutput
+	ToGetNfsQuotaUserGroupConfigOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigOutput
+}
+
+type GetNfsQuotaUserGroupConfigArgs struct {
+	// The default limit applied to each group. See capacity limit for details.
+	DefaultGroupLimit GetNfsQuotaUserGroupConfigDefaultGroupLimitInput `pulumi:"defaultGroupLimit"`
+	// The default limit applied to each user. See capacity limit for details.
+	DefaultUserLimit GetNfsQuotaUserGroupConfigDefaultUserLimitInput `pulumi:"defaultUserLimit"`
+	// A list of per-group quota limits. See identified limit for details.
+	GroupLimits GetNfsQuotaUserGroupConfigGroupLimitArrayInput `pulumi:"groupLimits"`
+	// A list of per-user quota limits. See identified limit for details.
+	UserLimits GetNfsQuotaUserGroupConfigUserLimitArrayInput `pulumi:"userLimits"`
+}
+
+func (GetNfsQuotaUserGroupConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfig)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigArgs) ToGetNfsQuotaUserGroupConfigOutput() GetNfsQuotaUserGroupConfigOutput {
+	return i.ToGetNfsQuotaUserGroupConfigOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigArgs) ToGetNfsQuotaUserGroupConfigOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigOutput)
+}
+
+type GetNfsQuotaUserGroupConfigOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfig)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigOutput) ToGetNfsQuotaUserGroupConfigOutput() GetNfsQuotaUserGroupConfigOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigOutput) ToGetNfsQuotaUserGroupConfigOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigOutput {
+	return o
+}
+
+// The default limit applied to each group. See capacity limit for details.
+func (o GetNfsQuotaUserGroupConfigOutput) DefaultGroupLimit() GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfig) GetNfsQuotaUserGroupConfigDefaultGroupLimit {
+		return v.DefaultGroupLimit
+	}).(GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput)
+}
+
+// The default limit applied to each user. See capacity limit for details.
+func (o GetNfsQuotaUserGroupConfigOutput) DefaultUserLimit() GetNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfig) GetNfsQuotaUserGroupConfigDefaultUserLimit {
+		return v.DefaultUserLimit
+	}).(GetNfsQuotaUserGroupConfigDefaultUserLimitOutput)
+}
+
+// A list of per-group quota limits. See identified limit for details.
+func (o GetNfsQuotaUserGroupConfigOutput) GroupLimits() GetNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfig) []GetNfsQuotaUserGroupConfigGroupLimit { return v.GroupLimits }).(GetNfsQuotaUserGroupConfigGroupLimitArrayOutput)
+}
+
+// A list of per-user quota limits. See identified limit for details.
+func (o GetNfsQuotaUserGroupConfigOutput) UserLimits() GetNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfig) []GetNfsQuotaUserGroupConfigUserLimit { return v.UserLimits }).(GetNfsQuotaUserGroupConfigUserLimitArrayOutput)
+}
+
+type GetNfsQuotaUserGroupConfigDefaultGroupLimit struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotaUserGroupConfigDefaultGroupLimitInput is an input type that accepts GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs and GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigDefaultGroupLimitInput` via:
+//
+//	GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs{...}
+type GetNfsQuotaUserGroupConfigDefaultGroupLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput
+	ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput
+}
+
+type GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return i.ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput)
+}
+
+type GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ToGetNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigDefaultGroupLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigDefaultGroupLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotaUserGroupConfigDefaultUserLimit struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotaUserGroupConfigDefaultUserLimitInput is an input type that accepts GetNfsQuotaUserGroupConfigDefaultUserLimitArgs and GetNfsQuotaUserGroupConfigDefaultUserLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigDefaultUserLimitInput` via:
+//
+//	GetNfsQuotaUserGroupConfigDefaultUserLimitArgs{...}
+type GetNfsQuotaUserGroupConfigDefaultUserLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotaUserGroupConfigDefaultUserLimitOutput
+	ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigDefaultUserLimitOutput
+}
+
+type GetNfsQuotaUserGroupConfigDefaultUserLimitArgs struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotaUserGroupConfigDefaultUserLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigDefaultUserLimitArgs) ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return i.ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigDefaultUserLimitArgs) ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigDefaultUserLimitOutput)
+}
+
+type GetNfsQuotaUserGroupConfigDefaultUserLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigDefaultUserLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigDefaultUserLimitOutput) ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigDefaultUserLimitOutput) ToGetNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigDefaultUserLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigDefaultUserLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigDefaultUserLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigDefaultUserLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotaUserGroupConfigGroupLimit struct {
+	// The user or group identifier value.
+	Identifier string `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType string `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotaUserGroupConfigGroupLimitInput is an input type that accepts GetNfsQuotaUserGroupConfigGroupLimitArgs and GetNfsQuotaUserGroupConfigGroupLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigGroupLimitInput` via:
+//
+//	GetNfsQuotaUserGroupConfigGroupLimitArgs{...}
+type GetNfsQuotaUserGroupConfigGroupLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotaUserGroupConfigGroupLimitOutput
+	ToGetNfsQuotaUserGroupConfigGroupLimitOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigGroupLimitOutput
+}
+
+type GetNfsQuotaUserGroupConfigGroupLimitArgs struct {
+	// The user or group identifier value.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType pulumi.StringInput `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotaUserGroupConfigGroupLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigGroupLimitArgs) ToGetNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotaUserGroupConfigGroupLimitOutput {
+	return i.ToGetNfsQuotaUserGroupConfigGroupLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigGroupLimitArgs) ToGetNfsQuotaUserGroupConfigGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigGroupLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigGroupLimitOutput)
+}
+
+// GetNfsQuotaUserGroupConfigGroupLimitArrayInput is an input type that accepts GetNfsQuotaUserGroupConfigGroupLimitArray and GetNfsQuotaUserGroupConfigGroupLimitArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigGroupLimitArrayInput` via:
+//
+//	GetNfsQuotaUserGroupConfigGroupLimitArray{ GetNfsQuotaUserGroupConfigGroupLimitArgs{...} }
+type GetNfsQuotaUserGroupConfigGroupLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotaUserGroupConfigGroupLimitArrayOutput
+	ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigGroupLimitArrayOutput
+}
+
+type GetNfsQuotaUserGroupConfigGroupLimitArray []GetNfsQuotaUserGroupConfigGroupLimitInput
+
+func (GetNfsQuotaUserGroupConfigGroupLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigGroupLimitArray) ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return i.ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigGroupLimitArray) ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigGroupLimitArrayOutput)
+}
+
+type GetNfsQuotaUserGroupConfigGroupLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigGroupLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) ToGetNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotaUserGroupConfigGroupLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) ToGetNfsQuotaUserGroupConfigGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigGroupLimitOutput {
+	return o
+}
+
+// The user or group identifier value.
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigGroupLimit) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) IdentifierType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigGroupLimit) string { return v.IdentifierType }).(pulumi.StringOutput)
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigGroupLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigGroupLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigGroupLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotaUserGroupConfigGroupLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigGroupLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigGroupLimitArrayOutput) ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigGroupLimitArrayOutput) ToGetNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigGroupLimitArrayOutput) Index(i pulumi.IntInput) GetNfsQuotaUserGroupConfigGroupLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotaUserGroupConfigGroupLimit {
+		return vs[0].([]GetNfsQuotaUserGroupConfigGroupLimit)[vs[1].(int)]
+	}).(GetNfsQuotaUserGroupConfigGroupLimitOutput)
+}
+
+type GetNfsQuotaUserGroupConfigUserLimit struct {
+	// The user or group identifier value.
+	Identifier string `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType string `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotaUserGroupConfigUserLimitInput is an input type that accepts GetNfsQuotaUserGroupConfigUserLimitArgs and GetNfsQuotaUserGroupConfigUserLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigUserLimitInput` via:
+//
+//	GetNfsQuotaUserGroupConfigUserLimitArgs{...}
+type GetNfsQuotaUserGroupConfigUserLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotaUserGroupConfigUserLimitOutput
+	ToGetNfsQuotaUserGroupConfigUserLimitOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigUserLimitOutput
+}
+
+type GetNfsQuotaUserGroupConfigUserLimitArgs struct {
+	// The user or group identifier value.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType pulumi.StringInput `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotaUserGroupConfigUserLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigUserLimitArgs) ToGetNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotaUserGroupConfigUserLimitOutput {
+	return i.ToGetNfsQuotaUserGroupConfigUserLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigUserLimitArgs) ToGetNfsQuotaUserGroupConfigUserLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigUserLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigUserLimitOutput)
+}
+
+// GetNfsQuotaUserGroupConfigUserLimitArrayInput is an input type that accepts GetNfsQuotaUserGroupConfigUserLimitArray and GetNfsQuotaUserGroupConfigUserLimitArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotaUserGroupConfigUserLimitArrayInput` via:
+//
+//	GetNfsQuotaUserGroupConfigUserLimitArray{ GetNfsQuotaUserGroupConfigUserLimitArgs{...} }
+type GetNfsQuotaUserGroupConfigUserLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotaUserGroupConfigUserLimitArrayOutput
+	ToGetNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(context.Context) GetNfsQuotaUserGroupConfigUserLimitArrayOutput
+}
+
+type GetNfsQuotaUserGroupConfigUserLimitArray []GetNfsQuotaUserGroupConfigUserLimitInput
+
+func (GetNfsQuotaUserGroupConfigUserLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotaUserGroupConfigUserLimitArray) ToGetNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return i.ToGetNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotaUserGroupConfigUserLimitArray) ToGetNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotaUserGroupConfigUserLimitArrayOutput)
+}
+
+type GetNfsQuotaUserGroupConfigUserLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigUserLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) ToGetNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotaUserGroupConfigUserLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) ToGetNfsQuotaUserGroupConfigUserLimitOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigUserLimitOutput {
+	return o
+}
+
+// The user or group identifier value.
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigUserLimit) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) IdentifierType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigUserLimit) string { return v.IdentifierType }).(pulumi.StringOutput)
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigUserLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotaUserGroupConfigUserLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotaUserGroupConfigUserLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotaUserGroupConfigUserLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotaUserGroupConfigUserLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotaUserGroupConfigUserLimitArrayOutput) ToGetNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigUserLimitArrayOutput) ToGetNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotaUserGroupConfigUserLimitArrayOutput) Index(i pulumi.IntInput) GetNfsQuotaUserGroupConfigUserLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotaUserGroupConfigUserLimit {
+		return vs[0].([]GetNfsQuotaUserGroupConfigUserLimit)[vs[1].(int)]
+	}).(GetNfsQuotaUserGroupConfigUserLimitOutput)
+}
+
+type GetNfsQuotasFilter struct {
+	// The type of comparison to use for this filter.
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name string `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values []string `pulumi:"values"`
+}
+
+// GetNfsQuotasFilterInput is an input type that accepts GetNfsQuotasFilterArgs and GetNfsQuotasFilterOutput values.
+// You can construct a concrete instance of `GetNfsQuotasFilterInput` via:
+//
+//	GetNfsQuotasFilterArgs{...}
+type GetNfsQuotasFilterInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasFilterOutput() GetNfsQuotasFilterOutput
+	ToGetNfsQuotasFilterOutputWithContext(context.Context) GetNfsQuotasFilterOutput
+}
+
+type GetNfsQuotasFilterArgs struct {
+	// The type of comparison to use for this filter.
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNfsQuotasFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasFilter)(nil)).Elem()
+}
+
+func (i GetNfsQuotasFilterArgs) ToGetNfsQuotasFilterOutput() GetNfsQuotasFilterOutput {
+	return i.ToGetNfsQuotasFilterOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasFilterArgs) ToGetNfsQuotasFilterOutputWithContext(ctx context.Context) GetNfsQuotasFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasFilterOutput)
+}
+
+// GetNfsQuotasFilterArrayInput is an input type that accepts GetNfsQuotasFilterArray and GetNfsQuotasFilterArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotasFilterArrayInput` via:
+//
+//	GetNfsQuotasFilterArray{ GetNfsQuotasFilterArgs{...} }
+type GetNfsQuotasFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasFilterArrayOutput() GetNfsQuotasFilterArrayOutput
+	ToGetNfsQuotasFilterArrayOutputWithContext(context.Context) GetNfsQuotasFilterArrayOutput
+}
+
+type GetNfsQuotasFilterArray []GetNfsQuotasFilterInput
+
+func (GetNfsQuotasFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasFilter)(nil)).Elem()
+}
+
+func (i GetNfsQuotasFilterArray) ToGetNfsQuotasFilterArrayOutput() GetNfsQuotasFilterArrayOutput {
+	return i.ToGetNfsQuotasFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasFilterArray) ToGetNfsQuotasFilterArrayOutputWithContext(ctx context.Context) GetNfsQuotasFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasFilterArrayOutput)
+}
+
+type GetNfsQuotasFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasFilter)(nil)).Elem()
+}
+
+func (o GetNfsQuotasFilterOutput) ToGetNfsQuotasFilterOutput() GetNfsQuotasFilterOutput {
+	return o
+}
+
+func (o GetNfsQuotasFilterOutput) ToGetNfsQuotasFilterOutputWithContext(ctx context.Context) GetNfsQuotasFilterOutput {
+	return o
+}
+
+// The type of comparison to use for this filter.
+func (o GetNfsQuotasFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNfsQuotasFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the attribute to filter on.
+func (o GetNfsQuotasFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The value(s) to be used in the filter.
+func (o GetNfsQuotasFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsQuotasFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNfsQuotasFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasFilter)(nil)).Elem()
+}
+
+func (o GetNfsQuotasFilterArrayOutput) ToGetNfsQuotasFilterArrayOutput() GetNfsQuotasFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasFilterArrayOutput) ToGetNfsQuotasFilterArrayOutputWithContext(ctx context.Context) GetNfsQuotasFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasFilterArrayOutput) Index(i pulumi.IntInput) GetNfsQuotasFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotasFilter {
+		return vs[0].([]GetNfsQuotasFilter)[vs[1].(int)]
+	}).(GetNfsQuotasFilterOutput)
+}
+
+type GetNfsQuotasNfsQuota struct {
+	// When this NFS Quota's usage data was last collected.
+	CollectedAt string `pulumi:"collectedAt"`
+	// When this NFS Quota was created.
+	Created string `pulumi:"created"`
+	// The ID of the NFS Filesystem to list quotas for.
+	//
+	// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+	//
+	// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Quotas that meet certain requirements.
+	FilesystemId int `pulumi:"filesystemId"`
+	// The unique ID of this NFS Quota.
+	Id int `pulumi:"id"`
+	// Whether this quota applies to the root of the filesystem.
+	IsRoot bool `pulumi:"isRoot"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+	// The path within the filesystem that this quota applies to.
+	Path string `pulumi:"path"`
+	// Whether the quota has been exceeded.
+	QuotaExceeded bool `pulumi:"quotaExceeded"`
+	// The ID of the NFS Space the filesystem belongs to.
+	SpaceId int `pulumi:"spaceId"`
+	// The current status of this NFS Quota.
+	Status string `pulumi:"status"`
+	// When this NFS Quota was last updated.
+	Updated string `pulumi:"updated"`
+	// The capacity in bytes currently used under this quota.
+	UsedCapacityBytes int `pulumi:"usedCapacityBytes"`
+	// The number of files currently used under this quota.
+	UsedFileCount int `pulumi:"usedFileCount"`
+	// User and group level quota configuration.
+	UserGroupConfig GetNfsQuotasNfsQuotaUserGroupConfig `pulumi:"userGroupConfig"`
+}
+
+// GetNfsQuotasNfsQuotaInput is an input type that accepts GetNfsQuotasNfsQuotaArgs and GetNfsQuotasNfsQuotaOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaInput` via:
+//
+//	GetNfsQuotasNfsQuotaArgs{...}
+type GetNfsQuotasNfsQuotaInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaOutput() GetNfsQuotasNfsQuotaOutput
+	ToGetNfsQuotasNfsQuotaOutputWithContext(context.Context) GetNfsQuotasNfsQuotaOutput
+}
+
+type GetNfsQuotasNfsQuotaArgs struct {
+	// When this NFS Quota's usage data was last collected.
+	CollectedAt pulumi.StringInput `pulumi:"collectedAt"`
+	// When this NFS Quota was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// The ID of the NFS Filesystem to list quotas for.
+	//
+	// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+	//
+	// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Quotas that meet certain requirements.
+	FilesystemId pulumi.IntInput `pulumi:"filesystemId"`
+	// The unique ID of this NFS Quota.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Whether this quota applies to the root of the filesystem.
+	IsRoot pulumi.BoolInput `pulumi:"isRoot"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+	// The path within the filesystem that this quota applies to.
+	Path pulumi.StringInput `pulumi:"path"`
+	// Whether the quota has been exceeded.
+	QuotaExceeded pulumi.BoolInput `pulumi:"quotaExceeded"`
+	// The ID of the NFS Space the filesystem belongs to.
+	SpaceId pulumi.IntInput `pulumi:"spaceId"`
+	// The current status of this NFS Quota.
+	Status pulumi.StringInput `pulumi:"status"`
+	// When this NFS Quota was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// The capacity in bytes currently used under this quota.
+	UsedCapacityBytes pulumi.IntInput `pulumi:"usedCapacityBytes"`
+	// The number of files currently used under this quota.
+	UsedFileCount pulumi.IntInput `pulumi:"usedFileCount"`
+	// User and group level quota configuration.
+	UserGroupConfig GetNfsQuotasNfsQuotaUserGroupConfigInput `pulumi:"userGroupConfig"`
+}
+
+func (GetNfsQuotasNfsQuotaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuota)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaArgs) ToGetNfsQuotasNfsQuotaOutput() GetNfsQuotasNfsQuotaOutput {
+	return i.ToGetNfsQuotasNfsQuotaOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaArgs) ToGetNfsQuotasNfsQuotaOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaOutput)
+}
+
+// GetNfsQuotasNfsQuotaArrayInput is an input type that accepts GetNfsQuotasNfsQuotaArray and GetNfsQuotasNfsQuotaArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaArrayInput` via:
+//
+//	GetNfsQuotasNfsQuotaArray{ GetNfsQuotasNfsQuotaArgs{...} }
+type GetNfsQuotasNfsQuotaArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaArrayOutput() GetNfsQuotasNfsQuotaArrayOutput
+	ToGetNfsQuotasNfsQuotaArrayOutputWithContext(context.Context) GetNfsQuotasNfsQuotaArrayOutput
+}
+
+type GetNfsQuotasNfsQuotaArray []GetNfsQuotasNfsQuotaInput
+
+func (GetNfsQuotasNfsQuotaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuota)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaArray) ToGetNfsQuotasNfsQuotaArrayOutput() GetNfsQuotasNfsQuotaArrayOutput {
+	return i.ToGetNfsQuotasNfsQuotaArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaArray) ToGetNfsQuotasNfsQuotaArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaArrayOutput)
+}
+
+type GetNfsQuotasNfsQuotaOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuota)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaOutput) ToGetNfsQuotasNfsQuotaOutput() GetNfsQuotasNfsQuotaOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaOutput) ToGetNfsQuotasNfsQuotaOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaOutput {
+	return o
+}
+
+// When this NFS Quota's usage data was last collected.
+func (o GetNfsQuotasNfsQuotaOutput) CollectedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) string { return v.CollectedAt }).(pulumi.StringOutput)
+}
+
+// When this NFS Quota was created.
+func (o GetNfsQuotasNfsQuotaOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// The ID of the NFS Filesystem to list quotas for.
+//
+// **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+//
+// * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Quotas that meet certain requirements.
+func (o GetNfsQuotasNfsQuotaOutput) FilesystemId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.FilesystemId }).(pulumi.IntOutput)
+}
+
+// The unique ID of this NFS Quota.
+func (o GetNfsQuotasNfsQuotaOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Whether this quota applies to the root of the filesystem.
+func (o GetNfsQuotasNfsQuotaOutput) IsRoot() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) bool { return v.IsRoot }).(pulumi.BoolOutput)
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+// The path within the filesystem that this quota applies to.
+func (o GetNfsQuotasNfsQuotaOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// Whether the quota has been exceeded.
+func (o GetNfsQuotasNfsQuotaOutput) QuotaExceeded() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) bool { return v.QuotaExceeded }).(pulumi.BoolOutput)
+}
+
+// The ID of the NFS Space the filesystem belongs to.
+func (o GetNfsQuotasNfsQuotaOutput) SpaceId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.SpaceId }).(pulumi.IntOutput)
+}
+
+// The current status of this NFS Quota.
+func (o GetNfsQuotasNfsQuotaOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// When this NFS Quota was last updated.
+func (o GetNfsQuotasNfsQuotaOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// The capacity in bytes currently used under this quota.
+func (o GetNfsQuotasNfsQuotaOutput) UsedCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.UsedCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The number of files currently used under this quota.
+func (o GetNfsQuotasNfsQuotaOutput) UsedFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) int { return v.UsedFileCount }).(pulumi.IntOutput)
+}
+
+// User and group level quota configuration.
+func (o GetNfsQuotasNfsQuotaOutput) UserGroupConfig() GetNfsQuotasNfsQuotaUserGroupConfigOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuota) GetNfsQuotasNfsQuotaUserGroupConfig { return v.UserGroupConfig }).(GetNfsQuotasNfsQuotaUserGroupConfigOutput)
+}
+
+type GetNfsQuotasNfsQuotaArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuota)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaArrayOutput) ToGetNfsQuotasNfsQuotaArrayOutput() GetNfsQuotasNfsQuotaArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaArrayOutput) ToGetNfsQuotasNfsQuotaArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaArrayOutput) Index(i pulumi.IntInput) GetNfsQuotasNfsQuotaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotasNfsQuota {
+		return vs[0].([]GetNfsQuotasNfsQuota)[vs[1].(int)]
+	}).(GetNfsQuotasNfsQuotaOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfig struct {
+	// The default limit applied to each group. See capacity limit for details.
+	DefaultGroupLimit GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit `pulumi:"defaultGroupLimit"`
+	// The default limit applied to each user. See capacity limit for details.
+	DefaultUserLimit GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit `pulumi:"defaultUserLimit"`
+	// A list of per-group quota limits. See identified limit for details.
+	GroupLimits []GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit `pulumi:"groupLimits"`
+	// A list of per-user quota limits. See identified limit for details.
+	UserLimits []GetNfsQuotasNfsQuotaUserGroupConfigUserLimit `pulumi:"userLimits"`
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigArgs and GetNfsQuotasNfsQuotaUserGroupConfigOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigArgs{...}
+type GetNfsQuotasNfsQuotaUserGroupConfigInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigOutput() GetNfsQuotasNfsQuotaUserGroupConfigOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigArgs struct {
+	// The default limit applied to each group. See capacity limit for details.
+	DefaultGroupLimit GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitInput `pulumi:"defaultGroupLimit"`
+	// The default limit applied to each user. See capacity limit for details.
+	DefaultUserLimit GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitInput `pulumi:"defaultUserLimit"`
+	// A list of per-group quota limits. See identified limit for details.
+	GroupLimits GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayInput `pulumi:"groupLimits"`
+	// A list of per-user quota limits. See identified limit for details.
+	UserLimits GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayInput `pulumi:"userLimits"`
+}
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfig)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigOutput() GetNfsQuotasNfsQuotaUserGroupConfigOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfig)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigOutput() GetNfsQuotasNfsQuotaUserGroupConfigOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigOutput {
+	return o
+}
+
+// The default limit applied to each group. See capacity limit for details.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) DefaultGroupLimit() GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfig) GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit {
+		return v.DefaultGroupLimit
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput)
+}
+
+// The default limit applied to each user. See capacity limit for details.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) DefaultUserLimit() GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfig) GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit {
+		return v.DefaultUserLimit
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput)
+}
+
+// A list of per-group quota limits. See identified limit for details.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) GroupLimits() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfig) []GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit {
+		return v.GroupLimits
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput)
+}
+
+// A list of per-user quota limits. See identified limit for details.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigOutput) UserLimits() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfig) []GetNfsQuotasNfsQuotaUserGroupConfigUserLimit {
+		return v.UserLimits
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs and GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs{...}
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput {
+	return o
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs and GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs{...}
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs struct {
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput {
+	return o
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit struct {
+	// The user or group identifier value.
+	Identifier string `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType string `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs and GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs{...}
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs struct {
+	// The user or group identifier value.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType pulumi.StringInput `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput)
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray and GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray{ GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs{...} }
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray []GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitInput
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput {
+	return o
+}
+
+// The user or group identifier value.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) IdentifierType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit) string { return v.IdentifierType }).(pulumi.StringOutput)
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput) Index(i pulumi.IntInput) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit {
+		return vs[0].([]GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit)[vs[1].(int)]
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimit struct {
+	// The user or group identifier value.
+	Identifier string `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType string `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount int `pulumi:"maxFileCount"`
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigUserLimitInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs and GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigUserLimitInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs{...}
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs struct {
+	// The user or group identifier value.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+	IdentifierType pulumi.StringInput `pulumi:"identifierType"`
+	// The maximum capacity in bytes allowed for this identifier.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The maximum number of files allowed for this identifier.
+	MaxFileCount pulumi.IntInput `pulumi:"maxFileCount"`
+}
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput)
+}
+
+// GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayInput is an input type that accepts GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray and GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput values.
+// You can construct a concrete instance of `GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayInput` via:
+//
+//	GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray{ GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs{...} }
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput
+	ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray []GetNfsQuotasNfsQuotaUserGroupConfigUserLimitInput
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return i.ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput {
+	return o
+}
+
+// The user or group identifier value.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigUserLimit) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) IdentifierType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigUserLimit) string { return v.IdentifierType }).(pulumi.StringOutput)
+}
+
+// The maximum capacity in bytes allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigUserLimit) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The maximum number of files allowed for this identifier.
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput) MaxFileCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsQuotasNfsQuotaUserGroupConfigUserLimit) int { return v.MaxFileCount }).(pulumi.IntOutput)
+}
+
+type GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsQuotasNfsQuotaUserGroupConfigUserLimit)(nil)).Elem()
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput() GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput) ToGetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutputWithContext(ctx context.Context) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput {
+	return o
+}
+
+func (o GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput) Index(i pulumi.IntInput) GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsQuotasNfsQuotaUserGroupConfigUserLimit {
+		return vs[0].([]GetNfsQuotasNfsQuotaUserGroupConfigUserLimit)[vs[1].(int)]
+	}).(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpc struct {
+	// The ID of the subnet.
+	Id int `pulumi:"id"`
+	// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+	Subnets []int `pulumi:"subnets"`
+}
+
+// GetNfsSpaceAccessPolicyVpcInput is an input type that accepts GetNfsSpaceAccessPolicyVpcArgs and GetNfsSpaceAccessPolicyVpcOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcArgs{...}
+type GetNfsSpaceAccessPolicyVpcInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcOutput() GetNfsSpaceAccessPolicyVpcOutput
+	ToGetNfsSpaceAccessPolicyVpcOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcArgs struct {
+	// The ID of the subnet.
+	Id pulumi.IntInput `pulumi:"id"`
+	// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+	Subnets pulumi.IntArrayInput `pulumi:"subnets"`
+}
+
+func (GetNfsSpaceAccessPolicyVpcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpc)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcArgs) ToGetNfsSpaceAccessPolicyVpcOutput() GetNfsSpaceAccessPolicyVpcOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcArgs) ToGetNfsSpaceAccessPolicyVpcOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcOutput)
+}
+
+// GetNfsSpaceAccessPolicyVpcArrayInput is an input type that accepts GetNfsSpaceAccessPolicyVpcArray and GetNfsSpaceAccessPolicyVpcArrayOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcArrayInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcArray{ GetNfsSpaceAccessPolicyVpcArgs{...} }
+type GetNfsSpaceAccessPolicyVpcArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcArrayOutput() GetNfsSpaceAccessPolicyVpcArrayOutput
+	ToGetNfsSpaceAccessPolicyVpcArrayOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcArrayOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcArray []GetNfsSpaceAccessPolicyVpcInput
+
+func (GetNfsSpaceAccessPolicyVpcArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpc)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcArray) ToGetNfsSpaceAccessPolicyVpcArrayOutput() GetNfsSpaceAccessPolicyVpcArrayOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcArray) ToGetNfsSpaceAccessPolicyVpcArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcArrayOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpc)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcOutput) ToGetNfsSpaceAccessPolicyVpcOutput() GetNfsSpaceAccessPolicyVpcOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcOutput) ToGetNfsSpaceAccessPolicyVpcOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcOutput {
+	return o
+}
+
+// The ID of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpc) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+func (o GetNfsSpaceAccessPolicyVpcOutput) Subnets() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpc) []int { return v.Subnets }).(pulumi.IntArrayOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpc)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcArrayOutput) ToGetNfsSpaceAccessPolicyVpcArrayOutput() GetNfsSpaceAccessPolicyVpcArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcArrayOutput) ToGetNfsSpaceAccessPolicyVpcArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcArrayOutput) Index(i pulumi.IntInput) GetNfsSpaceAccessPolicyVpcOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsSpaceAccessPolicyVpc {
+		return vs[0].([]GetNfsSpaceAccessPolicyVpc)[vs[1].(int)]
+	}).(GetNfsSpaceAccessPolicyVpcOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAcl struct {
+	// The ID of the subnet.
+	Id int `pulumi:"id"`
+	// The label of the subnet.
+	Label string `pulumi:"label"`
+	// The resolved CIDR range of the subnet.
+	Range string `pulumi:"range"`
+	// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+	Subnets []GetNfsSpaceAccessPolicyVpcAclSubnet `pulumi:"subnets"`
+	// The relative URL of the subnet.
+	Url string `pulumi:"url"`
+}
+
+// GetNfsSpaceAccessPolicyVpcAclInput is an input type that accepts GetNfsSpaceAccessPolicyVpcAclArgs and GetNfsSpaceAccessPolicyVpcAclOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcAclInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcAclArgs{...}
+type GetNfsSpaceAccessPolicyVpcAclInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcAclOutput() GetNfsSpaceAccessPolicyVpcAclOutput
+	ToGetNfsSpaceAccessPolicyVpcAclOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcAclOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcAclArgs struct {
+	// The ID of the subnet.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the subnet.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The resolved CIDR range of the subnet.
+	Range pulumi.StringInput `pulumi:"range"`
+	// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+	Subnets GetNfsSpaceAccessPolicyVpcAclSubnetArrayInput `pulumi:"subnets"`
+	// The relative URL of the subnet.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetNfsSpaceAccessPolicyVpcAclArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAcl)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclArgs) ToGetNfsSpaceAccessPolicyVpcAclOutput() GetNfsSpaceAccessPolicyVpcAclOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcAclOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclArgs) ToGetNfsSpaceAccessPolicyVpcAclOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcAclOutput)
+}
+
+// GetNfsSpaceAccessPolicyVpcAclArrayInput is an input type that accepts GetNfsSpaceAccessPolicyVpcAclArray and GetNfsSpaceAccessPolicyVpcAclArrayOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcAclArrayInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcAclArray{ GetNfsSpaceAccessPolicyVpcAclArgs{...} }
+type GetNfsSpaceAccessPolicyVpcAclArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcAclArrayOutput() GetNfsSpaceAccessPolicyVpcAclArrayOutput
+	ToGetNfsSpaceAccessPolicyVpcAclArrayOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcAclArrayOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcAclArray []GetNfsSpaceAccessPolicyVpcAclInput
+
+func (GetNfsSpaceAccessPolicyVpcAclArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpcAcl)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclArray) ToGetNfsSpaceAccessPolicyVpcAclArrayOutput() GetNfsSpaceAccessPolicyVpcAclArrayOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcAclArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclArray) ToGetNfsSpaceAccessPolicyVpcAclArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcAclArrayOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAclOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcAclOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAcl)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) ToGetNfsSpaceAccessPolicyVpcAclOutput() GetNfsSpaceAccessPolicyVpcAclOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) ToGetNfsSpaceAccessPolicyVpcAclOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclOutput {
+	return o
+}
+
+// The ID of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAcl) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAcl) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The resolved CIDR range of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) Range() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAcl) string { return v.Range }).(pulumi.StringOutput)
+}
+
+// (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) Subnets() GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAcl) []GetNfsSpaceAccessPolicyVpcAclSubnet { return v.Subnets }).(GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput)
+}
+
+// The relative URL of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAcl) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAclArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcAclArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpcAcl)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclArrayOutput) ToGetNfsSpaceAccessPolicyVpcAclArrayOutput() GetNfsSpaceAccessPolicyVpcAclArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclArrayOutput) ToGetNfsSpaceAccessPolicyVpcAclArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclArrayOutput) Index(i pulumi.IntInput) GetNfsSpaceAccessPolicyVpcAclOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsSpaceAccessPolicyVpcAcl {
+		return vs[0].([]GetNfsSpaceAccessPolicyVpcAcl)[vs[1].(int)]
+	}).(GetNfsSpaceAccessPolicyVpcAclOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAclSubnet struct {
+	// The ID of the subnet.
+	Id int `pulumi:"id"`
+	// The label of the subnet.
+	Label string `pulumi:"label"`
+	// The resolved CIDR range of the subnet.
+	Range string `pulumi:"range"`
+	// The relative URL of the subnet.
+	Url string `pulumi:"url"`
+}
+
+// GetNfsSpaceAccessPolicyVpcAclSubnetInput is an input type that accepts GetNfsSpaceAccessPolicyVpcAclSubnetArgs and GetNfsSpaceAccessPolicyVpcAclSubnetOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcAclSubnetInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcAclSubnetArgs{...}
+type GetNfsSpaceAccessPolicyVpcAclSubnetInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcAclSubnetOutput() GetNfsSpaceAccessPolicyVpcAclSubnetOutput
+	ToGetNfsSpaceAccessPolicyVpcAclSubnetOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcAclSubnetArgs struct {
+	// The ID of the subnet.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the subnet.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The resolved CIDR range of the subnet.
+	Range pulumi.StringInput `pulumi:"range"`
+	// The relative URL of the subnet.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetNfsSpaceAccessPolicyVpcAclSubnetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclSubnet)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclSubnetArgs) ToGetNfsSpaceAccessPolicyVpcAclSubnetOutput() GetNfsSpaceAccessPolicyVpcAclSubnetOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcAclSubnetOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclSubnetArgs) ToGetNfsSpaceAccessPolicyVpcAclSubnetOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcAclSubnetOutput)
+}
+
+// GetNfsSpaceAccessPolicyVpcAclSubnetArrayInput is an input type that accepts GetNfsSpaceAccessPolicyVpcAclSubnetArray and GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput values.
+// You can construct a concrete instance of `GetNfsSpaceAccessPolicyVpcAclSubnetArrayInput` via:
+//
+//	GetNfsSpaceAccessPolicyVpcAclSubnetArray{ GetNfsSpaceAccessPolicyVpcAclSubnetArgs{...} }
+type GetNfsSpaceAccessPolicyVpcAclSubnetArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput() GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput
+	ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutputWithContext(context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput
+}
+
+type GetNfsSpaceAccessPolicyVpcAclSubnetArray []GetNfsSpaceAccessPolicyVpcAclSubnetInput
+
+func (GetNfsSpaceAccessPolicyVpcAclSubnetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpcAclSubnet)(nil)).Elem()
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclSubnetArray) ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput() GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput {
+	return i.ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpaceAccessPolicyVpcAclSubnetArray) ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAclSubnetOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcAclSubnetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclSubnet)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) ToGetNfsSpaceAccessPolicyVpcAclSubnetOutput() GetNfsSpaceAccessPolicyVpcAclSubnetOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) ToGetNfsSpaceAccessPolicyVpcAclSubnetOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetOutput {
+	return o
+}
+
+// The ID of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAclSubnet) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAclSubnet) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The resolved CIDR range of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) Range() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAclSubnet) string { return v.Range }).(pulumi.StringOutput)
+}
+
+// The relative URL of the subnet.
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpaceAccessPolicyVpcAclSubnet) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpaceAccessPolicyVpcAclSubnet)(nil)).Elem()
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput) ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput() GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput) ToGetNfsSpaceAccessPolicyVpcAclSubnetArrayOutputWithContext(ctx context.Context) GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput {
+	return o
+}
+
+func (o GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput) Index(i pulumi.IntInput) GetNfsSpaceAccessPolicyVpcAclSubnetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsSpaceAccessPolicyVpcAclSubnet {
+		return vs[0].([]GetNfsSpaceAccessPolicyVpcAclSubnet)[vs[1].(int)]
+	}).(GetNfsSpaceAccessPolicyVpcAclSubnetOutput)
+}
+
+type GetNfsSpacesFilter struct {
+	// The type of comparison to use for this filter.
+	MatchBy *string `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name string `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values []string `pulumi:"values"`
+}
+
+// GetNfsSpacesFilterInput is an input type that accepts GetNfsSpacesFilterArgs and GetNfsSpacesFilterOutput values.
+// You can construct a concrete instance of `GetNfsSpacesFilterInput` via:
+//
+//	GetNfsSpacesFilterArgs{...}
+type GetNfsSpacesFilterInput interface {
+	pulumi.Input
+
+	ToGetNfsSpacesFilterOutput() GetNfsSpacesFilterOutput
+	ToGetNfsSpacesFilterOutputWithContext(context.Context) GetNfsSpacesFilterOutput
+}
+
+type GetNfsSpacesFilterArgs struct {
+	// The type of comparison to use for this filter.
+	MatchBy pulumi.StringPtrInput `pulumi:"matchBy"`
+	// The name of the attribute to filter on.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The value(s) to be used in the filter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNfsSpacesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpacesFilter)(nil)).Elem()
+}
+
+func (i GetNfsSpacesFilterArgs) ToGetNfsSpacesFilterOutput() GetNfsSpacesFilterOutput {
+	return i.ToGetNfsSpacesFilterOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpacesFilterArgs) ToGetNfsSpacesFilterOutputWithContext(ctx context.Context) GetNfsSpacesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpacesFilterOutput)
+}
+
+// GetNfsSpacesFilterArrayInput is an input type that accepts GetNfsSpacesFilterArray and GetNfsSpacesFilterArrayOutput values.
+// You can construct a concrete instance of `GetNfsSpacesFilterArrayInput` via:
+//
+//	GetNfsSpacesFilterArray{ GetNfsSpacesFilterArgs{...} }
+type GetNfsSpacesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsSpacesFilterArrayOutput() GetNfsSpacesFilterArrayOutput
+	ToGetNfsSpacesFilterArrayOutputWithContext(context.Context) GetNfsSpacesFilterArrayOutput
+}
+
+type GetNfsSpacesFilterArray []GetNfsSpacesFilterInput
+
+func (GetNfsSpacesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpacesFilter)(nil)).Elem()
+}
+
+func (i GetNfsSpacesFilterArray) ToGetNfsSpacesFilterArrayOutput() GetNfsSpacesFilterArrayOutput {
+	return i.ToGetNfsSpacesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpacesFilterArray) ToGetNfsSpacesFilterArrayOutputWithContext(ctx context.Context) GetNfsSpacesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpacesFilterArrayOutput)
+}
+
+type GetNfsSpacesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpacesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpacesFilter)(nil)).Elem()
+}
+
+func (o GetNfsSpacesFilterOutput) ToGetNfsSpacesFilterOutput() GetNfsSpacesFilterOutput {
+	return o
+}
+
+func (o GetNfsSpacesFilterOutput) ToGetNfsSpacesFilterOutputWithContext(ctx context.Context) GetNfsSpacesFilterOutput {
+	return o
+}
+
+// The type of comparison to use for this filter.
+func (o GetNfsSpacesFilterOutput) MatchBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNfsSpacesFilter) *string { return v.MatchBy }).(pulumi.StringPtrOutput)
+}
+
+// The name of the attribute to filter on.
+func (o GetNfsSpacesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The value(s) to be used in the filter.
+func (o GetNfsSpacesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsSpacesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNfsSpacesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpacesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpacesFilter)(nil)).Elem()
+}
+
+func (o GetNfsSpacesFilterArrayOutput) ToGetNfsSpacesFilterArrayOutput() GetNfsSpacesFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsSpacesFilterArrayOutput) ToGetNfsSpacesFilterArrayOutputWithContext(ctx context.Context) GetNfsSpacesFilterArrayOutput {
+	return o
+}
+
+func (o GetNfsSpacesFilterArrayOutput) Index(i pulumi.IntInput) GetNfsSpacesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsSpacesFilter {
+		return vs[0].([]GetNfsSpacesFilter)[vs[1].(int)]
+	}).(GetNfsSpacesFilterOutput)
+}
+
+type GetNfsSpacesNfsSpace struct {
+	// When this NFS Space was created.
+	Created string `pulumi:"created"`
+	// An optional free-text description of this NFS Space.
+	Description string `pulumi:"description"`
+	// The unique numeric ID of the NFS Space.
+	Id string `pulumi:"id"`
+	// The customer-provided label of the NFS Space.
+	Label string `pulumi:"label"`
+	// The maximum total capacity available to this NFS Space across all of its filesystems, in bytes.
+	MaxCapacityBytes int `pulumi:"maxCapacityBytes"`
+	// The current lifecycle status of the NFS Space.
+	Status string `pulumi:"status"`
+	// A set of customer-defined metadata tags.
+	Tags []string `pulumi:"tags"`
+	// When this NFS Space was last updated.
+	Updated string `pulumi:"updated"`
+	// The current used capacity across the NFS Space, in bytes.
+	UsedCapacityBytes int `pulumi:"usedCapacityBytes"`
+}
+
+// GetNfsSpacesNfsSpaceInput is an input type that accepts GetNfsSpacesNfsSpaceArgs and GetNfsSpacesNfsSpaceOutput values.
+// You can construct a concrete instance of `GetNfsSpacesNfsSpaceInput` via:
+//
+//	GetNfsSpacesNfsSpaceArgs{...}
+type GetNfsSpacesNfsSpaceInput interface {
+	pulumi.Input
+
+	ToGetNfsSpacesNfsSpaceOutput() GetNfsSpacesNfsSpaceOutput
+	ToGetNfsSpacesNfsSpaceOutputWithContext(context.Context) GetNfsSpacesNfsSpaceOutput
+}
+
+type GetNfsSpacesNfsSpaceArgs struct {
+	// When this NFS Space was created.
+	Created pulumi.StringInput `pulumi:"created"`
+	// An optional free-text description of this NFS Space.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The unique numeric ID of the NFS Space.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The customer-provided label of the NFS Space.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The maximum total capacity available to this NFS Space across all of its filesystems, in bytes.
+	MaxCapacityBytes pulumi.IntInput `pulumi:"maxCapacityBytes"`
+	// The current lifecycle status of the NFS Space.
+	Status pulumi.StringInput `pulumi:"status"`
+	// A set of customer-defined metadata tags.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// When this NFS Space was last updated.
+	Updated pulumi.StringInput `pulumi:"updated"`
+	// The current used capacity across the NFS Space, in bytes.
+	UsedCapacityBytes pulumi.IntInput `pulumi:"usedCapacityBytes"`
+}
+
+func (GetNfsSpacesNfsSpaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpacesNfsSpace)(nil)).Elem()
+}
+
+func (i GetNfsSpacesNfsSpaceArgs) ToGetNfsSpacesNfsSpaceOutput() GetNfsSpacesNfsSpaceOutput {
+	return i.ToGetNfsSpacesNfsSpaceOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpacesNfsSpaceArgs) ToGetNfsSpacesNfsSpaceOutputWithContext(ctx context.Context) GetNfsSpacesNfsSpaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpacesNfsSpaceOutput)
+}
+
+// GetNfsSpacesNfsSpaceArrayInput is an input type that accepts GetNfsSpacesNfsSpaceArray and GetNfsSpacesNfsSpaceArrayOutput values.
+// You can construct a concrete instance of `GetNfsSpacesNfsSpaceArrayInput` via:
+//
+//	GetNfsSpacesNfsSpaceArray{ GetNfsSpacesNfsSpaceArgs{...} }
+type GetNfsSpacesNfsSpaceArrayInput interface {
+	pulumi.Input
+
+	ToGetNfsSpacesNfsSpaceArrayOutput() GetNfsSpacesNfsSpaceArrayOutput
+	ToGetNfsSpacesNfsSpaceArrayOutputWithContext(context.Context) GetNfsSpacesNfsSpaceArrayOutput
+}
+
+type GetNfsSpacesNfsSpaceArray []GetNfsSpacesNfsSpaceInput
+
+func (GetNfsSpacesNfsSpaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpacesNfsSpace)(nil)).Elem()
+}
+
+func (i GetNfsSpacesNfsSpaceArray) ToGetNfsSpacesNfsSpaceArrayOutput() GetNfsSpacesNfsSpaceArrayOutput {
+	return i.ToGetNfsSpacesNfsSpaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetNfsSpacesNfsSpaceArray) ToGetNfsSpacesNfsSpaceArrayOutputWithContext(ctx context.Context) GetNfsSpacesNfsSpaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNfsSpacesNfsSpaceArrayOutput)
+}
+
+type GetNfsSpacesNfsSpaceOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpacesNfsSpaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNfsSpacesNfsSpace)(nil)).Elem()
+}
+
+func (o GetNfsSpacesNfsSpaceOutput) ToGetNfsSpacesNfsSpaceOutput() GetNfsSpacesNfsSpaceOutput {
+	return o
+}
+
+func (o GetNfsSpacesNfsSpaceOutput) ToGetNfsSpacesNfsSpaceOutputWithContext(ctx context.Context) GetNfsSpacesNfsSpaceOutput {
+	return o
+}
+
+// When this NFS Space was created.
+func (o GetNfsSpacesNfsSpaceOutput) Created() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Created }).(pulumi.StringOutput)
+}
+
+// An optional free-text description of this NFS Space.
+func (o GetNfsSpacesNfsSpaceOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The unique numeric ID of the NFS Space.
+func (o GetNfsSpacesNfsSpaceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The customer-provided label of the NFS Space.
+func (o GetNfsSpacesNfsSpaceOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The maximum total capacity available to this NFS Space across all of its filesystems, in bytes.
+func (o GetNfsSpacesNfsSpaceOutput) MaxCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) int { return v.MaxCapacityBytes }).(pulumi.IntOutput)
+}
+
+// The current lifecycle status of the NFS Space.
+func (o GetNfsSpacesNfsSpaceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// A set of customer-defined metadata tags.
+func (o GetNfsSpacesNfsSpaceOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// When this NFS Space was last updated.
+func (o GetNfsSpacesNfsSpaceOutput) Updated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) string { return v.Updated }).(pulumi.StringOutput)
+}
+
+// The current used capacity across the NFS Space, in bytes.
+func (o GetNfsSpacesNfsSpaceOutput) UsedCapacityBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNfsSpacesNfsSpace) int { return v.UsedCapacityBytes }).(pulumi.IntOutput)
+}
+
+type GetNfsSpacesNfsSpaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNfsSpacesNfsSpaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNfsSpacesNfsSpace)(nil)).Elem()
+}
+
+func (o GetNfsSpacesNfsSpaceArrayOutput) ToGetNfsSpacesNfsSpaceArrayOutput() GetNfsSpacesNfsSpaceArrayOutput {
+	return o
+}
+
+func (o GetNfsSpacesNfsSpaceArrayOutput) ToGetNfsSpacesNfsSpaceArrayOutputWithContext(ctx context.Context) GetNfsSpacesNfsSpaceArrayOutput {
+	return o
+}
+
+func (o GetNfsSpacesNfsSpaceArrayOutput) Index(i pulumi.IntInput) GetNfsSpacesNfsSpaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNfsSpacesNfsSpace {
+		return vs[0].([]GetNfsSpacesNfsSpace)[vs[1].(int)]
+	}).(GetNfsSpacesNfsSpaceOutput)
 }
 
 type GetNodeBalancerConfigNodeStatus struct {
@@ -5158,12 +14374,18 @@ func (o GetNodebalancersNodebalancerTransferArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetObjectStorageEndpointsEndpoint struct {
+	// The country of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+	Country string `pulumi:"country"`
 	// The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
 	EndpointType string `pulumi:"endpointType"`
 	// The Akamai cloud computing region, represented by its slug value. The [list regions](https://techdocs.akamai.com/linode-api/reference/get-regions) API is available to see all regions available.
 	Region string `pulumi:"region"`
+	// The display label of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+	RegionLabel string `pulumi:"regionLabel"`
 	// Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven't assigned an endpoint for your user in this region with the specific endpoint type.
 	S3Endpoint string `pulumi:"s3Endpoint"`
+	// The key classes (`E`, `IA`) that can be created in this endpoint's region. Output as null if the account has no access to Infrequent Access.
+	SupportedKeyClasses []string `pulumi:"supportedKeyClasses"`
 }
 
 // GetObjectStorageEndpointsEndpointInput is an input type that accepts GetObjectStorageEndpointsEndpointArgs and GetObjectStorageEndpointsEndpointOutput values.
@@ -5178,12 +14400,18 @@ type GetObjectStorageEndpointsEndpointInput interface {
 }
 
 type GetObjectStorageEndpointsEndpointArgs struct {
+	// The country of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+	Country pulumi.StringInput `pulumi:"country"`
 	// The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
 	EndpointType pulumi.StringInput `pulumi:"endpointType"`
 	// The Akamai cloud computing region, represented by its slug value. The [list regions](https://techdocs.akamai.com/linode-api/reference/get-regions) API is available to see all regions available.
 	Region pulumi.StringInput `pulumi:"region"`
+	// The display label of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+	RegionLabel pulumi.StringInput `pulumi:"regionLabel"`
 	// Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven't assigned an endpoint for your user in this region with the specific endpoint type.
 	S3Endpoint pulumi.StringInput `pulumi:"s3Endpoint"`
+	// The key classes (`E`, `IA`) that can be created in this endpoint's region. Output as null if the account has no access to Infrequent Access.
+	SupportedKeyClasses pulumi.StringArrayInput `pulumi:"supportedKeyClasses"`
 }
 
 func (GetObjectStorageEndpointsEndpointArgs) ElementType() reflect.Type {
@@ -5237,6 +14465,11 @@ func (o GetObjectStorageEndpointsEndpointOutput) ToGetObjectStorageEndpointsEndp
 	return o
 }
 
+// The country of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+func (o GetObjectStorageEndpointsEndpointOutput) Country() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) string { return v.Country }).(pulumi.StringOutput)
+}
+
 // The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
 func (o GetObjectStorageEndpointsEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) string { return v.EndpointType }).(pulumi.StringOutput)
@@ -5247,9 +14480,19 @@ func (o GetObjectStorageEndpointsEndpointOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) string { return v.Region }).(pulumi.StringOutput)
 }
 
+// The display label of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+func (o GetObjectStorageEndpointsEndpointOutput) RegionLabel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) string { return v.RegionLabel }).(pulumi.StringOutput)
+}
+
 // Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven't assigned an endpoint for your user in this region with the specific endpoint type.
 func (o GetObjectStorageEndpointsEndpointOutput) S3Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) string { return v.S3Endpoint }).(pulumi.StringOutput)
+}
+
+// The key classes (`E`, `IA`) that can be created in this endpoint's region. Output as null if the account has no access to Infrequent Access.
+func (o GetObjectStorageEndpointsEndpointOutput) SupportedKeyClasses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetObjectStorageEndpointsEndpoint) []string { return v.SupportedKeyClasses }).(pulumi.StringArrayOutput)
 }
 
 type GetObjectStorageEndpointsEndpointArrayOutput struct{ *pulumi.OutputState }
@@ -6166,9 +15409,9 @@ func (o GetPlacementGroupMemberArrayOutput) Index(i pulumi.IntInput) GetPlacemen
 }
 
 type GetPlacementGroupMigrations struct {
-	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound[0].linode_id`).
 	Inbounds []GetPlacementGroupMigrationsInbound `pulumi:"inbounds"`
-	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound[0].linode_id`).
 	Outbounds []GetPlacementGroupMigrationsOutbound `pulumi:"outbounds"`
 }
 
@@ -6184,9 +15427,9 @@ type GetPlacementGroupMigrationsInput interface {
 }
 
 type GetPlacementGroupMigrationsArgs struct {
-	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound[0].linode_id`).
 	Inbounds GetPlacementGroupMigrationsInboundArrayInput `pulumi:"inbounds"`
-	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound[0].linode_id`).
 	Outbounds GetPlacementGroupMigrationsOutboundArrayInput `pulumi:"outbounds"`
 }
 
@@ -6216,12 +15459,12 @@ func (o GetPlacementGroupMigrationsOutput) ToGetPlacementGroupMigrationsOutputWi
 	return o
 }
 
-// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound.0.linode_id`).
+// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound[0].linode_id`).
 func (o GetPlacementGroupMigrationsOutput) Inbounds() GetPlacementGroupMigrationsInboundArrayOutput {
 	return o.ApplyT(func(v GetPlacementGroupMigrations) []GetPlacementGroupMigrationsInbound { return v.Inbounds }).(GetPlacementGroupMigrationsInboundArrayOutput)
 }
 
-// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound.0.linode_id`).
+// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound[0].linode_id`).
 func (o GetPlacementGroupMigrationsOutput) Outbounds() GetPlacementGroupMigrationsOutboundArrayOutput {
 	return o.ApplyT(func(v GetPlacementGroupMigrations) []GetPlacementGroupMigrationsOutbound { return v.Outbounds }).(GetPlacementGroupMigrationsOutboundArrayOutput)
 }
@@ -6804,9 +16047,9 @@ func (o GetPlacementGroupsPlacementGroupMemberArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetPlacementGroupsPlacementGroupMigrations struct {
-	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
 	Inbounds []GetPlacementGroupsPlacementGroupMigrationsInbound `pulumi:"inbounds"`
-	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
 	Outbounds []GetPlacementGroupsPlacementGroupMigrationsOutbound `pulumi:"outbounds"`
 }
 
@@ -6822,9 +16065,9 @@ type GetPlacementGroupsPlacementGroupMigrationsInput interface {
 }
 
 type GetPlacementGroupsPlacementGroupMigrationsArgs struct {
-	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
 	Inbounds GetPlacementGroupsPlacementGroupMigrationsInboundArrayInput `pulumi:"inbounds"`
-	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+	// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
 	Outbounds GetPlacementGroupsPlacementGroupMigrationsOutboundArrayInput `pulumi:"outbounds"`
 }
 
@@ -6854,14 +16097,14 @@ func (o GetPlacementGroupsPlacementGroupMigrationsOutput) ToGetPlacementGroupsPl
 	return o
 }
 
-// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+// (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
 func (o GetPlacementGroupsPlacementGroupMigrationsOutput) Inbounds() GetPlacementGroupsPlacementGroupMigrationsInboundArrayOutput {
 	return o.ApplyT(func(v GetPlacementGroupsPlacementGroupMigrations) []GetPlacementGroupsPlacementGroupMigrationsInbound {
 		return v.Inbounds
 	}).(GetPlacementGroupsPlacementGroupMigrationsInboundArrayOutput)
 }
 
-// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+// (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
 func (o GetPlacementGroupsPlacementGroupMigrationsOutput) Outbounds() GetPlacementGroupsPlacementGroupMigrationsOutboundArrayOutput {
 	return o.ApplyT(func(v GetPlacementGroupsPlacementGroupMigrations) []GetPlacementGroupsPlacementGroupMigrationsOutbound {
 		return v.Outbounds
@@ -9368,9 +18611,9 @@ type GetReservedIpTypesType struct {
 	Id string `pulumi:"id"`
 	// The human-readable label for this Reserved IP type.
 	Label string `pulumi:"label"`
-	// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
 	Prices []GetReservedIpTypesTypePrice `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
 	RegionPrices []GetReservedIpTypesTypeRegionPrice `pulumi:"regionPrices"`
 }
 
@@ -9390,9 +18633,9 @@ type GetReservedIpTypesTypeArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The human-readable label for this Reserved IP type.
 	Label pulumi.StringInput `pulumi:"label"`
-	// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
 	Prices GetReservedIpTypesTypePriceArrayInput `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
 	RegionPrices GetReservedIpTypesTypeRegionPriceArrayInput `pulumi:"regionPrices"`
 }
 
@@ -9457,12 +18700,12 @@ func (o GetReservedIpTypesTypeOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReservedIpTypesType) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
 func (o GetReservedIpTypesTypeOutput) Prices() GetReservedIpTypesTypePriceArrayOutput {
 	return o.ApplyT(func(v GetReservedIpTypesType) []GetReservedIpTypesTypePrice { return v.Prices }).(GetReservedIpTypesTypePriceArrayOutput)
 }
 
-// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
 func (o GetReservedIpTypesTypeOutput) RegionPrices() GetReservedIpTypesTypeRegionPriceArrayOutput {
 	return o.ApplyT(func(v GetReservedIpTypesType) []GetReservedIpTypesTypeRegionPrice { return v.RegionPrices }).(GetReservedIpTypesTypeRegionPriceArrayOutput)
 }
@@ -9488,9 +18731,7 @@ func (o GetReservedIpTypesTypeArrayOutput) Index(i pulumi.IntInput) GetReservedI
 }
 
 type GetReservedIpTypesTypePrice struct {
-	// Cost (in US dollars) per hour.
-	Hourly float64 `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  float64 `pulumi:"hourly"`
 	Monthly float64 `pulumi:"monthly"`
 }
 
@@ -9506,9 +18747,7 @@ type GetReservedIpTypesTypePriceInput interface {
 }
 
 type GetReservedIpTypesTypePriceArgs struct {
-	// Cost (in US dollars) per hour.
-	Hourly pulumi.Float64Input `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  pulumi.Float64Input `pulumi:"hourly"`
 	Monthly pulumi.Float64Input `pulumi:"monthly"`
 }
 
@@ -9563,12 +18802,10 @@ func (o GetReservedIpTypesTypePriceOutput) ToGetReservedIpTypesTypePriceOutputWi
 	return o
 }
 
-// Cost (in US dollars) per hour.
 func (o GetReservedIpTypesTypePriceOutput) Hourly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetReservedIpTypesTypePrice) float64 { return v.Hourly }).(pulumi.Float64Output)
 }
 
-// Cost (in US dollars) per month.
 func (o GetReservedIpTypesTypePriceOutput) Monthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetReservedIpTypesTypePrice) float64 { return v.Monthly }).(pulumi.Float64Output)
 }
@@ -10221,7 +19458,7 @@ type GetStackScriptsStackscript struct {
 	Script string `pulumi:"script"`
 	// The date this StackScript was updated.
 	Updated string `pulumi:"updated"`
-	// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields.0.default`).
+	// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields[0].default`).
 	UserDefinedFields []GetStackScriptsStackscriptUserDefinedField `pulumi:"userDefinedFields"`
 	// The Gravatar ID for the User who created the StackScript.
 	UserGravatarId string `pulumi:"userGravatarId"`
@@ -10263,7 +19500,7 @@ type GetStackScriptsStackscriptArgs struct {
 	Script pulumi.StringInput `pulumi:"script"`
 	// The date this StackScript was updated.
 	Updated pulumi.StringInput `pulumi:"updated"`
-	// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields.0.default`).
+	// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields[0].default`).
 	UserDefinedFields GetStackScriptsStackscriptUserDefinedFieldArrayInput `pulumi:"userDefinedFields"`
 	// The Gravatar ID for the User who created the StackScript.
 	UserGravatarId pulumi.StringInput `pulumi:"userGravatarId"`
@@ -10377,7 +19614,7 @@ func (o GetStackScriptsStackscriptOutput) Updated() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStackScriptsStackscript) string { return v.Updated }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields.0.default`).
+// (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields[0].default`).
 func (o GetStackScriptsStackscriptOutput) UserDefinedFields() GetStackScriptsStackscriptUserDefinedFieldArrayOutput {
 	return o.ApplyT(func(v GetStackScriptsStackscript) []GetStackScriptsStackscriptUserDefinedField {
 		return v.UserDefinedFields
@@ -12160,6 +21397,8 @@ type GetUsersUser struct {
 	StackscriptGrants []GetUsersUserStackscriptGrant `pulumi:"stackscriptGrants"`
 	// A boolean value indicating if the User has Two Factor Authentication (TFA) enabled.
 	TfaEnabled bool `pulumi:"tfaEnabled"`
+	// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+	TfaEnforced bool `pulumi:"tfaEnforced"`
 	// The type of this user.
 	UserType string `pulumi:"userType"`
 	// This User's username. This is used for logging in, and may also be displayed alongside actions the User performs (for example, in Events or public StackScripts).
@@ -12214,6 +21453,8 @@ type GetUsersUserArgs struct {
 	StackscriptGrants GetUsersUserStackscriptGrantArrayInput `pulumi:"stackscriptGrants"`
 	// A boolean value indicating if the User has Two Factor Authentication (TFA) enabled.
 	TfaEnabled pulumi.BoolInput `pulumi:"tfaEnabled"`
+	// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+	TfaEnforced pulumi.BoolInput `pulumi:"tfaEnforced"`
 	// The type of this user.
 	UserType pulumi.StringInput `pulumi:"userType"`
 	// This User's username. This is used for logging in, and may also be displayed alongside actions the User performs (for example, in Events or public StackScripts).
@@ -12350,6 +21591,11 @@ func (o GetUsersUserOutput) StackscriptGrants() GetUsersUserStackscriptGrantArra
 // A boolean value indicating if the User has Two Factor Authentication (TFA) enabled.
 func (o GetUsersUserOutput) TfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetUsersUser) bool { return v.TfaEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+func (o GetUsersUserOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetUsersUser) bool { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 // The type of this user.
@@ -14108,9 +23354,9 @@ type GetVolumeTypesType struct {
 	Id string `pulumi:"id"`
 	// The Volume type label is for display purposes only.
 	Label string `pulumi:"label"`
-	// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price[0].hourly`).
 	Prices []GetVolumeTypesTypePrice `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices[0].hourly`).
 	RegionPrices []GetVolumeTypesTypeRegionPrice `pulumi:"regionPrices"`
 	// The monthly outbound transfer amount, in MB.
 	Transfer int `pulumi:"transfer"`
@@ -14132,9 +23378,9 @@ type GetVolumeTypesTypeArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Volume type label is for display purposes only.
 	Label pulumi.StringInput `pulumi:"label"`
-	// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price.0.hourly`).
+	// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price[0].hourly`).
 	Prices GetVolumeTypesTypePriceArrayInput `pulumi:"prices"`
-	// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices.0.hourly`).
+	// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices[0].hourly`).
 	RegionPrices GetVolumeTypesTypeRegionPriceArrayInput `pulumi:"regionPrices"`
 	// The monthly outbound transfer amount, in MB.
 	Transfer pulumi.IntInput `pulumi:"transfer"`
@@ -14201,12 +23447,12 @@ func (o GetVolumeTypesTypeOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVolumeTypesType) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price.0.hourly`).
+// (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price[0].hourly`).
 func (o GetVolumeTypesTypeOutput) Prices() GetVolumeTypesTypePriceArrayOutput {
 	return o.ApplyT(func(v GetVolumeTypesType) []GetVolumeTypesTypePrice { return v.Prices }).(GetVolumeTypesTypePriceArrayOutput)
 }
 
-// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices.0.hourly`).
+// (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices[0].hourly`).
 func (o GetVolumeTypesTypeOutput) RegionPrices() GetVolumeTypesTypeRegionPriceArrayOutput {
 	return o.ApplyT(func(v GetVolumeTypesType) []GetVolumeTypesTypeRegionPrice { return v.RegionPrices }).(GetVolumeTypesTypeRegionPriceArrayOutput)
 }
@@ -14237,9 +23483,7 @@ func (o GetVolumeTypesTypeArrayOutput) Index(i pulumi.IntInput) GetVolumeTypesTy
 }
 
 type GetVolumeTypesTypePrice struct {
-	// Cost (in US dollars) per hour.
-	Hourly float64 `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  float64 `pulumi:"hourly"`
 	Monthly float64 `pulumi:"monthly"`
 }
 
@@ -14255,9 +23499,7 @@ type GetVolumeTypesTypePriceInput interface {
 }
 
 type GetVolumeTypesTypePriceArgs struct {
-	// Cost (in US dollars) per hour.
-	Hourly pulumi.Float64Input `pulumi:"hourly"`
-	// Cost (in US dollars) per month.
+	Hourly  pulumi.Float64Input `pulumi:"hourly"`
 	Monthly pulumi.Float64Input `pulumi:"monthly"`
 }
 
@@ -14312,12 +23554,10 @@ func (o GetVolumeTypesTypePriceOutput) ToGetVolumeTypesTypePriceOutputWithContex
 	return o
 }
 
-// Cost (in US dollars) per hour.
 func (o GetVolumeTypesTypePriceOutput) Hourly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetVolumeTypesTypePrice) float64 { return v.Hourly }).(pulumi.Float64Output)
 }
 
-// Cost (in US dollars) per month.
 func (o GetVolumeTypesTypePriceOutput) Monthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetVolumeTypesTypePrice) float64 { return v.Monthly }).(pulumi.Float64Output)
 }
@@ -15580,7 +24820,7 @@ type GetVpcSubnetDatabase struct {
 	Id int `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range string `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 	Ipv6Ranges []GetVpcSubnetDatabaseIpv6Range `pulumi:"ipv6Ranges"`
 }
 
@@ -15600,7 +24840,7 @@ type GetVpcSubnetDatabaseArgs struct {
 	Id pulumi.IntInput `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range pulumi.StringInput `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 	Ipv6Ranges GetVpcSubnetDatabaseIpv6RangeArrayInput `pulumi:"ipv6Ranges"`
 }
 
@@ -15665,7 +24905,7 @@ func (o GetVpcSubnetDatabaseOutput) Ipv4Range() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetDatabase) string { return v.Ipv4Range }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 func (o GetVpcSubnetDatabaseOutput) Ipv6Ranges() GetVpcSubnetDatabaseIpv6RangeArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetDatabase) []GetVpcSubnetDatabaseIpv6Range { return v.Ipv6Ranges }).(GetVpcSubnetDatabaseIpv6RangeArrayOutput)
 }
@@ -15887,7 +25127,7 @@ func (o GetVpcSubnetIpv6ArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetIpv6Ou
 type GetVpcSubnetLinode struct {
 	// The unique id of this VPC subnet.
 	Id int `pulumi:"id"`
-	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes.0.interfaces.0.id`).
+	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes[0].interfaces[0].id`).
 	Interfaces []GetVpcSubnetLinodeInterface `pulumi:"interfaces"`
 }
 
@@ -15905,7 +25145,7 @@ type GetVpcSubnetLinodeInput interface {
 type GetVpcSubnetLinodeArgs struct {
 	// The unique id of this VPC subnet.
 	Id pulumi.IntInput `pulumi:"id"`
-	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes.0.interfaces.0.id`).
+	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes[0].interfaces[0].id`).
 	Interfaces GetVpcSubnetLinodeInterfaceArrayInput `pulumi:"interfaces"`
 }
 
@@ -15965,7 +25205,7 @@ func (o GetVpcSubnetLinodeOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetLinode) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes.0.interfaces.0.id`).
+// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes[0].interfaces[0].id`).
 func (o GetVpcSubnetLinodeOutput) Interfaces() GetVpcSubnetLinodeInterfaceArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetLinode) []GetVpcSubnetLinodeInterface { return v.Interfaces }).(GetVpcSubnetLinodeInterfaceArrayOutput)
 }
@@ -16105,12 +25345,321 @@ func (o GetVpcSubnetLinodeInterfaceArrayOutput) Index(i pulumi.IntInput) GetVpcS
 	}).(GetVpcSubnetLinodeInterfaceOutput)
 }
 
+type GetVpcSubnetNatgateway struct {
+	// (Read-Only List) The addresses of the assigned NAT Gateway.
+	Addresses []string `pulumi:"addresses"`
+	// The unique id of this VPC subnet.
+	Id int `pulumi:"id"`
+	// The label of the assigned NAT Gateway.
+	Label string `pulumi:"label"`
+	// The number of portset assignments on the assigned NAT Gateway.
+	PortsetAssignments int `pulumi:"portsetAssignments"`
+	// The total portset capacity of the assigned NAT Gateway.
+	PortsetCapacity int `pulumi:"portsetCapacity"`
+	// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+	Portsets []GetVpcSubnetNatgatewayPortset `pulumi:"portsets"`
+}
+
+// GetVpcSubnetNatgatewayInput is an input type that accepts GetVpcSubnetNatgatewayArgs and GetVpcSubnetNatgatewayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetNatgatewayInput` via:
+//
+//	GetVpcSubnetNatgatewayArgs{...}
+type GetVpcSubnetNatgatewayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetNatgatewayOutput() GetVpcSubnetNatgatewayOutput
+	ToGetVpcSubnetNatgatewayOutputWithContext(context.Context) GetVpcSubnetNatgatewayOutput
+}
+
+type GetVpcSubnetNatgatewayArgs struct {
+	// (Read-Only List) The addresses of the assigned NAT Gateway.
+	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
+	// The unique id of this VPC subnet.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the assigned NAT Gateway.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The number of portset assignments on the assigned NAT Gateway.
+	PortsetAssignments pulumi.IntInput `pulumi:"portsetAssignments"`
+	// The total portset capacity of the assigned NAT Gateway.
+	PortsetCapacity pulumi.IntInput `pulumi:"portsetCapacity"`
+	// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+	Portsets GetVpcSubnetNatgatewayPortsetArrayInput `pulumi:"portsets"`
+}
+
+func (GetVpcSubnetNatgatewayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgateway)(nil)).Elem()
+}
+
+func (i GetVpcSubnetNatgatewayArgs) ToGetVpcSubnetNatgatewayOutput() GetVpcSubnetNatgatewayOutput {
+	return i.ToGetVpcSubnetNatgatewayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetNatgatewayArgs) ToGetVpcSubnetNatgatewayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetNatgatewayOutput)
+}
+
+type GetVpcSubnetNatgatewayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetNatgatewayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgateway)(nil)).Elem()
+}
+
+func (o GetVpcSubnetNatgatewayOutput) ToGetVpcSubnetNatgatewayOutput() GetVpcSubnetNatgatewayOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayOutput) ToGetVpcSubnetNatgatewayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayOutput {
+	return o
+}
+
+// (Read-Only List) The addresses of the assigned NAT Gateway.
+func (o GetVpcSubnetNatgatewayOutput) Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) []string { return v.Addresses }).(pulumi.StringArrayOutput)
+}
+
+// The unique id of this VPC subnet.
+func (o GetVpcSubnetNatgatewayOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the assigned NAT Gateway.
+func (o GetVpcSubnetNatgatewayOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The number of portset assignments on the assigned NAT Gateway.
+func (o GetVpcSubnetNatgatewayOutput) PortsetAssignments() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) int { return v.PortsetAssignments }).(pulumi.IntOutput)
+}
+
+// The total portset capacity of the assigned NAT Gateway.
+func (o GetVpcSubnetNatgatewayOutput) PortsetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) int { return v.PortsetCapacity }).(pulumi.IntOutput)
+}
+
+// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+func (o GetVpcSubnetNatgatewayOutput) Portsets() GetVpcSubnetNatgatewayPortsetArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgateway) []GetVpcSubnetNatgatewayPortset { return v.Portsets }).(GetVpcSubnetNatgatewayPortsetArrayOutput)
+}
+
+type GetVpcSubnetNatgatewayPortset struct {
+	// The address of the portset.
+	Address string `pulumi:"address"`
+	// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+	Ports []GetVpcSubnetNatgatewayPortsetPort `pulumi:"ports"`
+}
+
+// GetVpcSubnetNatgatewayPortsetInput is an input type that accepts GetVpcSubnetNatgatewayPortsetArgs and GetVpcSubnetNatgatewayPortsetOutput values.
+// You can construct a concrete instance of `GetVpcSubnetNatgatewayPortsetInput` via:
+//
+//	GetVpcSubnetNatgatewayPortsetArgs{...}
+type GetVpcSubnetNatgatewayPortsetInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetNatgatewayPortsetOutput
+	ToGetVpcSubnetNatgatewayPortsetOutputWithContext(context.Context) GetVpcSubnetNatgatewayPortsetOutput
+}
+
+type GetVpcSubnetNatgatewayPortsetArgs struct {
+	// The address of the portset.
+	Address pulumi.StringInput `pulumi:"address"`
+	// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+	Ports GetVpcSubnetNatgatewayPortsetPortArrayInput `pulumi:"ports"`
+}
+
+func (GetVpcSubnetNatgatewayPortsetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (i GetVpcSubnetNatgatewayPortsetArgs) ToGetVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetNatgatewayPortsetOutput {
+	return i.ToGetVpcSubnetNatgatewayPortsetOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetNatgatewayPortsetArgs) ToGetVpcSubnetNatgatewayPortsetOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetNatgatewayPortsetOutput)
+}
+
+// GetVpcSubnetNatgatewayPortsetArrayInput is an input type that accepts GetVpcSubnetNatgatewayPortsetArray and GetVpcSubnetNatgatewayPortsetArrayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetNatgatewayPortsetArrayInput` via:
+//
+//	GetVpcSubnetNatgatewayPortsetArray{ GetVpcSubnetNatgatewayPortsetArgs{...} }
+type GetVpcSubnetNatgatewayPortsetArrayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetNatgatewayPortsetArrayOutput
+	ToGetVpcSubnetNatgatewayPortsetArrayOutputWithContext(context.Context) GetVpcSubnetNatgatewayPortsetArrayOutput
+}
+
+type GetVpcSubnetNatgatewayPortsetArray []GetVpcSubnetNatgatewayPortsetInput
+
+func (GetVpcSubnetNatgatewayPortsetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (i GetVpcSubnetNatgatewayPortsetArray) ToGetVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetNatgatewayPortsetArrayOutput {
+	return i.ToGetVpcSubnetNatgatewayPortsetArrayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetNatgatewayPortsetArray) ToGetVpcSubnetNatgatewayPortsetArrayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetNatgatewayPortsetArrayOutput)
+}
+
+type GetVpcSubnetNatgatewayPortsetOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetNatgatewayPortsetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (o GetVpcSubnetNatgatewayPortsetOutput) ToGetVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetNatgatewayPortsetOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetOutput) ToGetVpcSubnetNatgatewayPortsetOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetOutput {
+	return o
+}
+
+// The address of the portset.
+func (o GetVpcSubnetNatgatewayPortsetOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgatewayPortset) string { return v.Address }).(pulumi.StringOutput)
+}
+
+// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+func (o GetVpcSubnetNatgatewayPortsetOutput) Ports() GetVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgatewayPortset) []GetVpcSubnetNatgatewayPortsetPort { return v.Ports }).(GetVpcSubnetNatgatewayPortsetPortArrayOutput)
+}
+
+type GetVpcSubnetNatgatewayPortsetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetNatgatewayPortsetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (o GetVpcSubnetNatgatewayPortsetArrayOutput) ToGetVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetNatgatewayPortsetArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetArrayOutput) ToGetVpcSubnetNatgatewayPortsetArrayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetNatgatewayPortsetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcSubnetNatgatewayPortset {
+		return vs[0].([]GetVpcSubnetNatgatewayPortset)[vs[1].(int)]
+	}).(GetVpcSubnetNatgatewayPortsetOutput)
+}
+
+type GetVpcSubnetNatgatewayPortsetPort struct {
+	// The last port in the range.
+	End int `pulumi:"end"`
+	// The first port in the range.
+	Start int `pulumi:"start"`
+}
+
+// GetVpcSubnetNatgatewayPortsetPortInput is an input type that accepts GetVpcSubnetNatgatewayPortsetPortArgs and GetVpcSubnetNatgatewayPortsetPortOutput values.
+// You can construct a concrete instance of `GetVpcSubnetNatgatewayPortsetPortInput` via:
+//
+//	GetVpcSubnetNatgatewayPortsetPortArgs{...}
+type GetVpcSubnetNatgatewayPortsetPortInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetNatgatewayPortsetPortOutput
+	ToGetVpcSubnetNatgatewayPortsetPortOutputWithContext(context.Context) GetVpcSubnetNatgatewayPortsetPortOutput
+}
+
+type GetVpcSubnetNatgatewayPortsetPortArgs struct {
+	// The last port in the range.
+	End pulumi.IntInput `pulumi:"end"`
+	// The first port in the range.
+	Start pulumi.IntInput `pulumi:"start"`
+}
+
+func (GetVpcSubnetNatgatewayPortsetPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (i GetVpcSubnetNatgatewayPortsetPortArgs) ToGetVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetNatgatewayPortsetPortOutput {
+	return i.ToGetVpcSubnetNatgatewayPortsetPortOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetNatgatewayPortsetPortArgs) ToGetVpcSubnetNatgatewayPortsetPortOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetNatgatewayPortsetPortOutput)
+}
+
+// GetVpcSubnetNatgatewayPortsetPortArrayInput is an input type that accepts GetVpcSubnetNatgatewayPortsetPortArray and GetVpcSubnetNatgatewayPortsetPortArrayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetNatgatewayPortsetPortArrayInput` via:
+//
+//	GetVpcSubnetNatgatewayPortsetPortArray{ GetVpcSubnetNatgatewayPortsetPortArgs{...} }
+type GetVpcSubnetNatgatewayPortsetPortArrayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetNatgatewayPortsetPortArrayOutput
+	ToGetVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(context.Context) GetVpcSubnetNatgatewayPortsetPortArrayOutput
+}
+
+type GetVpcSubnetNatgatewayPortsetPortArray []GetVpcSubnetNatgatewayPortsetPortInput
+
+func (GetVpcSubnetNatgatewayPortsetPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (i GetVpcSubnetNatgatewayPortsetPortArray) ToGetVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return i.ToGetVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetNatgatewayPortsetPortArray) ToGetVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetNatgatewayPortsetPortArrayOutput)
+}
+
+type GetVpcSubnetNatgatewayPortsetPortOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetNatgatewayPortsetPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (o GetVpcSubnetNatgatewayPortsetPortOutput) ToGetVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetNatgatewayPortsetPortOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetPortOutput) ToGetVpcSubnetNatgatewayPortsetPortOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetPortOutput {
+	return o
+}
+
+// The last port in the range.
+func (o GetVpcSubnetNatgatewayPortsetPortOutput) End() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgatewayPortsetPort) int { return v.End }).(pulumi.IntOutput)
+}
+
+// The first port in the range.
+func (o GetVpcSubnetNatgatewayPortsetPortOutput) Start() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetNatgatewayPortsetPort) int { return v.Start }).(pulumi.IntOutput)
+}
+
+type GetVpcSubnetNatgatewayPortsetPortArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetNatgatewayPortsetPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (o GetVpcSubnetNatgatewayPortsetPortArrayOutput) ToGetVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetPortArrayOutput) ToGetVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(ctx context.Context) GetVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetNatgatewayPortsetPortArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetNatgatewayPortsetPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcSubnetNatgatewayPortsetPort {
+		return vs[0].([]GetVpcSubnetNatgatewayPortsetPort)[vs[1].(int)]
+	}).(GetVpcSubnetNatgatewayPortsetPortOutput)
+}
+
 type GetVpcSubnetNodebalancer struct {
 	// The unique id of this VPC subnet.
 	Id int `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range string `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 	Ipv6Ranges []GetVpcSubnetNodebalancerIpv6Range `pulumi:"ipv6Ranges"`
 }
 
@@ -16130,7 +25679,7 @@ type GetVpcSubnetNodebalancerArgs struct {
 	Id pulumi.IntInput `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range pulumi.StringInput `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 	Ipv6Ranges GetVpcSubnetNodebalancerIpv6RangeArrayInput `pulumi:"ipv6Ranges"`
 }
 
@@ -16195,7 +25744,7 @@ func (o GetVpcSubnetNodebalancerOutput) Ipv4Range() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetNodebalancer) string { return v.Ipv4Range }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
 func (o GetVpcSubnetNodebalancerOutput) Ipv6Ranges() GetVpcSubnetNodebalancerIpv6RangeArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetNodebalancer) []GetVpcSubnetNodebalancerIpv6Range { return v.Ipv6Ranges }).(GetVpcSubnetNodebalancerIpv6RangeArrayOutput)
 }
@@ -16435,19 +25984,21 @@ func (o GetVpcSubnetsFilterArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetsFi
 type GetVpcSubnetsVpcSubnet struct {
 	// The date and time when the VPC Subnet was created.
 	Created string `pulumi:"created"`
-	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
 	Databases []GetVpcSubnetsVpcSubnetDatabase `pulumi:"databases"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id int `pulumi:"id"`
 	// The IPv4 range of this subnet in CIDR format.
 	Ipv4 string `pulumi:"ipv4"`
 	// The IPv6 ranges of this subnet.
 	Ipv6s []GetVpcSubnetsVpcSubnetIpv6 `pulumi:"ipv6s"`
-	// The label of the VPC subnet.
+	// The label of the assigned NAT Gateway.
 	Label string `pulumi:"label"`
-	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
 	Linodes []GetVpcSubnetsVpcSubnetLinode `pulumi:"linodes"`
-	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+	// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+	Natgateway GetVpcSubnetsVpcSubnetNatgateway `pulumi:"natgateway"`
+	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
 	Nodebalancers []GetVpcSubnetsVpcSubnetNodebalancer `pulumi:"nodebalancers"`
 	// The date and time when the VPC Subnet was last updated.
 	Updated string `pulumi:"updated"`
@@ -16467,19 +26018,21 @@ type GetVpcSubnetsVpcSubnetInput interface {
 type GetVpcSubnetsVpcSubnetArgs struct {
 	// The date and time when the VPC Subnet was created.
 	Created pulumi.StringInput `pulumi:"created"`
-	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+	// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
 	Databases GetVpcSubnetsVpcSubnetDatabaseArrayInput `pulumi:"databases"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id pulumi.IntInput `pulumi:"id"`
 	// The IPv4 range of this subnet in CIDR format.
 	Ipv4 pulumi.StringInput `pulumi:"ipv4"`
 	// The IPv6 ranges of this subnet.
 	Ipv6s GetVpcSubnetsVpcSubnetIpv6ArrayInput `pulumi:"ipv6s"`
-	// The label of the VPC subnet.
+	// The label of the assigned NAT Gateway.
 	Label pulumi.StringInput `pulumi:"label"`
-	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+	// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
 	Linodes GetVpcSubnetsVpcSubnetLinodeArrayInput `pulumi:"linodes"`
-	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+	// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+	Natgateway GetVpcSubnetsVpcSubnetNatgatewayInput `pulumi:"natgateway"`
+	// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
 	Nodebalancers GetVpcSubnetsVpcSubnetNodebalancerArrayInput `pulumi:"nodebalancers"`
 	// The date and time when the VPC Subnet was last updated.
 	Updated pulumi.StringInput `pulumi:"updated"`
@@ -16541,12 +26094,12 @@ func (o GetVpcSubnetsVpcSubnetOutput) Created() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) string { return v.Created }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
 func (o GetVpcSubnetsVpcSubnetOutput) Databases() GetVpcSubnetsVpcSubnetDatabaseArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) []GetVpcSubnetsVpcSubnetDatabase { return v.Databases }).(GetVpcSubnetsVpcSubnetDatabaseArrayOutput)
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -16561,17 +26114,22 @@ func (o GetVpcSubnetsVpcSubnetOutput) Ipv6s() GetVpcSubnetsVpcSubnetIpv6ArrayOut
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) []GetVpcSubnetsVpcSubnetIpv6 { return v.Ipv6s }).(GetVpcSubnetsVpcSubnetIpv6ArrayOutput)
 }
 
-// The label of the VPC subnet.
+// The label of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
 func (o GetVpcSubnetsVpcSubnetOutput) Linodes() GetVpcSubnetsVpcSubnetLinodeArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) []GetVpcSubnetsVpcSubnetLinode { return v.Linodes }).(GetVpcSubnetsVpcSubnetLinodeArrayOutput)
 }
 
-// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+func (o GetVpcSubnetsVpcSubnetOutput) Natgateway() GetVpcSubnetsVpcSubnetNatgatewayOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) GetVpcSubnetsVpcSubnetNatgateway { return v.Natgateway }).(GetVpcSubnetsVpcSubnetNatgatewayOutput)
+}
+
+// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
 func (o GetVpcSubnetsVpcSubnetOutput) Nodebalancers() GetVpcSubnetsVpcSubnetNodebalancerArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnet) []GetVpcSubnetsVpcSubnetNodebalancer { return v.Nodebalancers }).(GetVpcSubnetsVpcSubnetNodebalancerArrayOutput)
 }
@@ -16602,11 +26160,11 @@ func (o GetVpcSubnetsVpcSubnetArrayOutput) Index(i pulumi.IntInput) GetVpcSubnet
 }
 
 type GetVpcSubnetsVpcSubnetDatabase struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id int `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range string `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 	Ipv6Ranges []GetVpcSubnetsVpcSubnetDatabaseIpv6Range `pulumi:"ipv6Ranges"`
 }
 
@@ -16622,11 +26180,11 @@ type GetVpcSubnetsVpcSubnetDatabaseInput interface {
 }
 
 type GetVpcSubnetsVpcSubnetDatabaseArgs struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id pulumi.IntInput `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range pulumi.StringInput `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 	Ipv6Ranges GetVpcSubnetsVpcSubnetDatabaseIpv6RangeArrayInput `pulumi:"ipv6Ranges"`
 }
 
@@ -16681,7 +26239,7 @@ func (o GetVpcSubnetsVpcSubnetDatabaseOutput) ToGetVpcSubnetsVpcSubnetDatabaseOu
 	return o
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetDatabaseOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetDatabase) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -16691,7 +26249,7 @@ func (o GetVpcSubnetsVpcSubnetDatabaseOutput) Ipv4Range() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetDatabase) string { return v.Ipv4Range }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 func (o GetVpcSubnetsVpcSubnetDatabaseOutput) Ipv6Ranges() GetVpcSubnetsVpcSubnetDatabaseIpv6RangeArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetDatabase) []GetVpcSubnetsVpcSubnetDatabaseIpv6Range { return v.Ipv6Ranges }).(GetVpcSubnetsVpcSubnetDatabaseIpv6RangeArrayOutput)
 }
@@ -16911,9 +26469,9 @@ func (o GetVpcSubnetsVpcSubnetIpv6ArrayOutput) Index(i pulumi.IntInput) GetVpcSu
 }
 
 type GetVpcSubnetsVpcSubnetLinode struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id int `pulumi:"id"`
-	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
 	Interfaces []GetVpcSubnetsVpcSubnetLinodeInterface `pulumi:"interfaces"`
 }
 
@@ -16929,9 +26487,9 @@ type GetVpcSubnetsVpcSubnetLinodeInput interface {
 }
 
 type GetVpcSubnetsVpcSubnetLinodeArgs struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id pulumi.IntInput `pulumi:"id"`
-	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+	// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
 	Interfaces GetVpcSubnetsVpcSubnetLinodeInterfaceArrayInput `pulumi:"interfaces"`
 }
 
@@ -16986,12 +26544,12 @@ func (o GetVpcSubnetsVpcSubnetLinodeOutput) ToGetVpcSubnetsVpcSubnetLinodeOutput
 	return o
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetLinodeOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetLinode) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
 func (o GetVpcSubnetsVpcSubnetLinodeOutput) Interfaces() GetVpcSubnetsVpcSubnetLinodeInterfaceArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetLinode) []GetVpcSubnetsVpcSubnetLinodeInterface { return v.Interfaces }).(GetVpcSubnetsVpcSubnetLinodeInterfaceArrayOutput)
 }
@@ -17021,7 +26579,7 @@ type GetVpcSubnetsVpcSubnetLinodeInterface struct {
 	Active bool `pulumi:"active"`
 	// ID of Linode Config that the interface is associated with. `null` for a Linode Interface.
 	ConfigId int `pulumi:"configId"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id int `pulumi:"id"`
 }
 
@@ -17041,7 +26599,7 @@ type GetVpcSubnetsVpcSubnetLinodeInterfaceArgs struct {
 	Active pulumi.BoolInput `pulumi:"active"`
 	// ID of Linode Config that the interface is associated with. `null` for a Linode Interface.
 	ConfigId pulumi.IntInput `pulumi:"configId"`
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id pulumi.IntInput `pulumi:"id"`
 }
 
@@ -17106,7 +26664,7 @@ func (o GetVpcSubnetsVpcSubnetLinodeInterfaceOutput) ConfigId() pulumi.IntOutput
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetLinodeInterface) int { return v.ConfigId }).(pulumi.IntOutput)
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetLinodeInterfaceOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetLinodeInterface) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -17131,12 +26689,323 @@ func (o GetVpcSubnetsVpcSubnetLinodeInterfaceArrayOutput) Index(i pulumi.IntInpu
 	}).(GetVpcSubnetsVpcSubnetLinodeInterfaceOutput)
 }
 
+type GetVpcSubnetsVpcSubnetNatgateway struct {
+	// (Read-Only List) The addresses of the assigned NAT Gateway.
+	Addresses []string `pulumi:"addresses"`
+	// The ID of the assigned NAT Gateway.
+	Id int `pulumi:"id"`
+	// The label of the assigned NAT Gateway.
+	Label string `pulumi:"label"`
+	// The number of portset assignments on the assigned NAT Gateway.
+	PortsetAssignments int `pulumi:"portsetAssignments"`
+	// The total portset capacity of the assigned NAT Gateway.
+	PortsetCapacity int `pulumi:"portsetCapacity"`
+	// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+	Portsets []GetVpcSubnetsVpcSubnetNatgatewayPortset `pulumi:"portsets"`
+}
+
+// GetVpcSubnetsVpcSubnetNatgatewayInput is an input type that accepts GetVpcSubnetsVpcSubnetNatgatewayArgs and GetVpcSubnetsVpcSubnetNatgatewayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetsVpcSubnetNatgatewayInput` via:
+//
+//	GetVpcSubnetsVpcSubnetNatgatewayArgs{...}
+type GetVpcSubnetsVpcSubnetNatgatewayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetsVpcSubnetNatgatewayOutput() GetVpcSubnetsVpcSubnetNatgatewayOutput
+	ToGetVpcSubnetsVpcSubnetNatgatewayOutputWithContext(context.Context) GetVpcSubnetsVpcSubnetNatgatewayOutput
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayArgs struct {
+	// (Read-Only List) The addresses of the assigned NAT Gateway.
+	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
+	// The ID of the assigned NAT Gateway.
+	Id pulumi.IntInput `pulumi:"id"`
+	// The label of the assigned NAT Gateway.
+	Label pulumi.StringInput `pulumi:"label"`
+	// The number of portset assignments on the assigned NAT Gateway.
+	PortsetAssignments pulumi.IntInput `pulumi:"portsetAssignments"`
+	// The total portset capacity of the assigned NAT Gateway.
+	PortsetCapacity pulumi.IntInput `pulumi:"portsetCapacity"`
+	// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+	Portsets GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayInput `pulumi:"portsets"`
+}
+
+func (GetVpcSubnetsVpcSubnetNatgatewayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgateway)(nil)).Elem()
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayArgs) ToGetVpcSubnetsVpcSubnetNatgatewayOutput() GetVpcSubnetsVpcSubnetNatgatewayOutput {
+	return i.ToGetVpcSubnetsVpcSubnetNatgatewayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayArgs) ToGetVpcSubnetsVpcSubnetNatgatewayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetsVpcSubnetNatgatewayOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetsVpcSubnetNatgatewayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgateway)(nil)).Elem()
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayOutput() GetVpcSubnetsVpcSubnetNatgatewayOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayOutput {
+	return o
+}
+
+// (Read-Only List) The addresses of the assigned NAT Gateway.
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) []string { return v.Addresses }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the assigned NAT Gateway.
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// The label of the assigned NAT Gateway.
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// The number of portset assignments on the assigned NAT Gateway.
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) PortsetAssignments() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) int { return v.PortsetAssignments }).(pulumi.IntOutput)
+}
+
+// The total portset capacity of the assigned NAT Gateway.
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) PortsetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) int { return v.PortsetCapacity }).(pulumi.IntOutput)
+}
+
+// (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+func (o GetVpcSubnetsVpcSubnetNatgatewayOutput) Portsets() GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgateway) []GetVpcSubnetsVpcSubnetNatgatewayPortset { return v.Portsets }).(GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortset struct {
+	// The address of the portset.
+	Address string `pulumi:"address"`
+	// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+	Ports []GetVpcSubnetsVpcSubnetNatgatewayPortsetPort `pulumi:"ports"`
+}
+
+// GetVpcSubnetsVpcSubnetNatgatewayPortsetInput is an input type that accepts GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs and GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput values.
+// You can construct a concrete instance of `GetVpcSubnetsVpcSubnetNatgatewayPortsetInput` via:
+//
+//	GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs{...}
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutputWithContext(context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs struct {
+	// The address of the portset.
+	Address pulumi.StringInput `pulumi:"address"`
+	// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+	Ports GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayInput `pulumi:"ports"`
+}
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput {
+	return i.ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput)
+}
+
+// GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayInput is an input type that accepts GetVpcSubnetsVpcSubnetNatgatewayPortsetArray and GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayInput` via:
+//
+//	GetVpcSubnetsVpcSubnetNatgatewayPortsetArray{ GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs{...} }
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutputWithContext(context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetArray []GetVpcSubnetsVpcSubnetNatgatewayPortsetInput
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetsVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetArray) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput {
+	return i.ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetArray) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput {
+	return o
+}
+
+// The address of the portset.
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput) Address() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgatewayPortset) string { return v.Address }).(pulumi.StringOutput)
+}
+
+// (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput) Ports() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgatewayPortset) []GetVpcSubnetsVpcSubnetNatgatewayPortsetPort {
+		return v.Ports
+	}).(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetsVpcSubnetNatgatewayPortset)(nil)).Elem()
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcSubnetsVpcSubnetNatgatewayPortset {
+		return vs[0].([]GetVpcSubnetsVpcSubnetNatgatewayPortset)[vs[1].(int)]
+	}).(GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPort struct {
+	// The last port in the range.
+	End int `pulumi:"end"`
+	// The first port in the range.
+	Start int `pulumi:"start"`
+}
+
+// GetVpcSubnetsVpcSubnetNatgatewayPortsetPortInput is an input type that accepts GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs and GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput values.
+// You can construct a concrete instance of `GetVpcSubnetsVpcSubnetNatgatewayPortsetPortInput` via:
+//
+//	GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs{...}
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutputWithContext(context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs struct {
+	// The last port in the range.
+	End pulumi.IntInput `pulumi:"end"`
+	// The first port in the range.
+	Start pulumi.IntInput `pulumi:"start"`
+}
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput {
+	return i.ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput)
+}
+
+// GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayInput is an input type that accepts GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray and GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput values.
+// You can construct a concrete instance of `GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayInput` via:
+//
+//	GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray{ GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs{...} }
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput
+	ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray []GetVpcSubnetsVpcSubnetNatgatewayPortsetPortInput
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetsVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return i.ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput {
+	return o
+}
+
+// The last port in the range.
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput) End() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgatewayPortsetPort) int { return v.End }).(pulumi.IntOutput)
+}
+
+// The first port in the range.
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput) Start() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNatgatewayPortsetPort) int { return v.Start }).(pulumi.IntOutput)
+}
+
+type GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcSubnetsVpcSubnetNatgatewayPortsetPort)(nil)).Elem()
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput() GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput) ToGetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutputWithContext(ctx context.Context) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput {
+	return o
+}
+
+func (o GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput) Index(i pulumi.IntInput) GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcSubnetsVpcSubnetNatgatewayPortsetPort {
+		return vs[0].([]GetVpcSubnetsVpcSubnetNatgatewayPortsetPort)[vs[1].(int)]
+	}).(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput)
+}
+
 type GetVpcSubnetsVpcSubnetNodebalancer struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id int `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range string `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 	Ipv6Ranges []GetVpcSubnetsVpcSubnetNodebalancerIpv6Range `pulumi:"ipv6Ranges"`
 }
 
@@ -17152,11 +27021,11 @@ type GetVpcSubnetsVpcSubnetNodebalancerInput interface {
 }
 
 type GetVpcSubnetsVpcSubnetNodebalancerArgs struct {
-	// ID of a NodeBalancer assigned to the VPC Subnet.
+	// The ID of the assigned NAT Gateway.
 	Id pulumi.IntInput `pulumi:"id"`
 	// IPv4 range assigned to the NodeBalancer.
 	Ipv4Range pulumi.StringInput `pulumi:"ipv4Range"`
-	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+	// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 	Ipv6Ranges GetVpcSubnetsVpcSubnetNodebalancerIpv6RangeArrayInput `pulumi:"ipv6Ranges"`
 }
 
@@ -17211,7 +27080,7 @@ func (o GetVpcSubnetsVpcSubnetNodebalancerOutput) ToGetVpcSubnetsVpcSubnetNodeba
 	return o
 }
 
-// ID of a NodeBalancer assigned to the VPC Subnet.
+// The ID of the assigned NAT Gateway.
 func (o GetVpcSubnetsVpcSubnetNodebalancerOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNodebalancer) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -17221,7 +27090,7 @@ func (o GetVpcSubnetsVpcSubnetNodebalancerOutput) Ipv4Range() pulumi.StringOutpu
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNodebalancer) string { return v.Ipv4Range }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
 func (o GetVpcSubnetsVpcSubnetNodebalancerOutput) Ipv6Ranges() GetVpcSubnetsVpcSubnetNodebalancerIpv6RangeArrayOutput {
 	return o.ApplyT(func(v GetVpcSubnetsVpcSubnetNodebalancer) []GetVpcSubnetsVpcSubnetNodebalancerIpv6Range {
 		return v.Ipv6Ranges
@@ -18717,6 +28586,78 @@ func (o GetVpcsVpcSubnetNodebalancerIpv6RangeArrayOutput) Index(i pulumi.IntInpu
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterNetworkingInput)(nil)).Elem(), GetLkeClusterNetworkingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterNetworkingArrayInput)(nil)).Elem(), GetLkeClusterNetworkingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolInput)(nil)).Elem(), GetLkeClusterPoolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolArrayInput)(nil)).Elem(), GetLkeClusterPoolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolAutoscalerInput)(nil)).Elem(), GetLkeClusterPoolAutoscalerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolAutoscalerArrayInput)(nil)).Elem(), GetLkeClusterPoolAutoscalerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolDiskInput)(nil)).Elem(), GetLkeClusterPoolDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolDiskArrayInput)(nil)).Elem(), GetLkeClusterPoolDiskArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolNodeInput)(nil)).Elem(), GetLkeClusterPoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolNodeArrayInput)(nil)).Elem(), GetLkeClusterPoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolTaintInput)(nil)).Elem(), GetLkeClusterPoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClusterPoolTaintArrayInput)(nil)).Elem(), GetLkeClusterPoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClustersFilterInput)(nil)).Elem(), GetLkeClustersFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClustersFilterArrayInput)(nil)).Elem(), GetLkeClustersFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClustersLkeClusterInput)(nil)).Elem(), GetLkeClustersLkeClusterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClustersLkeClusterArrayInput)(nil)).Elem(), GetLkeClustersLkeClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeClustersLkeClusterControlPlaneInput)(nil)).Elem(), GetLkeClustersLkeClusterControlPlaneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolAutoscalerInput)(nil)).Elem(), GetLkeNodePoolAutoscalerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolDiskInput)(nil)).Elem(), GetLkeNodePoolDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolDiskArrayInput)(nil)).Elem(), GetLkeNodePoolDiskArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolNodeInput)(nil)).Elem(), GetLkeNodePoolNodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolNodeArrayInput)(nil)).Elem(), GetLkeNodePoolNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolTaintInput)(nil)).Elem(), GetLkeNodePoolTaintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeNodePoolTaintArrayInput)(nil)).Elem(), GetLkeNodePoolTaintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesFilterInput)(nil)).Elem(), GetLkeTypesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesFilterArrayInput)(nil)).Elem(), GetLkeTypesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypeInput)(nil)).Elem(), GetLkeTypesTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypeArrayInput)(nil)).Elem(), GetLkeTypesTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypePriceInput)(nil)).Elem(), GetLkeTypesTypePriceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypePriceArrayInput)(nil)).Elem(), GetLkeTypesTypePriceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypeRegionPriceInput)(nil)).Elem(), GetLkeTypesTypeRegionPriceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeTypesTypeRegionPriceArrayInput)(nil)).Elem(), GetLkeTypesTypeRegionPriceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeVersionsVersionInput)(nil)).Elem(), GetLkeVersionsVersionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLkeVersionsVersionArrayInput)(nil)).Elem(), GetLkeVersionsVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLocksFilterInput)(nil)).Elem(), GetLocksFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLocksFilterArrayInput)(nil)).Elem(), GetLocksFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLocksLockInput)(nil)).Elem(), GetLocksLockArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLocksLockArrayInput)(nil)).Elem(), GetLocksLockArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMaintenancePoliciesFilterInput)(nil)).Elem(), GetMaintenancePoliciesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMaintenancePoliciesFilterArrayInput)(nil)).Elem(), GetMaintenancePoliciesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMaintenancePoliciesMaintenancePolicyInput)(nil)).Elem(), GetMaintenancePoliciesMaintenancePolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMaintenancePoliciesMaintenancePolicyArrayInput)(nil)).Elem(), GetMaintenancePoliciesMaintenancePolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsFilterInput)(nil)).Elem(), GetMonitorAlertChannelsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsFilterArrayInput)(nil)).Elem(), GetMonitorAlertChannelsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelInput)(nil)).Elem(), GetMonitorAlertChannelsMonitorAlertChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelArrayInput)(nil)).Elem(), GetMonitorAlertChannelsMonitorAlertChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelAlertsInput)(nil)).Elem(), GetMonitorAlertChannelsMonitorAlertChannelAlertsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetailsInput)(nil)).Elem(), GetMonitorAlertChannelsMonitorAlertChannelDetailsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailInput)(nil)).Elem(), GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionAlertChannelInput)(nil)).Elem(), GetMonitorAlertDefinitionAlertChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionAlertChannelArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionAlertChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesInput)(nil)).Elem(), GetMonitorAlertDefinitionEntitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesEntityInput)(nil)).Elem(), GetMonitorAlertDefinitionEntitiesEntityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesEntityArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionEntitiesEntityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesFilterInput)(nil)).Elem(), GetMonitorAlertDefinitionEntitiesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionEntitiesFilterArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionEntitiesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaInput)(nil)).Elem(), GetMonitorAlertDefinitionRuleCriteriaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleInput)(nil)).Elem(), GetMonitorAlertDefinitionRuleCriteriaRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionRuleCriteriaRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterInput)(nil)).Elem(), GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionTriggerConditionsInput)(nil)).Elem(), GetMonitorAlertDefinitionTriggerConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionAlertChannelInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionEntitiesInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionEntitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsInput)(nil)).Elem(), GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsFilterInput)(nil)).Elem(), GetMonitorAlertDefinitionsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorAlertDefinitionsFilterArrayInput)(nil)).Elem(), GetMonitorAlertDefinitionsFilterArray{})
@@ -18735,6 +28676,35 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorLogsStreamsFilterArrayInput)(nil)).Elem(), GetMonitorLogsStreamsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorLogsStreamsStreamInput)(nil)).Elem(), GetMonitorLogsStreamsStreamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitorLogsStreamsStreamArrayInput)(nil)).Elem(), GetMonitorLogsStreamsStreamArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressInput)(nil)).Elem(), GetNatgatewayAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressArrayInput)(nil)).Elem(), GetNatgatewayAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressesAddressInput)(nil)).Elem(), GetNatgatewayAddressesAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressesAddressArrayInput)(nil)).Elem(), GetNatgatewayAddressesAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressesFilterInput)(nil)).Elem(), GetNatgatewayAddressesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayAddressesFilterArrayInput)(nil)).Elem(), GetNatgatewayAddressesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfaceInput)(nil)).Elem(), GetNatgatewayInterfacesInterfaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfaceArrayInput)(nil)).Elem(), GetNatgatewayInterfacesInterfaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfaceLinodeInput)(nil)).Elem(), GetNatgatewayInterfacesInterfaceLinodeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetInput)(nil)).Elem(), GetNatgatewayInterfacesInterfacePortsetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetArrayInput)(nil)).Elem(), GetNatgatewayInterfacesInterfacePortsetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetPortInput)(nil)).Elem(), GetNatgatewayInterfacesInterfacePortsetPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayInterfacesInterfacePortsetPortArrayInput)(nil)).Elem(), GetNatgatewayInterfacesInterfacePortsetPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesFilterInput)(nil)).Elem(), GetNatgatewayTypesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesFilterArrayInput)(nil)).Elem(), GetNatgatewayTypesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypeInput)(nil)).Elem(), GetNatgatewayTypesTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypeArrayInput)(nil)).Elem(), GetNatgatewayTypesTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypePriceInput)(nil)).Elem(), GetNatgatewayTypesTypePriceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypePriceArrayInput)(nil)).Elem(), GetNatgatewayTypesTypePriceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypeRegionPriceInput)(nil)).Elem(), GetNatgatewayTypesTypeRegionPriceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayTypesTypeRegionPriceArrayInput)(nil)).Elem(), GetNatgatewayTypesTypeRegionPriceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewayVpcSubnetInput)(nil)).Elem(), GetNatgatewayVpcSubnetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysFilterInput)(nil)).Elem(), GetNatgatewaysFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysFilterArrayInput)(nil)).Elem(), GetNatgatewaysFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysNatgatewayInput)(nil)).Elem(), GetNatgatewaysNatgatewayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysNatgatewayArrayInput)(nil)).Elem(), GetNatgatewaysNatgatewayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysNatgatewayAddressInput)(nil)).Elem(), GetNatgatewaysNatgatewayAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysNatgatewayAddressArrayInput)(nil)).Elem(), GetNatgatewaysNatgatewayAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNatgatewaysNatgatewayVpcSubnetInput)(nil)).Elem(), GetNatgatewaysNatgatewayVpcSubnetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNbTypesFilterInput)(nil)).Elem(), GetNbTypesFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNbTypesFilterArrayInput)(nil)).Elem(), GetNbTypesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNbTypesTypeInput)(nil)).Elem(), GetNbTypesTypeArgs{})
@@ -18759,6 +28729,42 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkingIpsIpAddressArrayInput)(nil)).Elem(), GetNetworkingIpsIpAddressArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkingIpsIpAddressAssignedEntityInput)(nil)).Elem(), GetNetworkingIpsIpAddressAssignedEntityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkingIpsIpAddressVpcNat11Input)(nil)).Elem(), GetNetworkingIpsIpAddressVpcNat11Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemAccessPolicyLinodeAclInput)(nil)).Elem(), GetNfsFilesystemAccessPolicyLinodeAclArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemAccessPolicyLinodeAclArrayInput)(nil)).Elem(), GetNfsFilesystemAccessPolicyLinodeAclArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemStatsInput)(nil)).Elem(), GetNfsFilesystemStatsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemsFilterInput)(nil)).Elem(), GetNfsFilesystemsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemsFilterArrayInput)(nil)).Elem(), GetNfsFilesystemsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemsNfsFilesystemInput)(nil)).Elem(), GetNfsFilesystemsNfsFilesystemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemsNfsFilesystemArrayInput)(nil)).Elem(), GetNfsFilesystemsNfsFilesystemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsFilesystemsNfsFilesystemStatsInput)(nil)).Elem(), GetNfsFilesystemsNfsFilesystemStatsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultGroupLimitInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigDefaultGroupLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigDefaultUserLimitInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigDefaultUserLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigGroupLimitInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigGroupLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigGroupLimitArrayInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigGroupLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigUserLimitInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigUserLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotaUserGroupConfigUserLimitArrayInput)(nil)).Elem(), GetNfsQuotaUserGroupConfigUserLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasFilterInput)(nil)).Elem(), GetNfsQuotasFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasFilterArrayInput)(nil)).Elem(), GetNfsQuotasFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaInput)(nil)).Elem(), GetNfsQuotasNfsQuotaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaArrayInput)(nil)).Elem(), GetNfsQuotasNfsQuotaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigUserLimitInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayInput)(nil)).Elem(), GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcArrayInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcAclArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclArrayInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcAclArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclSubnetInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcAclSubnetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpaceAccessPolicyVpcAclSubnetArrayInput)(nil)).Elem(), GetNfsSpaceAccessPolicyVpcAclSubnetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpacesFilterInput)(nil)).Elem(), GetNfsSpacesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpacesFilterArrayInput)(nil)).Elem(), GetNfsSpacesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpacesNfsSpaceInput)(nil)).Elem(), GetNfsSpacesNfsSpaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNfsSpacesNfsSpaceArrayInput)(nil)).Elem(), GetNfsSpacesNfsSpaceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeBalancerConfigNodeStatusInput)(nil)).Elem(), GetNodeBalancerConfigNodeStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeBalancerConfigNodeStatusArrayInput)(nil)).Elem(), GetNodeBalancerConfigNodeStatusArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodeBalancerFirewallInput)(nil)).Elem(), GetNodeBalancerFirewallArgs{})
@@ -18964,6 +28970,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetLinodeArrayInput)(nil)).Elem(), GetVpcSubnetLinodeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetLinodeInterfaceInput)(nil)).Elem(), GetVpcSubnetLinodeInterfaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetLinodeInterfaceArrayInput)(nil)).Elem(), GetVpcSubnetLinodeInterfaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNatgatewayInput)(nil)).Elem(), GetVpcSubnetNatgatewayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetInput)(nil)).Elem(), GetVpcSubnetNatgatewayPortsetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetArrayInput)(nil)).Elem(), GetVpcSubnetNatgatewayPortsetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetPortInput)(nil)).Elem(), GetVpcSubnetNatgatewayPortsetPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNatgatewayPortsetPortArrayInput)(nil)).Elem(), GetVpcSubnetNatgatewayPortsetPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNodebalancerInput)(nil)).Elem(), GetVpcSubnetNodebalancerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNodebalancerArrayInput)(nil)).Elem(), GetVpcSubnetNodebalancerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetNodebalancerIpv6RangeInput)(nil)).Elem(), GetVpcSubnetNodebalancerIpv6RangeArgs{})
@@ -18982,6 +28993,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetLinodeArrayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetLinodeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetLinodeInterfaceInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetLinodeInterfaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetLinodeInterfaceArrayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetLinodeInterfaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNatgatewayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNatgatewayPortsetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNatgatewayPortsetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetPortInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNodebalancerInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNodebalancerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNodebalancerArrayInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNodebalancerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetsVpcSubnetNodebalancerIpv6RangeInput)(nil)).Elem(), GetVpcSubnetsVpcSubnetNodebalancerIpv6RangeArgs{})
@@ -19010,6 +29026,78 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcsVpcSubnetNodebalancerArrayInput)(nil)).Elem(), GetVpcsVpcSubnetNodebalancerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcsVpcSubnetNodebalancerIpv6RangeInput)(nil)).Elem(), GetVpcsVpcSubnetNodebalancerIpv6RangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcsVpcSubnetNodebalancerIpv6RangeArrayInput)(nil)).Elem(), GetVpcsVpcSubnetNodebalancerIpv6RangeArray{})
+	pulumi.RegisterOutputType(GetLkeClusterNetworkingOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterNetworkingArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolAutoscalerOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolAutoscalerArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolDiskOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolDiskArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolNodeOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolTaintOutput{})
+	pulumi.RegisterOutputType(GetLkeClusterPoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClustersFilterOutput{})
+	pulumi.RegisterOutputType(GetLkeClustersFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClustersLkeClusterOutput{})
+	pulumi.RegisterOutputType(GetLkeClustersLkeClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeClustersLkeClusterControlPlaneOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolAutoscalerOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolDiskOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolDiskArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolNodeOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolNodeArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolTaintOutput{})
+	pulumi.RegisterOutputType(GetLkeNodePoolTaintArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesFilterOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypeOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypePriceOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypePriceArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypeRegionPriceOutput{})
+	pulumi.RegisterOutputType(GetLkeTypesTypeRegionPriceArrayOutput{})
+	pulumi.RegisterOutputType(GetLkeVersionsVersionOutput{})
+	pulumi.RegisterOutputType(GetLkeVersionsVersionArrayOutput{})
+	pulumi.RegisterOutputType(GetLocksFilterOutput{})
+	pulumi.RegisterOutputType(GetLocksFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetLocksLockOutput{})
+	pulumi.RegisterOutputType(GetLocksLockArrayOutput{})
+	pulumi.RegisterOutputType(GetMaintenancePoliciesFilterOutput{})
+	pulumi.RegisterOutputType(GetMaintenancePoliciesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetMaintenancePoliciesMaintenancePolicyOutput{})
+	pulumi.RegisterOutputType(GetMaintenancePoliciesMaintenancePolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsFilterOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsMonitorAlertChannelOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsMonitorAlertChannelArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsMonitorAlertChannelAlertsOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsMonitorAlertChannelDetailsOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertChannelsMonitorAlertChannelDetailsEmailOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionAlertChannelOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionAlertChannelArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionEntitiesOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionEntitiesEntityOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionEntitiesEntityArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionEntitiesFilterOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionEntitiesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionRuleCriteriaOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionRuleCriteriaRuleOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionRuleCriteriaRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionTriggerConditionsOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionAlertChannelArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionEntitiesOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterOutput{})
+	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionRuleCriteriaRuleDimensionFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsAlertDefinitionTriggerConditionsOutput{})
 	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsFilterOutput{})
 	pulumi.RegisterOutputType(GetMonitorAlertDefinitionsFilterArrayOutput{})
@@ -19028,6 +29116,35 @@ func init() {
 	pulumi.RegisterOutputType(GetMonitorLogsStreamsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetMonitorLogsStreamsStreamOutput{})
 	pulumi.RegisterOutputType(GetMonitorLogsStreamsStreamArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressesAddressOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressesAddressArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressesFilterOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayAddressesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfaceOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfaceArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfaceLinodeOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfacePortsetOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfacePortsetArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfacePortsetPortOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayInterfacesInterfacePortsetPortArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesFilterOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypeOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypePriceOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypePriceArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypeRegionPriceOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayTypesTypeRegionPriceArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewayVpcSubnetOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysFilterOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysNatgatewayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysNatgatewayArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysNatgatewayAddressOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysNatgatewayAddressArrayOutput{})
+	pulumi.RegisterOutputType(GetNatgatewaysNatgatewayVpcSubnetOutput{})
 	pulumi.RegisterOutputType(GetNbTypesFilterOutput{})
 	pulumi.RegisterOutputType(GetNbTypesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetNbTypesTypeOutput{})
@@ -19052,6 +29169,42 @@ func init() {
 	pulumi.RegisterOutputType(GetNetworkingIpsIpAddressArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkingIpsIpAddressAssignedEntityOutput{})
 	pulumi.RegisterOutputType(GetNetworkingIpsIpAddressVpcNat11Output{})
+	pulumi.RegisterOutputType(GetNfsFilesystemAccessPolicyLinodeAclOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemAccessPolicyLinodeAclArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemStatsOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemsFilterOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemsNfsFilesystemOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemsNfsFilesystemArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsFilesystemsNfsFilesystemStatsOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigDefaultGroupLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigDefaultUserLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigGroupLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigGroupLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigUserLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotaUserGroupConfigUserLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasFilterOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigGroupLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitOutput{})
+	pulumi.RegisterOutputType(GetNfsQuotasNfsQuotaUserGroupConfigUserLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcAclOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcAclArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcAclSubnetOutput{})
+	pulumi.RegisterOutputType(GetNfsSpaceAccessPolicyVpcAclSubnetArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsSpacesFilterOutput{})
+	pulumi.RegisterOutputType(GetNfsSpacesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNfsSpacesNfsSpaceOutput{})
+	pulumi.RegisterOutputType(GetNfsSpacesNfsSpaceArrayOutput{})
 	pulumi.RegisterOutputType(GetNodeBalancerConfigNodeStatusOutput{})
 	pulumi.RegisterOutputType(GetNodeBalancerConfigNodeStatusArrayOutput{})
 	pulumi.RegisterOutputType(GetNodeBalancerFirewallOutput{})
@@ -19257,6 +29410,11 @@ func init() {
 	pulumi.RegisterOutputType(GetVpcSubnetLinodeArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetLinodeInterfaceOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetLinodeInterfaceArrayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetNatgatewayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetNatgatewayPortsetOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetNatgatewayPortsetArrayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetNatgatewayPortsetPortOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetNatgatewayPortsetPortArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetNodebalancerOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetNodebalancerArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetNodebalancerIpv6RangeOutput{})
@@ -19275,6 +29433,11 @@ func init() {
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetLinodeArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetLinodeInterfaceOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetLinodeInterfaceArrayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNatgatewayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNatgatewayPortsetOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNatgatewayPortsetArrayOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNatgatewayPortsetPortArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNodebalancerOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNodebalancerArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcSubnetsVpcSubnetNodebalancerIpv6RangeOutput{})
