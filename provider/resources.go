@@ -106,6 +106,8 @@ var removeCountIndexExamples = tfbridge.DocsEdit{
 
 // Provider returns additional overlaid schema and metadata associated with the provider..
 func Provider() tfbridge.ProviderInfo {
+	const stringIDType = "string"
+
 	// Instantiate the Terraform provider
 	p := pfbridge.MuxShimWithPF(context.Background(),
 		shimv2.NewProvider(linode.Provider()),
@@ -156,12 +158,12 @@ func Provider() tfbridge.ProviderInfo {
 		Resources: map[string]*tfbridge.ResourceInfo{
 			"linode_monitor_alert_definition": {
 				Fields: map[string]*tfbridge.SchemaInfo{
-					"id": {Type: "string"},
+					"id": {Type: stringIDType},
 				},
 			},
 			"linode_natgateway": {
 				Fields: map[string]*tfbridge.SchemaInfo{
-					"id": {Type: "string"},
+					"id": {Type: stringIDType},
 				},
 			},
 			"linode_domain": {
@@ -171,7 +173,7 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"linode_producer_image_share_group": {
 				Fields: map[string]*tfbridge.SchemaInfo{
-					"id": {Type: "string"},
+					"id": {Type: stringIDType},
 				},
 			},
 			"linode_nodebalancer":        {Tok: makeResource("NodeBalancer")},
