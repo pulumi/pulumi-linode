@@ -150,9 +150,13 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     /**
      * If true, this user will only have explicit permissions granted.
      * 
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     * 
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      * 
      * The following arguments are sets of entity grants:
+     * 
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      * 
      */
     @Import(name="restricted")
@@ -161,9 +165,13 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return If true, this user will only have explicit permissions granted.
      * 
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     * 
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      * 
      * The following arguments are sets of entity grants:
+     * 
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      * 
      */
     public Optional<Output<Boolean>> restricted() {
@@ -213,6 +221,21 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Boolean>> tfaEnabled() {
         return Optional.ofNullable(this.tfaEnabled);
+    }
+
+    /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     * 
+     */
+    @Import(name="tfaEnforced")
+    private @Nullable Output<Boolean> tfaEnforced;
+
+    /**
+     * @return Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     * 
+     */
+    public Optional<Output<Boolean>> tfaEnforced() {
+        return Optional.ofNullable(this.tfaEnforced);
     }
 
     /**
@@ -290,6 +313,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         this.sshKeys = $.sshKeys;
         this.stackscriptGrants = $.stackscriptGrants;
         this.tfaEnabled = $.tfaEnabled;
+        this.tfaEnforced = $.tfaEnforced;
         this.userType = $.userType;
         this.username = $.username;
         this.volumeGrants = $.volumeGrants;
@@ -545,9 +569,13 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param restricted If true, this user will only have explicit permissions granted.
          * 
+         * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+         * 
          * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
          * 
          * The following arguments are sets of entity grants:
+         * 
+         * Omitting all blocks for an entity grant set removes all grants of that type from the user.
          * 
          * @return builder
          * 
@@ -560,9 +588,13 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param restricted If true, this user will only have explicit permissions granted.
          * 
+         * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+         * 
          * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
          * 
          * The following arguments are sets of entity grants:
+         * 
+         * Omitting all blocks for an entity grant set removes all grants of that type from the user.
          * 
          * @return builder
          * 
@@ -652,6 +684,27 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tfaEnabled(Boolean tfaEnabled) {
             return tfaEnabled(Output.of(tfaEnabled));
+        }
+
+        /**
+         * @param tfaEnforced Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tfaEnforced(@Nullable Output<Boolean> tfaEnforced) {
+            $.tfaEnforced = tfaEnforced;
+            return this;
+        }
+
+        /**
+         * @param tfaEnforced Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tfaEnforced(Boolean tfaEnforced) {
+            return tfaEnforced(Output.of(tfaEnforced));
         }
 
         /**

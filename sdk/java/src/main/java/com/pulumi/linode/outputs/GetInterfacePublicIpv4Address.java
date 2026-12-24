@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublicIpv4Address {
     /**
-     * @return The IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     private String address;
@@ -24,7 +24,7 @@ public final class GetInterfacePublicIpv4Address {
 
     private GetInterfacePublicIpv4Address() {}
     /**
-     * @return The IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     public String address() {

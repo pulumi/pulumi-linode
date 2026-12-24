@@ -10,29 +10,13 @@ import java.util.Objects;
 
 @CustomType
 public final class GetInstanceTypeAddonBackupPrice {
-    /**
-     * @return The cost (in US dollars) per hour to add Backups service.
-     * 
-     */
     private Double hourly;
-    /**
-     * @return The cost (in US dollars) per month to add Backups service.
-     * 
-     */
     private Double monthly;
 
     private GetInstanceTypeAddonBackupPrice() {}
-    /**
-     * @return The cost (in US dollars) per hour to add Backups service.
-     * 
-     */
     public Double hourly() {
         return this.hourly;
     }
-    /**
-     * @return The cost (in US dollars) per month to add Backups service.
-     * 
-     */
     public Double monthly() {
         return this.monthly;
     }

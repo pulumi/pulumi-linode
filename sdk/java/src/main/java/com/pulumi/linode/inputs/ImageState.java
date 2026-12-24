@@ -285,14 +285,14 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      * 
      */
     @Import(name="replications")
     private @Nullable Output<List<ImageReplicationArgs>> replications;
 
     /**
-     * @return (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * @return (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      * 
      */
     public Optional<Output<List<ImageReplicationArgs>>> replications() {
@@ -850,7 +850,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
          * 
          * @return builder
          * 
@@ -861,7 +861,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
          * 
          * @return builder
          * 
@@ -871,7 +871,7 @@ public final class ImageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+         * @param replications (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
          * 
          * @return builder
          * 

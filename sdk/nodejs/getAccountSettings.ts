@@ -58,6 +58,10 @@ export interface GetAccountSettingsResult {
      * A string describing the status of this account’s Object Storage service enrollment.
      */
     readonly objectStorage: string;
+    /**
+     * Whether two-factor authentication is required by default for account users.
+     */
+    readonly tfaEnforced: boolean;
 }
 /**
  * Provides information about Linode account settings.

@@ -14,15 +14,15 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcResult
     {
         /// <summary>
-        /// The IPv4 configuration for the VPC interface.
+        /// (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
         /// </summary>
         public readonly Outputs.GetInterfaceVpcIpv4Result Ipv4;
         /// <summary>
-        /// The IPv6 configuration for the VPC interface.
+        /// (Nested Attribute) IPv6 configuration for the VPC interface.
         /// </summary>
         public readonly Outputs.GetInterfaceVpcIpv6Result Ipv6;
         /// <summary>
-        /// The ID of the VPC subnet.
+        /// The ID of the RDMA VPC subnet.
         /// </summary>
         public readonly int SubnetId;
 

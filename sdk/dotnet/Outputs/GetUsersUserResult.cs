@@ -74,6 +74,10 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly bool TfaEnabled;
         /// <summary>
+        /// Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+        /// </summary>
+        public readonly bool TfaEnforced;
+        /// <summary>
         /// The type of this user.
         /// </summary>
         public readonly string UserType;
@@ -126,6 +130,8 @@ namespace Pulumi.Linode.Outputs
 
             bool tfaEnabled,
 
+            bool tfaEnforced,
+
             string userType,
 
             string username,
@@ -151,6 +157,7 @@ namespace Pulumi.Linode.Outputs
             SshKeys = sshKeys;
             StackscriptGrants = stackscriptGrants;
             TfaEnabled = tfaEnabled;
+            TfaEnforced = tfaEnforced;
             UserType = userType;
             Username = username;
             VerifiedPhoneNumber = verifiedPhoneNumber;

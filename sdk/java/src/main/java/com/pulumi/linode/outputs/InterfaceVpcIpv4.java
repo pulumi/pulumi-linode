@@ -7,9 +7,11 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.linode.outputs.InterfaceVpcIpv4Address;
 import com.pulumi.linode.outputs.InterfaceVpcIpv4AssignedAddress;
 import com.pulumi.linode.outputs.InterfaceVpcIpv4AssignedRange;
+import com.pulumi.linode.outputs.InterfaceVpcIpv4Natgateway;
 import com.pulumi.linode.outputs.InterfaceVpcIpv4Range;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 @CustomType
@@ -29,6 +31,11 @@ public final class InterfaceVpcIpv4 {
      * 
      */
     private @Nullable List<InterfaceVpcIpv4AssignedRange> assignedRanges;
+    /**
+     * @return (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    private @Nullable InterfaceVpcIpv4Natgateway natgateway;
     /**
      * @return IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
      * 
@@ -58,6 +65,13 @@ public final class InterfaceVpcIpv4 {
         return this.assignedRanges == null ? List.of() : this.assignedRanges;
     }
     /**
+     * @return (Computed, Nested Attribute) The NAT gateway serving this VPC interface&#39;s IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     * 
+     */
+    public Optional<InterfaceVpcIpv4Natgateway> natgateway() {
+        return Optional.ofNullable(this.natgateway);
+    }
+    /**
      * @return IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
      * 
      */
@@ -77,6 +91,7 @@ public final class InterfaceVpcIpv4 {
         private @Nullable List<InterfaceVpcIpv4Address> addresses;
         private @Nullable List<InterfaceVpcIpv4AssignedAddress> assignedAddresses;
         private @Nullable List<InterfaceVpcIpv4AssignedRange> assignedRanges;
+        private @Nullable InterfaceVpcIpv4Natgateway natgateway;
         private @Nullable List<InterfaceVpcIpv4Range> ranges;
         public Builder() {}
         public Builder(InterfaceVpcIpv4 defaults) {
@@ -84,6 +99,7 @@ public final class InterfaceVpcIpv4 {
     	      this.addresses = defaults.addresses;
     	      this.assignedAddresses = defaults.assignedAddresses;
     	      this.assignedRanges = defaults.assignedRanges;
+    	      this.natgateway = defaults.natgateway;
     	      this.ranges = defaults.ranges;
         }
 
@@ -115,6 +131,12 @@ public final class InterfaceVpcIpv4 {
             return assignedRanges(List.of(assignedRanges));
         }
         @CustomType.Setter
+        public Builder natgateway(@Nullable InterfaceVpcIpv4Natgateway natgateway) {
+
+            this.natgateway = natgateway;
+            return this;
+        }
+        @CustomType.Setter
         public Builder ranges(@Nullable List<InterfaceVpcIpv4Range> ranges) {
 
             this.ranges = ranges;
@@ -128,6 +150,7 @@ public final class InterfaceVpcIpv4 {
             _resultValue.addresses = addresses;
             _resultValue.assignedAddresses = assignedAddresses;
             _resultValue.assignedRanges = assignedRanges;
+            _resultValue.natgateway = natgateway;
             _resultValue.ranges = ranges;
             return _resultValue;
         }

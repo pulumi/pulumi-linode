@@ -40,7 +40,7 @@ public final class GetProfileResult {
      */
     private String lishAuthMethod;
     /**
-     * @return (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+     * @return (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
      * 
      */
     private List<GetProfileReferral> referrals;
@@ -49,6 +49,11 @@ public final class GetProfileResult {
      * 
      */
     private Boolean restricted;
+    /**
+     * @return Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+     * 
+     */
+    private Boolean tfaEnforced;
     /**
      * @return The profile&#39;s preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.
      * 
@@ -105,7 +110,7 @@ public final class GetProfileResult {
         return this.lishAuthMethod;
     }
     /**
-     * @return (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+     * @return (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
      * 
      */
     public List<GetProfileReferral> referrals() {
@@ -117,6 +122,13 @@ public final class GetProfileResult {
      */
     public Boolean restricted() {
         return this.restricted;
+    }
+    /**
+     * @return Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+     * 
+     */
+    public Boolean tfaEnforced() {
+        return this.tfaEnforced;
     }
     /**
      * @return The profile&#39;s preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.
@@ -157,6 +169,7 @@ public final class GetProfileResult {
         private String lishAuthMethod;
         private List<GetProfileReferral> referrals;
         private Boolean restricted;
+        private Boolean tfaEnforced;
         private String timezone;
         private Boolean twoFactorAuth;
         private String username;
@@ -171,6 +184,7 @@ public final class GetProfileResult {
     	      this.lishAuthMethod = defaults.lishAuthMethod;
     	      this.referrals = defaults.referrals;
     	      this.restricted = defaults.restricted;
+    	      this.tfaEnforced = defaults.tfaEnforced;
     	      this.timezone = defaults.timezone;
     	      this.twoFactorAuth = defaults.twoFactorAuth;
     	      this.username = defaults.username;
@@ -247,6 +261,14 @@ public final class GetProfileResult {
             return this;
         }
         @CustomType.Setter
+        public Builder tfaEnforced(Boolean tfaEnforced) {
+            if (tfaEnforced == null) {
+              throw new MissingRequiredPropertyException("GetProfileResult", "tfaEnforced");
+            }
+            this.tfaEnforced = tfaEnforced;
+            return this;
+        }
+        @CustomType.Setter
         public Builder timezone(String timezone) {
             if (timezone == null) {
               throw new MissingRequiredPropertyException("GetProfileResult", "timezone");
@@ -280,6 +302,7 @@ public final class GetProfileResult {
             _resultValue.lishAuthMethod = lishAuthMethod;
             _resultValue.referrals = referrals;
             _resultValue.restricted = restricted;
+            _resultValue.tfaEnforced = tfaEnforced;
             _resultValue.timezone = timezone;
             _resultValue.twoFactorAuth = twoFactorAuth;
             _resultValue.username = username;

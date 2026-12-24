@@ -121,6 +121,21 @@ public final class AccountSettingsState extends com.pulumi.resources.ResourceArg
         return Optional.ofNullable(this.objectStorage);
     }
 
+    /**
+     * Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     * 
+     */
+    @Import(name="tfaEnforced")
+    private @Nullable Output<Boolean> tfaEnforced;
+
+    /**
+     * @return Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     * 
+     */
+    public Optional<Output<Boolean>> tfaEnforced() {
+        return Optional.ofNullable(this.tfaEnforced);
+    }
+
     private AccountSettingsState() {}
 
     private AccountSettingsState(AccountSettingsState $) {
@@ -131,6 +146,7 @@ public final class AccountSettingsState extends com.pulumi.resources.ResourceArg
         this.managed = $.managed;
         this.networkHelper = $.networkHelper;
         this.objectStorage = $.objectStorage;
+        this.tfaEnforced = $.tfaEnforced;
     }
 
     public static Builder builder() {
@@ -296,6 +312,27 @@ public final class AccountSettingsState extends com.pulumi.resources.ResourceArg
          */
         public Builder objectStorage(String objectStorage) {
             return objectStorage(Output.of(objectStorage));
+        }
+
+        /**
+         * @param tfaEnforced Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tfaEnforced(@Nullable Output<Boolean> tfaEnforced) {
+            $.tfaEnforced = tfaEnforced;
+            return this;
+        }
+
+        /**
+         * @param tfaEnforced Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tfaEnforced(Boolean tfaEnforced) {
+            return tfaEnforced(Output.of(tfaEnforced));
         }
 
         public AccountSettingsState build() {

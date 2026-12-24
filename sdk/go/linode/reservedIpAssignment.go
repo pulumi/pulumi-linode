@@ -72,7 +72,7 @@ type ReservedIpAssignment struct {
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The type of the entity.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s ReservedIpAssignmentVpcNat11ArrayOutput `pulumi:"vpcNat11s"`
 }
 
@@ -138,7 +138,7 @@ type reservedIpAssignmentState struct {
 	Tags []string `pulumi:"tags"`
 	// The type of the entity.
 	Type *string `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s []ReservedIpAssignmentVpcNat11 `pulumi:"vpcNat11s"`
 }
 
@@ -169,7 +169,7 @@ type ReservedIpAssignmentState struct {
 	Tags pulumi.StringArrayInput
 	// The type of the entity.
 	Type pulumi.StringPtrInput
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s ReservedIpAssignmentVpcNat11ArrayInput
 }
 
@@ -362,7 +362,7 @@ func (o ReservedIpAssignmentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedIpAssignment) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 func (o ReservedIpAssignmentOutput) VpcNat11s() ReservedIpAssignmentVpcNat11ArrayOutput {
 	return o.ApplyT(func(v *ReservedIpAssignment) ReservedIpAssignmentVpcNat11ArrayOutput { return v.VpcNat11s }).(ReservedIpAssignmentVpcNat11ArrayOutput)
 }

@@ -13,7 +13,7 @@ namespace Pulumi.Linode.Inputs
     public sealed class VpcSubnetNodebalancerGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         [Input("id", required: true)]
         public Input<int> Id { get; set; } = null!;
@@ -28,7 +28,7 @@ namespace Pulumi.Linode.Inputs
         private InputList<Inputs.VpcSubnetNodebalancerIpv6RangeGetArgs>? _ipv6Ranges;
 
         /// <summary>
-        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+        /// (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
         /// </summary>
         public InputList<Inputs.VpcSubnetNodebalancerIpv6RangeGetArgs> Ipv6Ranges
         {

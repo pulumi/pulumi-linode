@@ -126,6 +126,12 @@ def get_object_storage_endpoints(filters: Optional[Sequence[Union['GetObjectStor
 
     * `s3_endpoint`
 
+    * `country`
+
+    * `region_label`
+
+    * `supported_key_classes`
+
 
     :param _builtins.str order: The order in which results should be returned. (`asc`, `desc`; default `desc`)
     :param _builtins.str order_by: The attribute to order the results by. See the Filterable Fields section for a list of valid fields.
@@ -181,6 +187,12 @@ def get_object_storage_endpoints_output(filters: pulumi.Input[Optional[Sequence[
     * `region`
 
     * `s3_endpoint`
+
+    * `country`
+
+    * `region_label`
+
+    * `supported_key_classes`
 
 
     :param _builtins.str order: The order in which results should be returned. (`asc`, `desc`; default `desc`)

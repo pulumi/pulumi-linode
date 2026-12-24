@@ -35,6 +35,8 @@ import com.pulumi.linode.inputs.GetDatabaseMysqlV2Args;
 import com.pulumi.linode.inputs.GetDatabaseMysqlV2PlainArgs;
 import com.pulumi.linode.inputs.GetDatabasePostgresqlV2Args;
 import com.pulumi.linode.inputs.GetDatabasePostgresqlV2PlainArgs;
+import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+import com.pulumi.linode.inputs.GetDatabaseValkeyV2PlainArgs;
 import com.pulumi.linode.inputs.GetDatabasesArgs;
 import com.pulumi.linode.inputs.GetDatabasesPlainArgs;
 import com.pulumi.linode.inputs.GetDomainArgs;
@@ -119,6 +121,18 @@ import com.pulumi.linode.inputs.GetMonitorLogsStreamHistoryPlainArgs;
 import com.pulumi.linode.inputs.GetMonitorLogsStreamPlainArgs;
 import com.pulumi.linode.inputs.GetMonitorLogsStreamsArgs;
 import com.pulumi.linode.inputs.GetMonitorLogsStreamsPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+import com.pulumi.linode.inputs.GetNatgatewayAddressPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+import com.pulumi.linode.inputs.GetNatgatewayAddressesPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewayArgs;
+import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+import com.pulumi.linode.inputs.GetNatgatewayInterfacesPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewayPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+import com.pulumi.linode.inputs.GetNatgatewayTypesPlainArgs;
+import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+import com.pulumi.linode.inputs.GetNatgatewaysPlainArgs;
 import com.pulumi.linode.inputs.GetNbTypesArgs;
 import com.pulumi.linode.inputs.GetNbTypesPlainArgs;
 import com.pulumi.linode.inputs.GetNetworkTransferPricesArgs;
@@ -127,6 +141,22 @@ import com.pulumi.linode.inputs.GetNetworkingIpArgs;
 import com.pulumi.linode.inputs.GetNetworkingIpPlainArgs;
 import com.pulumi.linode.inputs.GetNetworkingIpsArgs;
 import com.pulumi.linode.inputs.GetNetworkingIpsPlainArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyPlainArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemPlainArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+import com.pulumi.linode.inputs.GetNfsFilesystemsPlainArgs;
+import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+import com.pulumi.linode.inputs.GetNfsQuotaPlainArgs;
+import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+import com.pulumi.linode.inputs.GetNfsQuotasPlainArgs;
+import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyPlainArgs;
+import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+import com.pulumi.linode.inputs.GetNfsSpacePlainArgs;
+import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+import com.pulumi.linode.inputs.GetNfsSpacesPlainArgs;
 import com.pulumi.linode.inputs.GetNodeBalancerArgs;
 import com.pulumi.linode.inputs.GetNodeBalancerConfigArgs;
 import com.pulumi.linode.inputs.GetNodeBalancerConfigPlainArgs;
@@ -211,6 +241,7 @@ import com.pulumi.linode.outputs.GetAccountLoginResult;
 import com.pulumi.linode.outputs.GetAccountLoginsResult;
 import com.pulumi.linode.outputs.GetAccountResult;
 import com.pulumi.linode.outputs.GetAccountSettingsResult;
+import com.pulumi.linode.outputs.GetAccountTfaOptionalUsersResult;
 import com.pulumi.linode.outputs.GetAccountTransferResult;
 import com.pulumi.linode.outputs.GetChildAccountResult;
 import com.pulumi.linode.outputs.GetChildAccountsResult;
@@ -223,6 +254,8 @@ import com.pulumi.linode.outputs.GetDatabaseMysqlConfigResult;
 import com.pulumi.linode.outputs.GetDatabaseMysqlV2Result;
 import com.pulumi.linode.outputs.GetDatabasePostgresqlConfigResult;
 import com.pulumi.linode.outputs.GetDatabasePostgresqlV2Result;
+import com.pulumi.linode.outputs.GetDatabaseValkeyConfigResult;
+import com.pulumi.linode.outputs.GetDatabaseValkeyV2Result;
 import com.pulumi.linode.outputs.GetDatabasesResult;
 import com.pulumi.linode.outputs.GetDomainRecordResult;
 import com.pulumi.linode.outputs.GetDomainResult;
@@ -267,10 +300,25 @@ import com.pulumi.linode.outputs.GetMonitorLogsStreamHistoryResult;
 import com.pulumi.linode.outputs.GetMonitorLogsStreamQuotasResult;
 import com.pulumi.linode.outputs.GetMonitorLogsStreamResult;
 import com.pulumi.linode.outputs.GetMonitorLogsStreamsResult;
+import com.pulumi.linode.outputs.GetNatgatewayAddressResult;
+import com.pulumi.linode.outputs.GetNatgatewayAddressesResult;
+import com.pulumi.linode.outputs.GetNatgatewayInterfacesResult;
+import com.pulumi.linode.outputs.GetNatgatewayResult;
+import com.pulumi.linode.outputs.GetNatgatewaySettingsResult;
+import com.pulumi.linode.outputs.GetNatgatewayTypesResult;
+import com.pulumi.linode.outputs.GetNatgatewaysResult;
 import com.pulumi.linode.outputs.GetNbTypesResult;
 import com.pulumi.linode.outputs.GetNetworkTransferPricesResult;
 import com.pulumi.linode.outputs.GetNetworkingIpResult;
 import com.pulumi.linode.outputs.GetNetworkingIpsResult;
+import com.pulumi.linode.outputs.GetNfsFilesystemAccessPolicyResult;
+import com.pulumi.linode.outputs.GetNfsFilesystemResult;
+import com.pulumi.linode.outputs.GetNfsFilesystemsResult;
+import com.pulumi.linode.outputs.GetNfsQuotaResult;
+import com.pulumi.linode.outputs.GetNfsQuotasResult;
+import com.pulumi.linode.outputs.GetNfsSpaceAccessPolicyResult;
+import com.pulumi.linode.outputs.GetNfsSpaceResult;
+import com.pulumi.linode.outputs.GetNfsSpacesResult;
 import com.pulumi.linode.outputs.GetNodeBalancerConfigResult;
 import com.pulumi.linode.outputs.GetNodeBalancerNodeResult;
 import com.pulumi.linode.outputs.GetNodeBalancerResult;
@@ -2139,6 +2187,293 @@ public final class LinodeFunctions {
      */
     public static CompletableFuture<GetAccountSettingsResult> getAccountSettingsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("linode:index/getAccountSettings:getAccountSettings", TypeShape.of(GetAccountSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsers() {
+        return getAccountTfaOptionalUsers(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsersPlain() {
+        return getAccountTfaOptionalUsersPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsers(InvokeArgs args) {
+        return getAccountTfaOptionalUsers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsersPlain(InvokeArgs args) {
+        return getAccountTfaOptionalUsersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsers(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getAccountTfaOptionalUsers:getAccountTfaOptionalUsers", TypeShape.of(GetAccountTfaOptionalUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsers(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getAccountTfaOptionalUsers:getAccountTfaOptionalUsers", TypeShape.of(GetAccountTfaOptionalUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Lists all users for whom two-factor authentication is optional, regardless of the account enforcement policy.
+     * All result pages are retrieved. An account with no exemptions returns an empty set, not null.
+     * Requires `account:read_only` scope and the `listTfaOptionalUsers` permission.
+     * See the [API documentation](https://techdocs.akamai.com/linode-api/reference/get-account-tfa-optional-users).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getAccountTfaOptionalUsers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("exemptUsers", example.usernames());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountTfaOptionalUsersResult> getAccountTfaOptionalUsersPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getAccountTfaOptionalUsers:getAccountTfaOptionalUsers", TypeShape.of(GetAccountTfaOptionalUsersResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides information about Linode account network transfer utilization for the current month.
@@ -15463,6 +15798,1120 @@ public final class LinodeFunctions {
         return Deployment.getInstance().invokeAsync("linode:index/getDatabasePostgresqlV2:getDatabasePostgresqlV2", TypeShape.of(GetDatabasePostgresqlV2Result.class), args, Utilities.withVersion(options));
     }
     /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static Output<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfig() {
+        return getDatabaseValkeyConfig(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static CompletableFuture<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfigPlain() {
+        return getDatabaseValkeyConfigPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static Output<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfig(InvokeArgs args) {
+        return getDatabaseValkeyConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static CompletableFuture<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfigPlain(InvokeArgs args) {
+        return getDatabaseValkeyConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static Output<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfig(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getDatabaseValkeyConfig:getDatabaseValkeyConfig", TypeShape.of(GetDatabaseValkeyConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static Output<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfig(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getDatabaseValkeyConfig:getDatabaseValkeyConfig", TypeShape.of(GetDatabaseValkeyConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode Valkey Database&#39;s Configuration Options.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-config).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getDatabaseValkeyConfig(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## backupHour
+     * 
+     * * `example` - An example of a valid value for `backupHour`.
+     * * `maximum` - The maximum valid value for `backupHour`.
+     * * `minimum` - The minimum valid value for `backupHour`.
+     * 
+     * ## backupMinute
+     * 
+     * * `example` - An example of a valid value for `backupMinute`.
+     * * `maximum` - The maximum valid value for `backupMinute`.
+     * * `minimum` - The minimum valid value for `backupMinute`.
+     * 
+     * ## frequentSnapshots
+     * 
+     * * `default` - The default boolean value for `frequentSnapshots`.
+     * 
+     * ## valkeyAclChannelsDefault
+     * 
+     * * `enum` - The accepted values for `valkeyAclChannelsDefault`.
+     * 
+     * ## valkeyActiveExpireEffort
+     * 
+     * * `default` - The default value for `valkeyActiveExpireEffort`.
+     * * `maximum` - The maximum valid value for `valkeyActiveExpireEffort`.
+     * * `minimum` - The minimum valid value for `valkeyActiveExpireEffort`.
+     * 
+     * ## valkeyActivedefrag
+     * 
+     * * `default` - The default boolean value for `valkeyActivedefrag`.
+     * 
+     * ## valkeyLfuDecayTime
+     * 
+     * * `default` - The default value for `valkeyLfuDecayTime`.
+     * * `maximum` - The maximum valid value for `valkeyLfuDecayTime`.
+     * * `minimum` - The minimum valid value for `valkeyLfuDecayTime`.
+     * 
+     * ## valkeyLfuLogFactor
+     * 
+     * * `default` - The default value for `valkeyLfuLogFactor`.
+     * * `maximum` - The maximum valid value for `valkeyLfuLogFactor`.
+     * * `minimum` - The minimum valid value for `valkeyLfuLogFactor`.
+     * 
+     * ## valkeyMaxmemoryPolicy
+     * 
+     * * `default` - The default value for `valkeyMaxmemoryPolicy`.
+     * * `enum` - The accepted values for `valkeyMaxmemoryPolicy`.
+     * 
+     * ## valkeyNumberOfDatabases
+     * 
+     * * `example` - An example of a valid value for `valkeyNumberOfDatabases`.
+     * * `maximum` - The maximum valid value for `valkeyNumberOfDatabases`.
+     * * `minimum` - The minimum valid value for `valkeyNumberOfDatabases`.
+     * 
+     * ## valkeyPersistence
+     * 
+     * * `enum` - The accepted values for `valkeyPersistence`. Persistence mode `off` disables backups and forking.
+     * 
+     * ## valkeyPubsubClientOutputBufferLimit
+     * 
+     * * `example` - An example of a valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `maximum` - The maximum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * * `minimum` - The minimum valid value for `valkeyPubsubClientOutputBufferLimit`.
+     * 
+     * ## valkeyTimeout
+     * 
+     * * `default` - The default value for `valkeyTimeout`.
+     * * `maximum` - The maximum valid value for `valkeyTimeout`.
+     * * `minimum` - The minimum valid value for `valkeyTimeout`.
+     * 
+     */
+    public static CompletableFuture<GetDatabaseValkeyConfigResult> getDatabaseValkeyConfigPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getDatabaseValkeyConfig:getDatabaseValkeyConfig", TypeShape.of(GetDatabaseValkeyConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode Valkey Database.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var my-db = LinodeFunctions.getDatabaseValkeyV2(GetDatabaseValkeyV2Args.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## pendingUpdates
+     * 
+     * The following arguments are exposed by each entry in the `pendingUpdates` attribute:
+     * 
+     * * `deadline` - The time when a mandatory update needs to be applied.
+     * 
+     * * `description` - A description of the update.
+     * 
+     * * `plannedFor` - The date and time a maintenance update will be applied.
+     * 
+     * ## updates
+     * 
+     * The following arguments are exposed by the `updates` attribute:
+     * 
+     * * `dayOfWeek` - The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     * 
+     * * `duration` - The maximum maintenance window time in hours. (`4`)
+     * 
+     * * `frequency` - The frequency at which maintenance occurs. (`weekly`)
+     * 
+     * * `hourOfDay` - The hour to begin maintenance based in UTC time. (`0`..`23`)
+     * 
+     * ## privateNetwork
+     * 
+     * The following arguments are exposed by the `privateNetwork` attribute:
+     * 
+     * * `vpcId` - The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     * 
+     * * `subnetId` - The ID of the VPC subnet to restrict access to this database using.
+     * 
+     * * `publicAccess` - If true, clients outside the VPC can connect to the database using a public IP address.
+     * 
+     */
+    public static Output<GetDatabaseValkeyV2Result> getDatabaseValkeyV2(GetDatabaseValkeyV2Args args) {
+        return getDatabaseValkeyV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var my-db = LinodeFunctions.getDatabaseValkeyV2(GetDatabaseValkeyV2Args.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## pendingUpdates
+     * 
+     * The following arguments are exposed by each entry in the `pendingUpdates` attribute:
+     * 
+     * * `deadline` - The time when a mandatory update needs to be applied.
+     * 
+     * * `description` - A description of the update.
+     * 
+     * * `plannedFor` - The date and time a maintenance update will be applied.
+     * 
+     * ## updates
+     * 
+     * The following arguments are exposed by the `updates` attribute:
+     * 
+     * * `dayOfWeek` - The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     * 
+     * * `duration` - The maximum maintenance window time in hours. (`4`)
+     * 
+     * * `frequency` - The frequency at which maintenance occurs. (`weekly`)
+     * 
+     * * `hourOfDay` - The hour to begin maintenance based in UTC time. (`0`..`23`)
+     * 
+     * ## privateNetwork
+     * 
+     * The following arguments are exposed by the `privateNetwork` attribute:
+     * 
+     * * `vpcId` - The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     * 
+     * * `subnetId` - The ID of the VPC subnet to restrict access to this database using.
+     * 
+     * * `publicAccess` - If true, clients outside the VPC can connect to the database using a public IP address.
+     * 
+     */
+    public static CompletableFuture<GetDatabaseValkeyV2Result> getDatabaseValkeyV2Plain(GetDatabaseValkeyV2PlainArgs args) {
+        return getDatabaseValkeyV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode Valkey Database.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var my-db = LinodeFunctions.getDatabaseValkeyV2(GetDatabaseValkeyV2Args.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## pendingUpdates
+     * 
+     * The following arguments are exposed by each entry in the `pendingUpdates` attribute:
+     * 
+     * * `deadline` - The time when a mandatory update needs to be applied.
+     * 
+     * * `description` - A description of the update.
+     * 
+     * * `plannedFor` - The date and time a maintenance update will be applied.
+     * 
+     * ## updates
+     * 
+     * The following arguments are exposed by the `updates` attribute:
+     * 
+     * * `dayOfWeek` - The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     * 
+     * * `duration` - The maximum maintenance window time in hours. (`4`)
+     * 
+     * * `frequency` - The frequency at which maintenance occurs. (`weekly`)
+     * 
+     * * `hourOfDay` - The hour to begin maintenance based in UTC time. (`0`..`23`)
+     * 
+     * ## privateNetwork
+     * 
+     * The following arguments are exposed by the `privateNetwork` attribute:
+     * 
+     * * `vpcId` - The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     * 
+     * * `subnetId` - The ID of the VPC subnet to restrict access to this database using.
+     * 
+     * * `publicAccess` - If true, clients outside the VPC can connect to the database using a public IP address.
+     * 
+     */
+    public static Output<GetDatabaseValkeyV2Result> getDatabaseValkeyV2(GetDatabaseValkeyV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getDatabaseValkeyV2:getDatabaseValkeyV2", TypeShape.of(GetDatabaseValkeyV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode Valkey Database.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var my-db = LinodeFunctions.getDatabaseValkeyV2(GetDatabaseValkeyV2Args.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## pendingUpdates
+     * 
+     * The following arguments are exposed by each entry in the `pendingUpdates` attribute:
+     * 
+     * * `deadline` - The time when a mandatory update needs to be applied.
+     * 
+     * * `description` - A description of the update.
+     * 
+     * * `plannedFor` - The date and time a maintenance update will be applied.
+     * 
+     * ## updates
+     * 
+     * The following arguments are exposed by the `updates` attribute:
+     * 
+     * * `dayOfWeek` - The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     * 
+     * * `duration` - The maximum maintenance window time in hours. (`4`)
+     * 
+     * * `frequency` - The frequency at which maintenance occurs. (`weekly`)
+     * 
+     * * `hourOfDay` - The hour to begin maintenance based in UTC time. (`0`..`23`)
+     * 
+     * ## privateNetwork
+     * 
+     * The following arguments are exposed by the `privateNetwork` attribute:
+     * 
+     * * `vpcId` - The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     * 
+     * * `subnetId` - The ID of the VPC subnet to restrict access to this database using.
+     * 
+     * * `publicAccess` - If true, clients outside the VPC can connect to the database using a public IP address.
+     * 
+     */
+    public static Output<GetDatabaseValkeyV2Result> getDatabaseValkeyV2(GetDatabaseValkeyV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getDatabaseValkeyV2:getDatabaseValkeyV2", TypeShape.of(GetDatabaseValkeyV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode Valkey Database.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-valkey-instance).
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetDatabaseValkeyV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var my-db = LinodeFunctions.getDatabaseValkeyV2(GetDatabaseValkeyV2Args.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## pendingUpdates
+     * 
+     * The following arguments are exposed by each entry in the `pendingUpdates` attribute:
+     * 
+     * * `deadline` - The time when a mandatory update needs to be applied.
+     * 
+     * * `description` - A description of the update.
+     * 
+     * * `plannedFor` - The date and time a maintenance update will be applied.
+     * 
+     * ## updates
+     * 
+     * The following arguments are exposed by the `updates` attribute:
+     * 
+     * * `dayOfWeek` - The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     * 
+     * * `duration` - The maximum maintenance window time in hours. (`4`)
+     * 
+     * * `frequency` - The frequency at which maintenance occurs. (`weekly`)
+     * 
+     * * `hourOfDay` - The hour to begin maintenance based in UTC time. (`0`..`23`)
+     * 
+     * ## privateNetwork
+     * 
+     * The following arguments are exposed by the `privateNetwork` attribute:
+     * 
+     * * `vpcId` - The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     * 
+     * * `subnetId` - The ID of the VPC subnet to restrict access to this database using.
+     * 
+     * * `publicAccess` - If true, clients outside the VPC can connect to the database using a public IP address.
+     * 
+     */
+    public static CompletableFuture<GetDatabaseValkeyV2Result> getDatabaseValkeyV2Plain(GetDatabaseValkeyV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getDatabaseValkeyV2:getDatabaseValkeyV2", TypeShape.of(GetDatabaseValkeyV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Provides information about Linode Managed Databases that match a set of filters.
      * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-databases-instances).
      * 
@@ -22665,18 +24114,428 @@ public final class LinodeFunctions {
     public static CompletableFuture<GetInstancesResult> getInstancesPlain(GetInstancesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("linode:index/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Provides information about a Linode interface.
+     * 
+     * This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+     * 
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode interface.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id("67890")
+     *             .linodeId(12345)
+     *             .build());
+     * 
+     *         ctx.export("interface", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### VPC Interface NAT Gateway Example
+     * 
+     * The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var vpc = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id(vpcLinodeInterface.get("id"))
+     *             .linodeId(my_instance.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddresses", vpc.vpc().ipv4().natgateway().addresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInterfaceResult> getInterface(GetInterfaceArgs args) {
         return getInterface(args, InvokeOptions.Empty);
     }
+    /**
+     * Provides information about a Linode interface.
+     * 
+     * This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+     * 
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode interface.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id("67890")
+     *             .linodeId(12345)
+     *             .build());
+     * 
+     *         ctx.export("interface", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### VPC Interface NAT Gateway Example
+     * 
+     * The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var vpc = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id(vpcLinodeInterface.get("id"))
+     *             .linodeId(my_instance.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddresses", vpc.vpc().ipv4().natgateway().addresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetInterfaceResult> getInterfacePlain(GetInterfacePlainArgs args) {
         return getInterfacePlain(args, InvokeOptions.Empty);
     }
+    /**
+     * Provides information about a Linode interface.
+     * 
+     * This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+     * 
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode interface.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id("67890")
+     *             .linodeId(12345)
+     *             .build());
+     * 
+     *         ctx.export("interface", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### VPC Interface NAT Gateway Example
+     * 
+     * The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var vpc = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id(vpcLinodeInterface.get("id"))
+     *             .linodeId(my_instance.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddresses", vpc.vpc().ipv4().natgateway().addresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInterfaceResult> getInterface(GetInterfaceArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("linode:index/getInterface:getInterface", TypeShape.of(GetInterfaceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Provides information about a Linode interface.
+     * 
+     * This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+     * 
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode interface.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id("67890")
+     *             .linodeId(12345)
+     *             .build());
+     * 
+     *         ctx.export("interface", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### VPC Interface NAT Gateway Example
+     * 
+     * The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var vpc = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id(vpcLinodeInterface.get("id"))
+     *             .linodeId(my_instance.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddresses", vpc.vpc().ipv4().natgateway().addresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetInterfaceResult> getInterface(GetInterfaceArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("linode:index/getInterface:getInterface", TypeShape.of(GetInterfaceResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Provides information about a Linode interface.
+     * 
+     * This data source is specifically for Linode interfaces. For legacy config interfaces, see the `linode.InstanceConfig` resource.
+     * 
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode interface.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id("67890")
+     *             .linodeId(12345)
+     *             .build());
+     * 
+     *         ctx.export("interface", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ### VPC Interface NAT Gateway Example
+     * 
+     * The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetInterfaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var vpc = LinodeFunctions.getInterface(GetInterfaceArgs.builder()
+     *             .id(vpcLinodeInterface.get("id"))
+     *             .linodeId(my_instance.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddresses", vpc.vpc().ipv4().natgateway().addresses());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetInterfaceResult> getInterfacePlain(GetInterfacePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("linode:index/getInterface:getInterface", TypeShape.of(GetInterfaceResult.class), args, Utilities.withVersion(options));
     }
@@ -31541,6 +33400,3279 @@ public final class LinodeFunctions {
     public static CompletableFuture<GetMonitorLogsStreamsResult> getMonitorLogsStreamsPlain(GetMonitorLogsStreamsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("linode:index/getMonitorLogsStreams:getMonitorLogsStreams", TypeShape.of(GetMonitorLogsStreamsResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * Provides information about a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgateway(GetNatgatewayArgs.builder()
+     *             .id(123)
+     *             .build());
+     * 
+     *         ctx.export("natgateway", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     */
+    public static Output<GetNatgatewayResult> getNatgateway(GetNatgatewayArgs args) {
+        return getNatgateway(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgateway(GetNatgatewayArgs.builder()
+     *             .id(123)
+     *             .build());
+     * 
+     *         ctx.export("natgateway", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayResult> getNatgatewayPlain(GetNatgatewayPlainArgs args) {
+        return getNatgatewayPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgateway(GetNatgatewayArgs.builder()
+     *             .id(123)
+     *             .build());
+     * 
+     *         ctx.export("natgateway", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     */
+    public static Output<GetNatgatewayResult> getNatgateway(GetNatgatewayArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgateway:getNatgateway", TypeShape.of(GetNatgatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgateway(GetNatgatewayArgs.builder()
+     *             .id(123)
+     *             .build());
+     * 
+     *         ctx.export("natgateway", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     */
+    public static Output<GetNatgatewayResult> getNatgateway(GetNatgatewayArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgateway:getNatgateway", TypeShape.of(GetNatgatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgateway(GetNatgatewayArgs.builder()
+     *             .id(123)
+     *             .build());
+     * 
+     *         ctx.export("natgateway", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayResult> getNatgatewayPlain(GetNatgatewayPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgateway:getNatgateway", TypeShape.of(GetNatgatewayResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an address assigned to a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-address). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about an address assigned to a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgatewayAddress(GetNatgatewayAddressArgs.builder()
+     *             .natgatewayId(123)
+     *             .address("1.2.3.4")
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddress", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewayAddressResult> getNatgatewayAddress(GetNatgatewayAddressArgs args) {
+        return getNatgatewayAddress(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an address assigned to a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-address). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about an address assigned to a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgatewayAddress(GetNatgatewayAddressArgs.builder()
+     *             .natgatewayId(123)
+     *             .address("1.2.3.4")
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddress", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayAddressResult> getNatgatewayAddressPlain(GetNatgatewayAddressPlainArgs args) {
+        return getNatgatewayAddressPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about an address assigned to a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-address). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about an address assigned to a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgatewayAddress(GetNatgatewayAddressArgs.builder()
+     *             .natgatewayId(123)
+     *             .address("1.2.3.4")
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddress", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewayAddressResult> getNatgatewayAddress(GetNatgatewayAddressArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayAddress:getNatgatewayAddress", TypeShape.of(GetNatgatewayAddressResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an address assigned to a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-address). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about an address assigned to a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgatewayAddress(GetNatgatewayAddressArgs.builder()
+     *             .natgatewayId(123)
+     *             .address("1.2.3.4")
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddress", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewayAddressResult> getNatgatewayAddress(GetNatgatewayAddressArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayAddress:getNatgatewayAddress", TypeShape.of(GetNatgatewayAddressResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about an address assigned to a Linode NAT Gateway.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-address). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about an address assigned to a Linode NAT Gateway.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var foo = LinodeFunctions.getNatgatewayAddress(GetNatgatewayAddressArgs.builder()
+     *             .natgatewayId(123)
+     *             .address("1.2.3.4")
+     *             .build());
+     * 
+     *         ctx.export("natgatewayAddress", foo);
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayAddressResult> getNatgatewayAddressPlain(GetNatgatewayAddressPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgatewayAddress:getNatgatewayAddress", TypeShape.of(GetNatgatewayAddressResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the addresses assigned to a Linode NAT Gateway that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-addresses). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var inUse = LinodeFunctions.getNatgatewayAddresses(GetNatgatewayAddressesArgs.builder()
+     *             .natgatewayId(123)
+     *             .filters(GetNatgatewayAddressesFilterArgs.builder()
+     *                 .name("in_use")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("addressValues", inUse.addresses().stream().map(element -> element.address()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `address`
+     * 
+     * * `inUse`
+     * 
+     */
+    public static Output<GetNatgatewayAddressesResult> getNatgatewayAddresses(GetNatgatewayAddressesArgs args) {
+        return getNatgatewayAddresses(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the addresses assigned to a Linode NAT Gateway that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-addresses). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var inUse = LinodeFunctions.getNatgatewayAddresses(GetNatgatewayAddressesArgs.builder()
+     *             .natgatewayId(123)
+     *             .filters(GetNatgatewayAddressesFilterArgs.builder()
+     *                 .name("in_use")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("addressValues", inUse.addresses().stream().map(element -> element.address()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `address`
+     * 
+     * * `inUse`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayAddressesResult> getNatgatewayAddressesPlain(GetNatgatewayAddressesPlainArgs args) {
+        return getNatgatewayAddressesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the addresses assigned to a Linode NAT Gateway that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-addresses). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var inUse = LinodeFunctions.getNatgatewayAddresses(GetNatgatewayAddressesArgs.builder()
+     *             .natgatewayId(123)
+     *             .filters(GetNatgatewayAddressesFilterArgs.builder()
+     *                 .name("in_use")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("addressValues", inUse.addresses().stream().map(element -> element.address()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `address`
+     * 
+     * * `inUse`
+     * 
+     */
+    public static Output<GetNatgatewayAddressesResult> getNatgatewayAddresses(GetNatgatewayAddressesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayAddresses:getNatgatewayAddresses", TypeShape.of(GetNatgatewayAddressesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the addresses assigned to a Linode NAT Gateway that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-addresses). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var inUse = LinodeFunctions.getNatgatewayAddresses(GetNatgatewayAddressesArgs.builder()
+     *             .natgatewayId(123)
+     *             .filters(GetNatgatewayAddressesFilterArgs.builder()
+     *                 .name("in_use")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("addressValues", inUse.addresses().stream().map(element -> element.address()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `address`
+     * 
+     * * `inUse`
+     * 
+     */
+    public static Output<GetNatgatewayAddressesResult> getNatgatewayAddresses(GetNatgatewayAddressesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayAddresses:getNatgatewayAddresses", TypeShape.of(GetNatgatewayAddressesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the addresses assigned to a Linode NAT Gateway that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-addresses). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayAddressesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var inUse = LinodeFunctions.getNatgatewayAddresses(GetNatgatewayAddressesArgs.builder()
+     *             .natgatewayId(123)
+     *             .filters(GetNatgatewayAddressesFilterArgs.builder()
+     *                 .name("in_use")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("addressValues", inUse.addresses().stream().map(element -> element.address()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `address`
+     * 
+     * * `inUse`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayAddressesResult> getNatgatewayAddressesPlain(GetNatgatewayAddressesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgatewayAddresses:getNatgatewayAddresses", TypeShape.of(GetNatgatewayAddressesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the interfaces attached to a Linode NAT Gateway. When `address` is set, only the interfaces using that public IPv4 address are returned.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-interfaces). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("interfaceIds", all.interfaces().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byAddress = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .address("192.0.2.10")
+     *             .build());
+     * 
+     *         ctx.export("linodeLabels", byAddress.interfaces().stream().map(element -> element.linode().label()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## interfaces
+     * 
+     * The following attributes are exported under each entry of the `interfaces` field:
+     * 
+     * * `id` - The unique ID of the NAT Gateway interface.
+     * 
+     * * `linode` - (Nested Attribute) The Linode the interface belongs to.
+     * 
+     * * `addresses` - (List of Strings) The public IPv4 addresses assigned to the interface.
+     * 
+     * * `portsets` - (Nested Attribute List) The portsets assigned to the interface. May not be available for all accounts.
+     * 
+     * ## linode
+     * 
+     * The following attributes are exported under the `linode` field:
+     * 
+     * * `id` - The ID of the Linode.
+     * 
+     * * `label` - The label of the Linode.
+     * 
+     * * `type` - The type of the attached resource. Always `linode`.
+     * 
+     * * `url` - The API URL of the Linode.
+     * 
+     * ## portsets
+     * 
+     * The following attributes are exported under each entry of the `portsets` field:
+     * 
+     * * `address` - The public IPv4 address the portset belongs to.
+     * 
+     * * `ports` - (Nested Attribute List) The port ranges in this portset.
+     * 
+     * ## ports
+     * 
+     * The following attributes are exported under each entry of the `ports` field:
+     * 
+     * * `start` - The first port in the range.
+     * 
+     * * `end` - The last port in the range.
+     * 
+     */
+    public static Output<GetNatgatewayInterfacesResult> getNatgatewayInterfaces(GetNatgatewayInterfacesArgs args) {
+        return getNatgatewayInterfaces(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the interfaces attached to a Linode NAT Gateway. When `address` is set, only the interfaces using that public IPv4 address are returned.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-interfaces). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("interfaceIds", all.interfaces().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byAddress = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .address("192.0.2.10")
+     *             .build());
+     * 
+     *         ctx.export("linodeLabels", byAddress.interfaces().stream().map(element -> element.linode().label()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## interfaces
+     * 
+     * The following attributes are exported under each entry of the `interfaces` field:
+     * 
+     * * `id` - The unique ID of the NAT Gateway interface.
+     * 
+     * * `linode` - (Nested Attribute) The Linode the interface belongs to.
+     * 
+     * * `addresses` - (List of Strings) The public IPv4 addresses assigned to the interface.
+     * 
+     * * `portsets` - (Nested Attribute List) The portsets assigned to the interface. May not be available for all accounts.
+     * 
+     * ## linode
+     * 
+     * The following attributes are exported under the `linode` field:
+     * 
+     * * `id` - The ID of the Linode.
+     * 
+     * * `label` - The label of the Linode.
+     * 
+     * * `type` - The type of the attached resource. Always `linode`.
+     * 
+     * * `url` - The API URL of the Linode.
+     * 
+     * ## portsets
+     * 
+     * The following attributes are exported under each entry of the `portsets` field:
+     * 
+     * * `address` - The public IPv4 address the portset belongs to.
+     * 
+     * * `ports` - (Nested Attribute List) The port ranges in this portset.
+     * 
+     * ## ports
+     * 
+     * The following attributes are exported under each entry of the `ports` field:
+     * 
+     * * `start` - The first port in the range.
+     * 
+     * * `end` - The last port in the range.
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayInterfacesResult> getNatgatewayInterfacesPlain(GetNatgatewayInterfacesPlainArgs args) {
+        return getNatgatewayInterfacesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the interfaces attached to a Linode NAT Gateway. When `address` is set, only the interfaces using that public IPv4 address are returned.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-interfaces). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("interfaceIds", all.interfaces().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byAddress = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .address("192.0.2.10")
+     *             .build());
+     * 
+     *         ctx.export("linodeLabels", byAddress.interfaces().stream().map(element -> element.linode().label()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## interfaces
+     * 
+     * The following attributes are exported under each entry of the `interfaces` field:
+     * 
+     * * `id` - The unique ID of the NAT Gateway interface.
+     * 
+     * * `linode` - (Nested Attribute) The Linode the interface belongs to.
+     * 
+     * * `addresses` - (List of Strings) The public IPv4 addresses assigned to the interface.
+     * 
+     * * `portsets` - (Nested Attribute List) The portsets assigned to the interface. May not be available for all accounts.
+     * 
+     * ## linode
+     * 
+     * The following attributes are exported under the `linode` field:
+     * 
+     * * `id` - The ID of the Linode.
+     * 
+     * * `label` - The label of the Linode.
+     * 
+     * * `type` - The type of the attached resource. Always `linode`.
+     * 
+     * * `url` - The API URL of the Linode.
+     * 
+     * ## portsets
+     * 
+     * The following attributes are exported under each entry of the `portsets` field:
+     * 
+     * * `address` - The public IPv4 address the portset belongs to.
+     * 
+     * * `ports` - (Nested Attribute List) The port ranges in this portset.
+     * 
+     * ## ports
+     * 
+     * The following attributes are exported under each entry of the `ports` field:
+     * 
+     * * `start` - The first port in the range.
+     * 
+     * * `end` - The last port in the range.
+     * 
+     */
+    public static Output<GetNatgatewayInterfacesResult> getNatgatewayInterfaces(GetNatgatewayInterfacesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayInterfaces:getNatgatewayInterfaces", TypeShape.of(GetNatgatewayInterfacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the interfaces attached to a Linode NAT Gateway. When `address` is set, only the interfaces using that public IPv4 address are returned.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-interfaces). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("interfaceIds", all.interfaces().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byAddress = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .address("192.0.2.10")
+     *             .build());
+     * 
+     *         ctx.export("linodeLabels", byAddress.interfaces().stream().map(element -> element.linode().label()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## interfaces
+     * 
+     * The following attributes are exported under each entry of the `interfaces` field:
+     * 
+     * * `id` - The unique ID of the NAT Gateway interface.
+     * 
+     * * `linode` - (Nested Attribute) The Linode the interface belongs to.
+     * 
+     * * `addresses` - (List of Strings) The public IPv4 addresses assigned to the interface.
+     * 
+     * * `portsets` - (Nested Attribute List) The portsets assigned to the interface. May not be available for all accounts.
+     * 
+     * ## linode
+     * 
+     * The following attributes are exported under the `linode` field:
+     * 
+     * * `id` - The ID of the Linode.
+     * 
+     * * `label` - The label of the Linode.
+     * 
+     * * `type` - The type of the attached resource. Always `linode`.
+     * 
+     * * `url` - The API URL of the Linode.
+     * 
+     * ## portsets
+     * 
+     * The following attributes are exported under each entry of the `portsets` field:
+     * 
+     * * `address` - The public IPv4 address the portset belongs to.
+     * 
+     * * `ports` - (Nested Attribute List) The port ranges in this portset.
+     * 
+     * ## ports
+     * 
+     * The following attributes are exported under each entry of the `ports` field:
+     * 
+     * * `start` - The first port in the range.
+     * 
+     * * `end` - The last port in the range.
+     * 
+     */
+    public static Output<GetNatgatewayInterfacesResult> getNatgatewayInterfaces(GetNatgatewayInterfacesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayInterfaces:getNatgatewayInterfaces", TypeShape.of(GetNatgatewayInterfacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the interfaces attached to a Linode NAT Gateway. When `address` is set, only the interfaces using that public IPv4 address are returned.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-interfaces). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .build());
+     * 
+     *         ctx.export("interfaceIds", all.interfaces().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayInterfacesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byAddress = LinodeFunctions.getNatgatewayInterfaces(GetNatgatewayInterfacesArgs.builder()
+     *             .natgatewayId(example.get("id"))
+     *             .address("192.0.2.10")
+     *             .build());
+     * 
+     *         ctx.export("linodeLabels", byAddress.interfaces().stream().map(element -> element.linode().label()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## interfaces
+     * 
+     * The following attributes are exported under each entry of the `interfaces` field:
+     * 
+     * * `id` - The unique ID of the NAT Gateway interface.
+     * 
+     * * `linode` - (Nested Attribute) The Linode the interface belongs to.
+     * 
+     * * `addresses` - (List of Strings) The public IPv4 addresses assigned to the interface.
+     * 
+     * * `portsets` - (Nested Attribute List) The portsets assigned to the interface. May not be available for all accounts.
+     * 
+     * ## linode
+     * 
+     * The following attributes are exported under the `linode` field:
+     * 
+     * * `id` - The ID of the Linode.
+     * 
+     * * `label` - The label of the Linode.
+     * 
+     * * `type` - The type of the attached resource. Always `linode`.
+     * 
+     * * `url` - The API URL of the Linode.
+     * 
+     * ## portsets
+     * 
+     * The following attributes are exported under each entry of the `portsets` field:
+     * 
+     * * `address` - The public IPv4 address the portset belongs to.
+     * 
+     * * `ports` - (Nested Attribute List) The port ranges in this portset.
+     * 
+     * ## ports
+     * 
+     * The following attributes are exported under each entry of the `ports` field:
+     * 
+     * * `start` - The first port in the range.
+     * 
+     * * `end` - The last port in the range.
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayInterfacesResult> getNatgatewayInterfacesPlain(GetNatgatewayInterfacesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgatewayInterfaces:getNatgatewayInterfaces", TypeShape.of(GetNatgatewayInterfacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewaySettingsResult> getNatgatewaySettings() {
+        return getNatgatewaySettings(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaySettingsResult> getNatgatewaySettingsPlain() {
+        return getNatgatewaySettingsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewaySettingsResult> getNatgatewaySettings(InvokeArgs args) {
+        return getNatgatewaySettings(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaySettingsResult> getNatgatewaySettingsPlain(InvokeArgs args) {
+        return getNatgatewaySettingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewaySettingsResult> getNatgatewaySettings(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewaySettings:getNatgatewaySettings", TypeShape.of(GetNatgatewaySettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNatgatewaySettingsResult> getNatgatewaySettings(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewaySettings:getNatgatewaySettings", TypeShape.of(GetNatgatewaySettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway settings and limits for the current account.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-settings). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var natgw = LinodeFunctions.getNatgatewaySettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("allowedPortsPerInterface", natgw.allowedPortsPerInterfaces());
+     *         ctx.export("maximumReservedAddressesPerNatgateway", natgw.maximumReservedAddressesPerNatgateway());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaySettingsResult> getNatgatewaySettingsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgatewaySettings:getNatgatewaySettings", TypeShape.of(GetNatgatewaySettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static Output<GetNatgatewayTypesResult> getNatgatewayTypes() {
+        return getNatgatewayTypes(GetNatgatewayTypesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayTypesResult> getNatgatewayTypesPlain() {
+        return getNatgatewayTypesPlain(GetNatgatewayTypesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static Output<GetNatgatewayTypesResult> getNatgatewayTypes(GetNatgatewayTypesArgs args) {
+        return getNatgatewayTypes(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayTypesResult> getNatgatewayTypesPlain(GetNatgatewayTypesPlainArgs args) {
+        return getNatgatewayTypesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static Output<GetNatgatewayTypesResult> getNatgatewayTypes(GetNatgatewayTypesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayTypes:getNatgatewayTypes", TypeShape.of(GetNatgatewayTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static Output<GetNatgatewayTypesResult> getNatgatewayTypes(GetNatgatewayTypesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgatewayTypes:getNatgatewayTypes", TypeShape.of(GetNatgatewayTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateway types that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateway-types). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("id")
+     *                 .values("g1-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeLabel", specific.types()[0].label());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var labeled = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .filters(GetNatgatewayTypesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("NAT Gateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("typeIds", labeled.types().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewayTypesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var ordered = LinodeFunctions.getNatgatewayTypes(GetNatgatewayTypesArgs.builder()
+     *             .orderBy("label")
+     *             .order("asc")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewayTypesResult> getNatgatewayTypesPlain(GetNatgatewayTypesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgatewayTypes:getNatgatewayTypes", TypeShape.of(GetNatgatewayTypesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static Output<GetNatgatewaysResult> getNatgateways() {
+        return getNatgateways(GetNatgatewaysArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaysResult> getNatgatewaysPlain() {
+        return getNatgatewaysPlain(GetNatgatewaysPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static Output<GetNatgatewaysResult> getNatgateways(GetNatgatewaysArgs args) {
+        return getNatgateways(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaysResult> getNatgatewaysPlain(GetNatgatewaysPlainArgs args) {
+        return getNatgatewaysPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static Output<GetNatgatewaysResult> getNatgateways(GetNatgatewaysArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgateways:getNatgateways", TypeShape.of(GetNatgatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static Output<GetNatgatewaysResult> getNatgateways(GetNatgatewaysArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNatgateways:getNatgateways", TypeShape.of(GetNatgatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about Linode NAT Gateways that match a set of filters.
+     * For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-natgateways). May not be currently available to all users even under v4beta.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var specific = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("my-natgateway")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayId", specific.natgateways()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNatgatewaysArgs;
+     * import com.pulumi.linode.inputs.GetNatgatewaysFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = LinodeFunctions.getNatgateways(GetNatgatewaysArgs.builder()
+     *             .filters(GetNatgatewaysFilterArgs.builder()
+     *                 .name("region")
+     *                 .values("us-ord")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("natgatewayIds", all.natgateways().stream().map(element -> element.id()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Addresses
+     * 
+     * The following attributes are exported under each entry of the `addresses` field:
+     * 
+     * * `address` - The public IPv4 address assigned to this NAT Gateway.
+     * 
+     * ## vpcSubnet
+     * 
+     * The following attributes are exported under the `vpcSubnet` field:
+     * 
+     * * `id` - The ID of the attached VPC subnet.
+     * 
+     * * `type` - The type of the attached resource. Always `vpcSubnet`.
+     * 
+     * * `url` - The API URL of the attached VPC subnet.
+     * 
+     * * `label` - The label of the VPC subnet.
+     * 
+     * * `vpcId` - The ID of the parent VPC.
+     * 
+     * * `vpcLabel` - The label of the parent VPC.
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     */
+    public static CompletableFuture<GetNatgatewaysResult> getNatgatewaysPlain(GetNatgatewaysPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNatgateways:getNatgateways", TypeShape.of(GetNatgatewaysResult.class), args, Utilities.withVersion(options));
+    }
     public static Output<GetNbTypesResult> getNbTypes() {
         return getNbTypes(GetNbTypesArgs.Empty, InvokeOptions.Empty);
     }
@@ -32497,6 +37629,2655 @@ public final class LinodeFunctions {
      */
     public static CompletableFuture<GetNetworkingIpsResult> getNetworkingIpsPlain(GetNetworkingIpsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("linode:index/getNetworkingIps:getNetworkingIps", TypeShape.of(GetNetworkingIpsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Filesystem.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystem(GetNfsFilesystemArgs.builder()
+     *             .id("67890")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under the `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     */
+    public static Output<GetNfsFilesystemResult> getNfsFilesystem(GetNfsFilesystemArgs args) {
+        return getNfsFilesystem(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NFS Filesystem.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystem(GetNfsFilesystemArgs.builder()
+     *             .id("67890")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under the `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemResult> getNfsFilesystemPlain(GetNfsFilesystemPlainArgs args) {
+        return getNfsFilesystemPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NFS Filesystem.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystem(GetNfsFilesystemArgs.builder()
+     *             .id("67890")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under the `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     */
+    public static Output<GetNfsFilesystemResult> getNfsFilesystem(GetNfsFilesystemArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystem:getNfsFilesystem", TypeShape.of(GetNfsFilesystemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Filesystem.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystem(GetNfsFilesystemArgs.builder()
+     *             .id("67890")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under the `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     */
+    public static Output<GetNfsFilesystemResult> getNfsFilesystem(GetNfsFilesystemArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystem:getNfsFilesystem", TypeShape.of(GetNfsFilesystemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Filesystem.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystem(GetNfsFilesystemArgs.builder()
+     *             .id("67890")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under the `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemResult> getNfsFilesystemPlain(GetNfsFilesystemPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsFilesystem:getNfsFilesystem", TypeShape.of(GetNfsFilesystemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Filesystem. The access policy controls which Linodes can mount the filesystem. Linodes must also be permitted by the parent NFS Space access policy.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * &gt; **Note:** An NFS Filesystem has no access policy until one is first configured; until then, the filesystem follows the NFS Space access policy. In that case, this data source sets `configured` to `false` and all other policy attributes to null. If the same configuration manages the access policy with the `linode.NfsFilesystemAccessPolicy` resource, reference that resource (as in the example below) so that the data source is read after the policy is configured.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .filesystemId(67890)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(testLinodeNfsFilesystemAccessPolicy.get("spaceId"))
+     *             .filesystemId(testLinodeNfsFilesystemAccessPolicy.get("filesystemId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsFilesystemAccessPolicyResult> getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs args) {
+        return getNfsFilesystemAccessPolicy(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Filesystem. The access policy controls which Linodes can mount the filesystem. Linodes must also be permitted by the parent NFS Space access policy.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * &gt; **Note:** An NFS Filesystem has no access policy until one is first configured; until then, the filesystem follows the NFS Space access policy. In that case, this data source sets `configured` to `false` and all other policy attributes to null. If the same configuration manages the access policy with the `linode.NfsFilesystemAccessPolicy` resource, reference that resource (as in the example below) so that the data source is read after the policy is configured.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .filesystemId(67890)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(testLinodeNfsFilesystemAccessPolicy.get("spaceId"))
+     *             .filesystemId(testLinodeNfsFilesystemAccessPolicy.get("filesystemId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemAccessPolicyResult> getNfsFilesystemAccessPolicyPlain(GetNfsFilesystemAccessPolicyPlainArgs args) {
+        return getNfsFilesystemAccessPolicyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Filesystem. The access policy controls which Linodes can mount the filesystem. Linodes must also be permitted by the parent NFS Space access policy.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * &gt; **Note:** An NFS Filesystem has no access policy until one is first configured; until then, the filesystem follows the NFS Space access policy. In that case, this data source sets `configured` to `false` and all other policy attributes to null. If the same configuration manages the access policy with the `linode.NfsFilesystemAccessPolicy` resource, reference that resource (as in the example below) so that the data source is read after the policy is configured.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .filesystemId(67890)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(testLinodeNfsFilesystemAccessPolicy.get("spaceId"))
+     *             .filesystemId(testLinodeNfsFilesystemAccessPolicy.get("filesystemId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsFilesystemAccessPolicyResult> getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystemAccessPolicy:getNfsFilesystemAccessPolicy", TypeShape.of(GetNfsFilesystemAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Filesystem. The access policy controls which Linodes can mount the filesystem. Linodes must also be permitted by the parent NFS Space access policy.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * &gt; **Note:** An NFS Filesystem has no access policy until one is first configured; until then, the filesystem follows the NFS Space access policy. In that case, this data source sets `configured` to `false` and all other policy attributes to null. If the same configuration manages the access policy with the `linode.NfsFilesystemAccessPolicy` resource, reference that resource (as in the example below) so that the data source is read after the policy is configured.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .filesystemId(67890)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(testLinodeNfsFilesystemAccessPolicy.get("spaceId"))
+     *             .filesystemId(testLinodeNfsFilesystemAccessPolicy.get("filesystemId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsFilesystemAccessPolicyResult> getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystemAccessPolicy:getNfsFilesystemAccessPolicy", TypeShape.of(GetNfsFilesystemAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Filesystem. The access policy controls which Linodes can mount the filesystem. Linodes must also be permitted by the parent NFS Space access policy.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * &gt; **Note:** An NFS Filesystem has no access policy until one is first configured; until then, the filesystem follows the NFS Space access policy. In that case, this data source sets `configured` to `false` and all other policy attributes to null. If the same configuration manages the access policy with the `linode.NfsFilesystemAccessPolicy` resource, reference that resource (as in the example below) so that the data source is read after the policy is configured.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Filesystem.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .filesystemId(67890)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsFilesystemAccessPolicy(GetNfsFilesystemAccessPolicyArgs.builder()
+     *             .spaceId(testLinodeNfsFilesystemAccessPolicy.get("spaceId"))
+     *             .filesystemId(testLinodeNfsFilesystemAccessPolicy.get("filesystemId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemAccessPolicyResult> getNfsFilesystemAccessPolicyPlain(GetNfsFilesystemAccessPolicyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsFilesystemAccessPolicy:getNfsFilesystemAccessPolicy", TypeShape.of(GetNfsFilesystemAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Filesystems under an NFS Space that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsFilesystems(GetNfsFilesystemsArgs.builder()
+     *             .spaceId(12345)
+     *             .filters(GetNfsFilesystemsFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("training-data")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsFilesystemId", filtered.nfsFilesystems()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under each `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsFilesystemsResult> getNfsFilesystems(GetNfsFilesystemsArgs args) {
+        return getNfsFilesystems(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Filesystems under an NFS Space that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsFilesystems(GetNfsFilesystemsArgs.builder()
+     *             .spaceId(12345)
+     *             .filters(GetNfsFilesystemsFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("training-data")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsFilesystemId", filtered.nfsFilesystems()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under each `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemsResult> getNfsFilesystemsPlain(GetNfsFilesystemsPlainArgs args) {
+        return getNfsFilesystemsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Filesystems under an NFS Space that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsFilesystems(GetNfsFilesystemsArgs.builder()
+     *             .spaceId(12345)
+     *             .filters(GetNfsFilesystemsFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("training-data")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsFilesystemId", filtered.nfsFilesystems()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under each `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsFilesystemsResult> getNfsFilesystems(GetNfsFilesystemsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystems:getNfsFilesystems", TypeShape.of(GetNfsFilesystemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Filesystems under an NFS Space that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsFilesystems(GetNfsFilesystemsArgs.builder()
+     *             .spaceId(12345)
+     *             .filters(GetNfsFilesystemsFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("training-data")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsFilesystemId", filtered.nfsFilesystems()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under each `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsFilesystemsResult> getNfsFilesystems(GetNfsFilesystemsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsFilesystems:getNfsFilesystems", TypeShape.of(GetNfsFilesystemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Filesystems under an NFS Space that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsArgs;
+     * import com.pulumi.linode.inputs.GetNfsFilesystemsFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsFilesystems(GetNfsFilesystemsArgs.builder()
+     *             .spaceId(12345)
+     *             .filters(GetNfsFilesystemsFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("training-data")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsFilesystemId", filtered.nfsFilesystems()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `region`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## stats
+     * 
+     * The following attributes are exported under each `stats` attribute:
+     * 
+     * * `usedCapacityBytes` - Capacity currently in use, in bytes.
+     * 
+     * * `usedFileCount` - Number of files and directories currently in use.
+     * 
+     * * `collectedAt` - When these statistics were collected.
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsFilesystemsResult> getNfsFilesystemsPlain(GetNfsFilesystemsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsFilesystems:getNfsFilesystems", TypeShape.of(GetNfsFilesystemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Linode NFS Quota.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getNfsQuota(GetNfsQuotaArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .id(789)
+     *             .build());
+     * 
+     *         ctx.export("quotaStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsQuotaResult> getNfsQuota(GetNfsQuotaArgs args) {
+        return getNfsQuota(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Linode NFS Quota.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getNfsQuota(GetNfsQuotaArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .id(789)
+     *             .build());
+     * 
+     *         ctx.export("quotaStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsQuotaResult> getNfsQuotaPlain(GetNfsQuotaPlainArgs args) {
+        return getNfsQuotaPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides details about a Linode NFS Quota.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getNfsQuota(GetNfsQuotaArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .id(789)
+     *             .build());
+     * 
+     *         ctx.export("quotaStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsQuotaResult> getNfsQuota(GetNfsQuotaArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsQuota:getNfsQuota", TypeShape.of(GetNfsQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Linode NFS Quota.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getNfsQuota(GetNfsQuotaArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .id(789)
+     *             .build());
+     * 
+     *         ctx.export("quotaStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsQuotaResult> getNfsQuota(GetNfsQuotaArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsQuota:getNfsQuota", TypeShape.of(GetNfsQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides details about a Linode NFS Quota.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = LinodeFunctions.getNfsQuota(GetNfsQuotaArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .id(789)
+     *             .build());
+     * 
+     *         ctx.export("quotaStatus", example.status());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsQuotaResult> getNfsQuotaPlain(GetNfsQuotaPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsQuota:getNfsQuota", TypeShape.of(GetNfsQuotaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Quotas under an NFS Filesystem that match a set of filters.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+     * import com.pulumi.linode.inputs.GetNfsQuotasFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var root = LinodeFunctions.getNfsQuotas(GetNfsQuotasArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .filters(GetNfsQuotasFilterArgs.builder()
+     *                 .name("is_root")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("rootQuotaId", root.nfsQuotas()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `path`
+     * 
+     * * `isRoot`
+     * 
+     * * `status`
+     * 
+     * * `quotaExceeded`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsQuotasResult> getNfsQuotas(GetNfsQuotasArgs args) {
+        return getNfsQuotas(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Quotas under an NFS Filesystem that match a set of filters.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+     * import com.pulumi.linode.inputs.GetNfsQuotasFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var root = LinodeFunctions.getNfsQuotas(GetNfsQuotasArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .filters(GetNfsQuotasFilterArgs.builder()
+     *                 .name("is_root")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("rootQuotaId", root.nfsQuotas()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `path`
+     * 
+     * * `isRoot`
+     * 
+     * * `status`
+     * 
+     * * `quotaExceeded`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsQuotasResult> getNfsQuotasPlain(GetNfsQuotasPlainArgs args) {
+        return getNfsQuotasPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Quotas under an NFS Filesystem that match a set of filters.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+     * import com.pulumi.linode.inputs.GetNfsQuotasFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var root = LinodeFunctions.getNfsQuotas(GetNfsQuotasArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .filters(GetNfsQuotasFilterArgs.builder()
+     *                 .name("is_root")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("rootQuotaId", root.nfsQuotas()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `path`
+     * 
+     * * `isRoot`
+     * 
+     * * `status`
+     * 
+     * * `quotaExceeded`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsQuotasResult> getNfsQuotas(GetNfsQuotasArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsQuotas:getNfsQuotas", TypeShape.of(GetNfsQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Quotas under an NFS Filesystem that match a set of filters.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+     * import com.pulumi.linode.inputs.GetNfsQuotasFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var root = LinodeFunctions.getNfsQuotas(GetNfsQuotasArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .filters(GetNfsQuotasFilterArgs.builder()
+     *                 .name("is_root")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("rootQuotaId", root.nfsQuotas()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `path`
+     * 
+     * * `isRoot`
+     * 
+     * * `status`
+     * 
+     * * `quotaExceeded`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsQuotasResult> getNfsQuotas(GetNfsQuotasArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsQuotas:getNfsQuotas", TypeShape.of(GetNfsQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Quotas under an NFS Filesystem that match a set of filters.
+     * For more information, see the Linode APIv4 docs. (**Note: v4beta only.**)
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsQuotasArgs;
+     * import com.pulumi.linode.inputs.GetNfsQuotasFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var root = LinodeFunctions.getNfsQuotas(GetNfsQuotasArgs.builder()
+     *             .spaceId(123)
+     *             .filesystemId(456)
+     *             .filters(GetNfsQuotasFilterArgs.builder()
+     *                 .name("is_root")
+     *                 .values("true")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("rootQuotaId", root.nfsQuotas()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `path`
+     * 
+     * * `isRoot`
+     * 
+     * * `status`
+     * 
+     * * `quotaExceeded`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `maxFileCount`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsQuotasResult> getNfsQuotasPlain(GetNfsQuotasPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsQuotas:getNfsQuotas", TypeShape.of(GetNfsQuotasResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Space.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpace(GetNfsSpaceArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceResult> getNfsSpace(GetNfsSpaceArgs args) {
+        return getNfsSpace(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NFS Space.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpace(GetNfsSpaceArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsSpaceResult> getNfsSpacePlain(GetNfsSpacePlainArgs args) {
+        return getNfsSpacePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a Linode NFS Space.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpace(GetNfsSpaceArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceResult> getNfsSpace(GetNfsSpaceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpace:getNfsSpace", TypeShape.of(GetNfsSpaceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Space.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpace(GetNfsSpaceArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceResult> getNfsSpace(GetNfsSpaceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpace:getNfsSpace", TypeShape.of(GetNfsSpaceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a Linode NFS Space.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpace(GetNfsSpaceArgs.builder()
+     *             .id("12345")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsSpaceResult> getNfsSpacePlain(GetNfsSpacePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsSpace:getNfsSpace", TypeShape.of(GetNfsSpaceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Space. The access policy controls which VPCs can reach the NFS Space and the optional mTLS configuration, and applies to all filesystems in the NFS Space. Every NFS Space has an access policy, which is created with the NFS Space and is disabled by default.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceAccessPolicyResult> getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs args) {
+        return getNfsSpaceAccessPolicy(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Space. The access policy controls which VPCs can reach the NFS Space and the optional mTLS configuration, and applies to all filesystems in the NFS Space. Every NFS Space has an access policy, which is created with the NFS Space and is disabled by default.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsSpaceAccessPolicyResult> getNfsSpaceAccessPolicyPlain(GetNfsSpaceAccessPolicyPlainArgs args) {
+        return getNfsSpaceAccessPolicyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Space. The access policy controls which VPCs can reach the NFS Space and the optional mTLS configuration, and applies to all filesystems in the NFS Space. Every NFS Space has an access policy, which is created with the NFS Space and is disabled by default.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceAccessPolicyResult> getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpaceAccessPolicy:getNfsSpaceAccessPolicy", TypeShape.of(GetNfsSpaceAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Space. The access policy controls which VPCs can reach the NFS Space and the optional mTLS configuration, and applies to all filesystems in the NFS Space. Every NFS Space has an access policy, which is created with the NFS Space and is disabled by default.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNfsSpaceAccessPolicyResult> getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpaceAccessPolicy:getNfsSpaceAccessPolicy", TypeShape.of(GetNfsSpaceAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about the access policy of a Linode NFS Space. The access policy controls which VPCs can reach the NFS Space and the optional mTLS configuration, and applies to all filesystems in the NFS Space. Every NFS Space has an access policy, which is created with the NFS Space and is disabled by default.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * The following example shows how one might use this data source to access information about the access policy of a Linode NFS Space.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpaceAccessPolicyArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var test = LinodeFunctions.getNfsSpaceAccessPolicy(GetNfsSpaceAccessPolicyArgs.builder()
+     *             .spaceId(12345)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNfsSpaceAccessPolicyResult> getNfsSpaceAccessPolicyPlain(GetNfsSpaceAccessPolicyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsSpaceAccessPolicy:getNfsSpaceAccessPolicy", TypeShape.of(GetNfsSpaceAccessPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsSpacesResult> getNfsSpaces() {
+        return getNfsSpaces(GetNfsSpacesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsSpacesResult> getNfsSpacesPlain() {
+        return getNfsSpacesPlain(GetNfsSpacesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsSpacesResult> getNfsSpaces(GetNfsSpacesArgs args) {
+        return getNfsSpaces(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsSpacesResult> getNfsSpacesPlain(GetNfsSpacesPlainArgs args) {
+        return getNfsSpacesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsSpacesResult> getNfsSpaces(GetNfsSpacesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpaces:getNfsSpaces", TypeShape.of(GetNfsSpacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static Output<GetNfsSpacesResult> getNfsSpaces(GetNfsSpacesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("linode:index/getNfsSpaces:getNfsSpaces", TypeShape.of(GetNfsSpacesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides information about a list of Linode NFS Spaces that match a set of filters.
+     * For more information, see the Linode APIv4 docs.
+     * 
+     * &gt; **Beta** This data source is in beta and requires the provider `apiVersion` to be set to `v4beta`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.linode.LinodeFunctions;
+     * import com.pulumi.linode.inputs.GetNfsSpacesArgs;
+     * import com.pulumi.linode.inputs.GetNfsSpacesFilterArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = LinodeFunctions.getNfsSpaces(GetNfsSpacesArgs.builder()
+     *             .filters(GetNfsSpacesFilterArgs.builder()
+     *                 .name("label")
+     *                 .values("prod-ml-space")
+     *                 .build())
+     *             .build());
+     * 
+     *         ctx.export("nfsSpaceId", filtered.nfsSpaces()[0].id());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * ## Filterable Fields
+     * 
+     * * `id`
+     * 
+     * * `label`
+     * 
+     * * `description`
+     * 
+     * * `status`
+     * 
+     * * `maxCapacityBytes`
+     * 
+     * * `usedCapacityBytes`
+     * 
+     * ## Filter
+     * 
+     * Each object in the `filter` nested attribute set supports the following arguments:
+     * 
+     * * `name` - (Required) The name of the field to filter by.
+     * 
+     * * `values` - (Required) A list of values for the filter to allow. These values should all be in string form.
+     * 
+     * * `matchBy` - (Optional) The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     * 
+     */
+    public static CompletableFuture<GetNfsSpacesResult> getNfsSpacesPlain(GetNfsSpacesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("linode:index/getNfsSpaces:getNfsSpaces", TypeShape.of(GetNfsSpacesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Provides details about a Linode NodeBalancer.
@@ -34952,6 +42733,12 @@ public final class LinodeFunctions {
      * 
      * * `s3Endpoint`
      * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
+     * 
      */
     public static Output<GetObjectStorageEndpointsResult> getObjectStorageEndpoints() {
         return getObjectStorageEndpoints(GetObjectStorageEndpointsArgs.Empty, InvokeOptions.Empty);
@@ -35038,6 +42825,12 @@ public final class LinodeFunctions {
      * * `region`
      * 
      * * `s3Endpoint`
+     * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
      * 
      */
     public static CompletableFuture<GetObjectStorageEndpointsResult> getObjectStorageEndpointsPlain() {
@@ -35126,6 +42919,12 @@ public final class LinodeFunctions {
      * 
      * * `s3Endpoint`
      * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
+     * 
      */
     public static Output<GetObjectStorageEndpointsResult> getObjectStorageEndpoints(GetObjectStorageEndpointsArgs args) {
         return getObjectStorageEndpoints(args, InvokeOptions.Empty);
@@ -35212,6 +43011,12 @@ public final class LinodeFunctions {
      * * `region`
      * 
      * * `s3Endpoint`
+     * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
      * 
      */
     public static CompletableFuture<GetObjectStorageEndpointsResult> getObjectStorageEndpointsPlain(GetObjectStorageEndpointsPlainArgs args) {
@@ -35300,6 +43105,12 @@ public final class LinodeFunctions {
      * 
      * * `s3Endpoint`
      * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
+     * 
      */
     public static Output<GetObjectStorageEndpointsResult> getObjectStorageEndpoints(GetObjectStorageEndpointsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("linode:index/getObjectStorageEndpoints:getObjectStorageEndpoints", TypeShape.of(GetObjectStorageEndpointsResult.class), args, Utilities.withVersion(options));
@@ -35387,6 +43198,12 @@ public final class LinodeFunctions {
      * 
      * * `s3Endpoint`
      * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
+     * 
      */
     public static Output<GetObjectStorageEndpointsResult> getObjectStorageEndpoints(GetObjectStorageEndpointsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("linode:index/getObjectStorageEndpoints:getObjectStorageEndpoints", TypeShape.of(GetObjectStorageEndpointsResult.class), args, Utilities.withVersion(options));
@@ -35473,6 +43290,12 @@ public final class LinodeFunctions {
      * * `region`
      * 
      * * `s3Endpoint`
+     * 
+     * * `country`
+     * 
+     * * `regionLabel`
+     * 
+     * * `supportedKeyClasses`
      * 
      */
     public static CompletableFuture<GetObjectStorageEndpointsResult> getObjectStorageEndpointsPlain(GetObjectStorageEndpointsPlainArgs args, InvokeOptions options) {
@@ -42894,7 +50717,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static Output<GetUsersResult> getUsers() {
@@ -42954,7 +50779,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static CompletableFuture<GetUsersResult> getUsersPlain() {
@@ -43014,7 +50841,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static Output<GetUsersResult> getUsers(GetUsersArgs args) {
@@ -43074,7 +50903,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static CompletableFuture<GetUsersResult> getUsersPlain(GetUsersPlainArgs args) {
@@ -43134,7 +50965,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static Output<GetUsersResult> getUsers(GetUsersArgs args, InvokeOptions options) {
@@ -43194,7 +51027,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static Output<GetUsersResult> getUsers(GetUsersArgs args, InvokeOutputOptions options) {
@@ -43254,7 +51089,9 @@ public final class LinodeFunctions {
      * 
      * * `tfaEnabled`
      * 
-     * * `verfiedPhoneNumber`
+     * * `tfaEnforced`
+     * 
+     * * `verifiedPhoneNumber`
      * 
      */
     public static CompletableFuture<GetUsersResult> getUsersPlain(GetUsersPlainArgs args, InvokeOptions options) {

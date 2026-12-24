@@ -79,7 +79,7 @@ type InstanceIp struct {
 	SubnetMask pulumi.StringOutput `pulumi:"subnetMask"`
 	// The type of IP address. (`ipv4`, `ipv6`, `ipv6/pool`, `ipv6/range`)
 	Type pulumi.StringOutput `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s InstanceIpVpcNat11ArrayOutput `pulumi:"vpcNat11s"`
 }
 
@@ -136,7 +136,7 @@ type instanceIpState struct {
 	SubnetMask *string `pulumi:"subnetMask"`
 	// The type of IP address. (`ipv4`, `ipv6`, `ipv6/pool`, `ipv6/range`)
 	Type *string `pulumi:"type"`
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s []InstanceIpVpcNat11 `pulumi:"vpcNat11s"`
 }
 
@@ -161,7 +161,7 @@ type InstanceIpState struct {
 	SubnetMask pulumi.StringPtrInput
 	// The type of IP address. (`ipv4`, `ipv6`, `ipv6/pool`, `ipv6/range`)
 	Type pulumi.StringPtrInput
-	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+	// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 	VpcNat11s InstanceIpVpcNat11ArrayInput
 }
 
@@ -335,7 +335,7 @@ func (o InstanceIpOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceIp) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+// (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
 func (o InstanceIpOutput) VpcNat11s() InstanceIpVpcNat11ArrayOutput {
 	return o.ApplyT(func(v *InstanceIp) InstanceIpVpcNat11ArrayOutput { return v.VpcNat11s }).(InstanceIpVpcNat11ArrayOutput)
 }

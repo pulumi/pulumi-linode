@@ -70,6 +70,32 @@ namespace Pulumi.Linode
     /// 
     /// });
     /// ```
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Linode = Pulumi.Linode;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Linode.Natgateway("test", new()
+    ///     {
+    ///         Label = "test-natgateway",
+    ///         Region = "us-mia",
+    ///         DefaultPortsPerInterface = 4096,
+    ///         UseAutoscaling = true,
+    ///     });
+    /// 
+    ///     var testVpcSubnet = new Linode.VpcSubnet("test", new()
+    ///     {
+    ///         VpcId = testLinodeVpc.Id,
+    ///         Label = "test-subnet",
+    ///         Ipv4 = "10.0.0.0/24",
+    ///         NatgatewayId = test.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///     });
+    /// 
+    /// });
+    /// ```
     /// 
     /// ## IPv6
     /// 
@@ -99,7 +125,7 @@ namespace Pulumi.Linode
         public Output<string> Created { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         /// </summary>
         [Output("databases")]
         public Output<ImmutableArray<Outputs.VpcSubnetDatabase>> Databases { get; private set; } = null!;
@@ -125,13 +151,25 @@ namespace Pulumi.Linode
         public Output<string> Label { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         /// </summary>
         [Output("linodes")]
         public Output<ImmutableArray<Outputs.VpcSubnetLinode>> Linodes { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        /// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        /// </summary>
+        [Output("natgatewayDetails")]
+        public Output<Outputs.VpcSubnetNatgatewayDetails> NatgatewayDetails { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `Null`, unassigns any NAT Gateway from the subnet.
+        /// </summary>
+        [Output("natgatewayId")]
+        public Output<int?> NatgatewayId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         /// </summary>
         [Output("nodebalancers")]
         public Output<ImmutableArray<Outputs.VpcSubnetNodebalancer>> Nodebalancers { get; private set; } = null!;
@@ -227,6 +265,12 @@ namespace Pulumi.Linode
         public Input<string> Label { get; set; } = null!;
 
         /// <summary>
+        /// The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `Null`, unassigns any NAT Gateway from the subnet.
+        /// </summary>
+        [Input("natgatewayId")]
+        public Input<int>? NatgatewayId { get; set; }
+
+        /// <summary>
         /// The id of the parent VPC for this VPC subnet.
         /// </summary>
         [Input("vpcId", required: true)]
@@ -250,7 +294,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.VpcSubnetDatabaseGetArgs>? _databases;
 
         /// <summary>
-        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         /// </summary>
         public InputList<Inputs.VpcSubnetDatabaseGetArgs> Databases
         {
@@ -288,7 +332,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.VpcSubnetLinodeGetArgs>? _linodes;
 
         /// <summary>
-        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         /// </summary>
         public InputList<Inputs.VpcSubnetLinodeGetArgs> Linodes
         {
@@ -296,11 +340,23 @@ namespace Pulumi.Linode
             set => _linodes = value;
         }
 
+        /// <summary>
+        /// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        /// </summary>
+        [Input("natgatewayDetails")]
+        public Input<Inputs.VpcSubnetNatgatewayDetailsGetArgs>? NatgatewayDetails { get; set; }
+
+        /// <summary>
+        /// The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `Null`, unassigns any NAT Gateway from the subnet.
+        /// </summary>
+        [Input("natgatewayId")]
+        public Input<int>? NatgatewayId { get; set; }
+
         [Input("nodebalancers")]
         private InputList<Inputs.VpcSubnetNodebalancerGetArgs>? _nodebalancers;
 
         /// <summary>
-        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         /// </summary>
         public InputList<Inputs.VpcSubnetNodebalancerGetArgs> Nodebalancers
         {

@@ -62,10 +62,12 @@ type GetProfileResult struct {
 	IpWhitelistEnabled bool `pulumi:"ipWhitelistEnabled"`
 	// The methods of authentication allowed when connecting via Lish. 'keys_only' is the most secure with the intent to use Lish, and 'disabled' is recommended for users that will not use Lish at all.
 	LishAuthMethod string `pulumi:"lishAuthMethod"`
-	// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+	// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
 	Referrals []GetProfileReferral `pulumi:"referrals"`
 	// If true, the user has restrictions on what can be accessed on the Account.
 	Restricted bool `pulumi:"restricted"`
+	// Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+	TfaEnforced bool `pulumi:"tfaEnforced"`
 	// The profile's preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.
 	Timezone string `pulumi:"timezone"`
 	// If true, logins from untrusted computers will require Two Factor Authentication.
@@ -123,7 +125,7 @@ func (o GetProfileResultOutput) LishAuthMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProfileResult) string { return v.LishAuthMethod }).(pulumi.StringOutput)
 }
 
-// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+// (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
 func (o GetProfileResultOutput) Referrals() GetProfileReferralArrayOutput {
 	return o.ApplyT(func(v GetProfileResult) []GetProfileReferral { return v.Referrals }).(GetProfileReferralArrayOutput)
 }
@@ -131,6 +133,11 @@ func (o GetProfileResultOutput) Referrals() GetProfileReferralArrayOutput {
 // If true, the user has restrictions on what can be accessed on the Account.
 func (o GetProfileResultOutput) Restricted() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetProfileResult) bool { return v.Restricted }).(pulumi.BoolOutput)
+}
+
+// Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+func (o GetProfileResultOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProfileResult) bool { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 // The profile's preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.

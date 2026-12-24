@@ -183,7 +183,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
      * 
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      * 
-     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      * 
      */
     @Import(name="versioning")
@@ -194,7 +194,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
      * 
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      * 
-     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      * 
      */
     public Optional<Output<Boolean>> versioning() {
@@ -468,7 +468,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
          * 
          * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
          * 
-         * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+         * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
          * 
          * @return builder
          * 
@@ -483,7 +483,7 @@ public final class ObjectStorageBucketArgs extends com.pulumi.resources.Resource
          * 
          * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
          * 
-         * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+         * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
          * 
          * @return builder
          * 

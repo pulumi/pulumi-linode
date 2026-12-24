@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.linode.outputs.GetVpcSubnetDatabase;
 import com.pulumi.linode.outputs.GetVpcSubnetIpv6;
 import com.pulumi.linode.outputs.GetVpcSubnetLinode;
+import com.pulumi.linode.outputs.GetVpcSubnetNatgateway;
 import com.pulumi.linode.outputs.GetVpcSubnetNodebalancer;
 import java.lang.Integer;
 import java.lang.String;
@@ -22,12 +23,12 @@ public final class GetVpcSubnetResult {
      */
     private String created;
     /**
-     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      * 
      */
     private List<GetVpcSubnetDatabase> databases;
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private String id;
@@ -38,17 +39,22 @@ public final class GetVpcSubnetResult {
     private String ipv4;
     private List<GetVpcSubnetIpv6> ipv6s;
     /**
-     * @return The label of the VPC subnet.
+     * @return The label of the assigned NAT Gateway.
      * 
      */
     private String label;
     /**
-     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      * 
      */
     private List<GetVpcSubnetLinode> linodes;
     /**
-     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * @return (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     * 
+     */
+    private GetVpcSubnetNatgateway natgateway;
+    /**
+     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      * 
      */
     private List<GetVpcSubnetNodebalancer> nodebalancers;
@@ -73,14 +79,14 @@ public final class GetVpcSubnetResult {
         return this.created;
     }
     /**
-     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * @return (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      * 
      */
     public List<GetVpcSubnetDatabase> databases() {
         return this.databases;
     }
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public String id() {
@@ -97,21 +103,28 @@ public final class GetVpcSubnetResult {
         return this.ipv6s;
     }
     /**
-     * @return The label of the VPC subnet.
+     * @return The label of the assigned NAT Gateway.
      * 
      */
     public String label() {
         return this.label;
     }
     /**
-     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * @return (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      * 
      */
     public List<GetVpcSubnetLinode> linodes() {
         return this.linodes;
     }
     /**
-     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * @return (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     * 
+     */
+    public GetVpcSubnetNatgateway natgateway() {
+        return this.natgateway;
+    }
+    /**
+     * @return (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      * 
      */
     public List<GetVpcSubnetNodebalancer> nodebalancers() {
@@ -151,6 +164,7 @@ public final class GetVpcSubnetResult {
         private List<GetVpcSubnetIpv6> ipv6s;
         private String label;
         private List<GetVpcSubnetLinode> linodes;
+        private GetVpcSubnetNatgateway natgateway;
         private List<GetVpcSubnetNodebalancer> nodebalancers;
         private String updated;
         private Integer vpcId;
@@ -165,6 +179,7 @@ public final class GetVpcSubnetResult {
     	      this.ipv6s = defaults.ipv6s;
     	      this.label = defaults.label;
     	      this.linodes = defaults.linodes;
+    	      this.natgateway = defaults.natgateway;
     	      this.nodebalancers = defaults.nodebalancers;
     	      this.updated = defaults.updated;
     	      this.vpcId = defaults.vpcId;
@@ -237,6 +252,14 @@ public final class GetVpcSubnetResult {
             return linodes(List.of(linodes));
         }
         @CustomType.Setter
+        public Builder natgateway(GetVpcSubnetNatgateway natgateway) {
+            if (natgateway == null) {
+              throw new MissingRequiredPropertyException("GetVpcSubnetResult", "natgateway");
+            }
+            this.natgateway = natgateway;
+            return this;
+        }
+        @CustomType.Setter
         public Builder nodebalancers(List<GetVpcSubnetNodebalancer> nodebalancers) {
             if (nodebalancers == null) {
               throw new MissingRequiredPropertyException("GetVpcSubnetResult", "nodebalancers");
@@ -280,6 +303,7 @@ public final class GetVpcSubnetResult {
             _resultValue.ipv6s = ipv6s;
             _resultValue.label = label;
             _resultValue.linodes = linodes;
+            _resultValue.natgateway = natgateway;
             _resultValue.nodebalancers = nodebalancers;
             _resultValue.updated = updated;
             _resultValue.vpcId = vpcId;

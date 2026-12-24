@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstanceAlert {
     /**
-     * @return The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we&#39;ll send you an alert. If this is set to 0, the alert is disabled.
+     * @return The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we&#39;ll Device can be either a Disk or Volume identified by diskId or volume_id. Only one type per slot allowed.send you an alert. If this is set to 0, the alert is disabled.
      * 
      */
     private Integer cpu;
@@ -32,7 +32,7 @@ public final class GetInstancesInstanceAlert {
      */
     private Integer networkOut;
     /**
-     * @return A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * @return A list of system alerts associated with current instance.
      * 
      */
     private List<Integer> systemAlerts;
@@ -42,14 +42,14 @@ public final class GetInstancesInstanceAlert {
      */
     private Integer transferQuota;
     /**
-     * @return A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * @return A list of user alerts associated with current instance.
      * 
      */
     private List<Integer> userAlerts;
 
     private GetInstancesInstanceAlert() {}
     /**
-     * @return The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we&#39;ll send you an alert. If this is set to 0, the alert is disabled.
+     * @return The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we&#39;ll Device can be either a Disk or Volume identified by diskId or volume_id. Only one type per slot allowed.send you an alert. If this is set to 0, the alert is disabled.
      * 
      */
     public Integer cpu() {
@@ -77,7 +77,7 @@ public final class GetInstancesInstanceAlert {
         return this.networkOut;
     }
     /**
-     * @return A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * @return A list of system alerts associated with current instance.
      * 
      */
     public List<Integer> systemAlerts() {
@@ -91,7 +91,7 @@ public final class GetInstancesInstanceAlert {
         return this.transferQuota;
     }
     /**
-     * @return A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * @return A list of user alerts associated with current instance.
      * 
      */
     public List<Integer> userAlerts() {

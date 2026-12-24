@@ -162,6 +162,20 @@ public class AccountSettings extends com.pulumi.resources.CustomResource {
     public Output<String> objectStorage() {
         return this.objectStorage;
     }
+    /**
+     * Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     * 
+     */
+    @Export(name="tfaEnforced", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> tfaEnforced;
+
+    /**
+     * @return Whether two-factor authentication is required by default for account users. Omit to retain the current policy. Manage exemptions with `linode.AccountTfaOptionalUsers`. Enabling enforcement can prevent users without 2FA configured from logging in. Destroying this resource leaves the policy unchanged.
+     * 
+     */
+    public Output<Boolean> tfaEnforced() {
+        return this.tfaEnforced;
+    }
 
     /**
      *

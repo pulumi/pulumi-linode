@@ -14,16 +14,32 @@ public final class GetInterfacePlainArgs extends com.pulumi.resources.InvokeArgs
 
     public static final GetInterfacePlainArgs Empty = new GetInterfacePlainArgs();
 
+    /**
+     * The ID of the Linode interface.
+     * 
+     */
     @Import(name="id", required=true)
     private String id;
 
+    /**
+     * @return The ID of the Linode interface.
+     * 
+     */
     public String id() {
         return this.id;
     }
 
+    /**
+     * The ID of the Linode the interface is attached to.
+     * 
+     */
     @Import(name="linodeId", required=true)
     private Integer linodeId;
 
+    /**
+     * @return The ID of the Linode the interface is attached to.
+     * 
+     */
     public Integer linodeId() {
         return this.linodeId;
     }
@@ -53,11 +69,23 @@ public final class GetInterfacePlainArgs extends com.pulumi.resources.InvokeArgs
             $ = new GetInterfacePlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param id The ID of the Linode interface.
+         * 
+         * @return builder
+         * 
+         */
         public Builder id(String id) {
             $.id = id;
             return this;
         }
 
+        /**
+         * @param linodeId The ID of the Linode the interface is attached to.
+         * 
+         * @return builder
+         * 
+         */
         public Builder linodeId(Integer linodeId) {
             $.linodeId = linodeId;
             return this;

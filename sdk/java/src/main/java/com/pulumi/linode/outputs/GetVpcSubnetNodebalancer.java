@@ -24,7 +24,7 @@ public final class GetVpcSubnetNodebalancer {
      */
     private String ipv4Range;
     /**
-     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
      * 
      */
     private List<GetVpcSubnetNodebalancerIpv6Range> ipv6Ranges;
@@ -45,7 +45,7 @@ public final class GetVpcSubnetNodebalancer {
         return this.ipv4Range;
     }
     /**
-     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
      * 
      */
     public List<GetVpcSubnetNodebalancerIpv6Range> ipv6Ranges() {

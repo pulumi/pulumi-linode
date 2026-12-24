@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublicIpv4Shared {
     /**
-     * @return The shared IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     private String address;
     /**
-     * @return The ID of the Linode that this shared address belongs to.
+     * @return The ID of the Linode the interface is attached to.
      * 
      */
     private Integer linodeId;
 
     private GetInterfacePublicIpv4Shared() {}
     /**
-     * @return The shared IPv4 address.
+     * @return The IPv4 address on the RDMA VPC interface.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return The ID of the Linode that this shared address belongs to.
+     * @return The ID of the Linode the interface is attached to.
      * 
      */
     public Integer linodeId() {

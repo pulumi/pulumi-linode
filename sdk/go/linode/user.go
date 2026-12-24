@@ -129,9 +129,13 @@ type User struct {
 	NodebalancerGrants UserNodebalancerGrantArrayOutput `pulumi:"nodebalancerGrants"`
 	// If true, this user will only have explicit permissions granted.
 	//
+	// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+	//
 	// * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 	//
 	// The following arguments are sets of entity grants:
+	//
+	// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 	Restricted pulumi.BoolPtrOutput `pulumi:"restricted"`
 	// A list of the User's SSH keys.
 	SshKeys pulumi.StringArrayOutput `pulumi:"sshKeys"`
@@ -139,6 +143,8 @@ type User struct {
 	StackscriptGrants UserStackscriptGrantArrayOutput `pulumi:"stackscriptGrants"`
 	// Whether the user has two-factor-authentication enabled.
 	TfaEnabled pulumi.BoolOutput `pulumi:"tfaEnabled"`
+	// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+	TfaEnforced pulumi.BoolOutput `pulumi:"tfaEnforced"`
 	// The type of this user.
 	UserType pulumi.StringOutput `pulumi:"userType"`
 	// The username of the user.
@@ -203,9 +209,13 @@ type userState struct {
 	NodebalancerGrants []UserNodebalancerGrant `pulumi:"nodebalancerGrants"`
 	// If true, this user will only have explicit permissions granted.
 	//
+	// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+	//
 	// * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 	//
 	// The following arguments are sets of entity grants:
+	//
+	// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 	Restricted *bool `pulumi:"restricted"`
 	// A list of the User's SSH keys.
 	SshKeys []string `pulumi:"sshKeys"`
@@ -213,6 +223,8 @@ type userState struct {
 	StackscriptGrants []UserStackscriptGrant `pulumi:"stackscriptGrants"`
 	// Whether the user has two-factor-authentication enabled.
 	TfaEnabled *bool `pulumi:"tfaEnabled"`
+	// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+	TfaEnforced *bool `pulumi:"tfaEnforced"`
 	// The type of this user.
 	UserType *string `pulumi:"userType"`
 	// The username of the user.
@@ -242,9 +254,13 @@ type UserState struct {
 	NodebalancerGrants UserNodebalancerGrantArrayInput
 	// If true, this user will only have explicit permissions granted.
 	//
+	// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+	//
 	// * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 	//
 	// The following arguments are sets of entity grants:
+	//
+	// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 	Restricted pulumi.BoolPtrInput
 	// A list of the User's SSH keys.
 	SshKeys pulumi.StringArrayInput
@@ -252,6 +268,8 @@ type UserState struct {
 	StackscriptGrants UserStackscriptGrantArrayInput
 	// Whether the user has two-factor-authentication enabled.
 	TfaEnabled pulumi.BoolPtrInput
+	// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+	TfaEnforced pulumi.BoolPtrInput
 	// The type of this user.
 	UserType pulumi.StringPtrInput
 	// The username of the user.
@@ -291,9 +309,13 @@ type userArgs struct {
 	NodebalancerGrants []UserNodebalancerGrant `pulumi:"nodebalancerGrants"`
 	// If true, this user will only have explicit permissions granted.
 	//
+	// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+	//
 	// * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 	//
 	// The following arguments are sets of entity grants:
+	//
+	// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 	Restricted *bool `pulumi:"restricted"`
 	// The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	StackscriptGrants []UserStackscriptGrant `pulumi:"stackscriptGrants"`
@@ -325,9 +347,13 @@ type UserArgs struct {
 	NodebalancerGrants UserNodebalancerGrantArrayInput
 	// If true, this user will only have explicit permissions granted.
 	//
+	// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+	//
 	// * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 	//
 	// The following arguments are sets of entity grants:
+	//
+	// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 	Restricted pulumi.BoolPtrInput
 	// The StackScripts the user has permissions access to. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	StackscriptGrants UserStackscriptGrantArrayInput
@@ -468,9 +494,13 @@ func (o UserOutput) NodebalancerGrants() UserNodebalancerGrantArrayOutput {
 
 // If true, this user will only have explicit permissions granted.
 //
+// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+//
 // * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
 //
 // The following arguments are sets of entity grants:
+//
+// Omitting all blocks for an entity grant set removes all grants of that type from the user.
 func (o UserOutput) Restricted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.Restricted }).(pulumi.BoolPtrOutput)
 }
@@ -488,6 +518,11 @@ func (o UserOutput) StackscriptGrants() UserStackscriptGrantArrayOutput {
 // Whether the user has two-factor-authentication enabled.
 func (o UserOutput) TfaEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *User) pulumi.BoolOutput { return v.TfaEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+func (o UserOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v *User) pulumi.BoolOutput { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 // The type of this user.

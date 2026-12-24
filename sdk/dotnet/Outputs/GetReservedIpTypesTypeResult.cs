@@ -22,11 +22,11 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Label;
         /// <summary>
-        /// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+        /// (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReservedIpTypesTypePriceResult> Prices;
         /// <summary>
-        /// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+        /// (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReservedIpTypesTypeRegionPriceResult> RegionPrices;
 

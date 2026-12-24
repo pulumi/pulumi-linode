@@ -24,7 +24,8 @@ class VpcSubnetInitArgs:
                  label: pulumi.Input[_builtins.str],
                  vpc_id: pulumi.Input[_builtins.int],
                  ipv4: pulumi.Input[Optional[_builtins.str]] = None,
-                 ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetIpv6Args']]]] = None):
+                 ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetIpv6Args']]]] = None,
+                 natgateway_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a VpcSubnet resource.
 
@@ -34,6 +35,7 @@ class VpcSubnetInitArgs:
                
                * `ipv6` - (Optional, Nested Attribute List) A list of IPv6 ranges under this VPC subnet. NOTE: IPv6 VPCs may not currently be available to all users.
         :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetIpv6Args']]] ipv6s: The IPv6 ranges of this subnet.
+        :param pulumi.Input[_builtins.int] natgateway_id: The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
         """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -41,6 +43,8 @@ class VpcSubnetInitArgs:
             pulumi.set(__self__, "ipv4", ipv4)
         if ipv6s is not None:
             pulumi.set(__self__, "ipv6s", ipv6s)
+        if natgateway_id is not None:
+            pulumi.set(__self__, "natgateway_id", natgateway_id)
 
     @_builtins.property
     @pulumi.getter
@@ -92,6 +96,18 @@ class VpcSubnetInitArgs:
     def ipv6s(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetIpv6Args']]]]):
         pulumi.set(self, "ipv6s", value)
 
+    @_builtins.property
+    @pulumi.getter(name="natgatewayId")
+    def natgateway_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+        """
+        return pulumi.get(self, "natgateway_id")
+
+    @natgateway_id.setter
+    def natgateway_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "natgateway_id", value)
+
 
 @pulumi.input_type
 class _VpcSubnetState:
@@ -102,6 +118,8 @@ class _VpcSubnetState:
                  ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetIpv6Args']]]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
                  linodes: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetLinodeArgs']]]] = None,
+                 natgateway_details: pulumi.Input[Optional['VpcSubnetNatgatewayDetailsArgs']] = None,
+                 natgateway_id: pulumi.Input[Optional[_builtins.int]] = None,
                  nodebalancers: pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNodebalancerArgs']]]] = None,
                  updated: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -110,14 +128,16 @@ class _VpcSubnetState:
         Input properties used for looking up and filtering VpcSubnet resources.
 
         :param pulumi.Input[_builtins.str] created: The date and time when the VPC was created.
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseArgs']]] databases: (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetDatabaseArgs']]] databases: (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         :param pulumi.Input[_builtins.str] ipv4: The IPv4 range of this subnet in CIDR format.
                
                * `ipv6` - (Optional, Nested Attribute List) A list of IPv6 ranges under this VPC subnet. NOTE: IPv6 VPCs may not currently be available to all users.
         :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetIpv6Args']]] ipv6s: The IPv6 ranges of this subnet.
         :param pulumi.Input[_builtins.str] label: The label of the VPC. Only contains ASCII letters, digits and dashes.
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeArgs']]] linodes: (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
-        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerArgs']]] nodebalancers: (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetLinodeArgs']]] linodes: (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
+        :param pulumi.Input['VpcSubnetNatgatewayDetailsArgs'] natgateway_details: (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        :param pulumi.Input[_builtins.int] natgateway_id: The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+        :param pulumi.Input[Sequence[pulumi.Input['VpcSubnetNodebalancerArgs']]] nodebalancers: (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         :param pulumi.Input[_builtins.str] updated: The date and time when the VPC was last updated.
         :param pulumi.Input[_builtins.int] vpc_id: The id of the parent VPC for this VPC subnet.
         :param pulumi.Input[_builtins.str] vpc_type: The type of the parent VPC (`regular` or `rdma`).
@@ -134,6 +154,10 @@ class _VpcSubnetState:
             pulumi.set(__self__, "label", label)
         if linodes is not None:
             pulumi.set(__self__, "linodes", linodes)
+        if natgateway_details is not None:
+            pulumi.set(__self__, "natgateway_details", natgateway_details)
+        if natgateway_id is not None:
+            pulumi.set(__self__, "natgateway_id", natgateway_id)
         if nodebalancers is not None:
             pulumi.set(__self__, "nodebalancers", nodebalancers)
         if updated is not None:
@@ -159,7 +183,7 @@ class _VpcSubnetState:
     @pulumi.getter
     def databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetDatabaseArgs']]]]:
         """
-        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         """
         return pulumi.get(self, "databases")
 
@@ -209,7 +233,7 @@ class _VpcSubnetState:
     @pulumi.getter
     def linodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetLinodeArgs']]]]:
         """
-        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         """
         return pulumi.get(self, "linodes")
 
@@ -218,10 +242,34 @@ class _VpcSubnetState:
         pulumi.set(self, "linodes", value)
 
     @_builtins.property
+    @pulumi.getter(name="natgatewayDetails")
+    def natgateway_details(self) -> pulumi.Input[Optional['VpcSubnetNatgatewayDetailsArgs']]:
+        """
+        (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        """
+        return pulumi.get(self, "natgateway_details")
+
+    @natgateway_details.setter
+    def natgateway_details(self, value: pulumi.Input[Optional['VpcSubnetNatgatewayDetailsArgs']]):
+        pulumi.set(self, "natgateway_details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="natgatewayId")
+    def natgateway_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+        """
+        return pulumi.get(self, "natgateway_id")
+
+    @natgateway_id.setter
+    def natgateway_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "natgateway_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def nodebalancers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcSubnetNodebalancerArgs']]]]:
         """
-        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         """
         return pulumi.get(self, "nodebalancers")
 
@@ -275,6 +323,7 @@ class VpcSubnet(pulumi.CustomResource):
                  ipv4: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
+                 natgateway_id: pulumi.Input[Optional[_builtins.int]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
@@ -311,6 +360,21 @@ class VpcSubnet(pulumi.CustomResource):
                 "range": "auto",
             }])
         ```
+        ```python
+        import pulumi
+        import pulumi_linode as linode
+
+        test = linode.Natgateway("test",
+            label="test-natgateway",
+            region="us-mia",
+            default_ports_per_interface=4096,
+            use_autoscaling=True)
+        test_vpc_subnet = linode.VpcSubnet("test",
+            vpc_id=test_linode_vpc["id"],
+            label="test-subnet",
+            ipv4="10.0.0.0/24",
+            natgateway_id=test.id.apply(lambda x: int(x)))
+        ```
 
         ## IPv6
 
@@ -338,6 +402,7 @@ class VpcSubnet(pulumi.CustomResource):
                * `ipv6` - (Optional, Nested Attribute List) A list of IPv6 ranges under this VPC subnet. NOTE: IPv6 VPCs may not currently be available to all users.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]] ipv6s: The IPv6 ranges of this subnet.
         :param pulumi.Input[_builtins.str] label: The label of the VPC. Only contains ASCII letters, digits and dashes.
+        :param pulumi.Input[_builtins.int] natgateway_id: The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
         :param pulumi.Input[_builtins.int] vpc_id: The id of the parent VPC for this VPC subnet.
         """
         ...
@@ -380,6 +445,21 @@ class VpcSubnet(pulumi.CustomResource):
                 "range": "auto",
             }])
         ```
+        ```python
+        import pulumi
+        import pulumi_linode as linode
+
+        test = linode.Natgateway("test",
+            label="test-natgateway",
+            region="us-mia",
+            default_ports_per_interface=4096,
+            use_autoscaling=True)
+        test_vpc_subnet = linode.VpcSubnet("test",
+            vpc_id=test_linode_vpc["id"],
+            label="test-subnet",
+            ipv4="10.0.0.0/24",
+            natgateway_id=test.id.apply(lambda x: int(x)))
+        ```
 
         ## IPv6
 
@@ -418,6 +498,7 @@ class VpcSubnet(pulumi.CustomResource):
                  ipv4: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
+                 natgateway_id: pulumi.Input[Optional[_builtins.int]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -433,12 +514,14 @@ class VpcSubnet(pulumi.CustomResource):
             if label is None and not opts.urn:
                 raise TypeError("Missing required property 'label'")
             __props__.__dict__["label"] = label
+            __props__.__dict__["natgateway_id"] = natgateway_id
             if vpc_id is None and not opts.urn:
                 raise TypeError("Missing required property 'vpc_id'")
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["created"] = None
             __props__.__dict__["databases"] = None
             __props__.__dict__["linodes"] = None
+            __props__.__dict__["natgateway_details"] = None
             __props__.__dict__["nodebalancers"] = None
             __props__.__dict__["updated"] = None
             __props__.__dict__["vpc_type"] = None
@@ -458,6 +541,8 @@ class VpcSubnet(pulumi.CustomResource):
             ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]]] = None,
             label: pulumi.Input[Optional[_builtins.str]] = None,
             linodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetLinodeArgs', 'VpcSubnetLinodeArgsDict', 'outputs.VpcSubnetLinode']]]]] = None,
+            natgateway_details: pulumi.Input[Optional[Union['VpcSubnetNatgatewayDetailsArgs', 'VpcSubnetNatgatewayDetailsArgsDict', 'outputs.VpcSubnetNatgatewayDetails']]] = None,
+            natgateway_id: pulumi.Input[Optional[_builtins.int]] = None,
             nodebalancers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetNodebalancerArgs', 'VpcSubnetNodebalancerArgsDict', 'outputs.VpcSubnetNodebalancer']]]]] = None,
             updated: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -470,14 +555,16 @@ class VpcSubnet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created: The date and time when the VPC was created.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetDatabaseArgs', 'VpcSubnetDatabaseArgsDict', 'outputs.VpcSubnetDatabase']]]] databases: (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetDatabaseArgs', 'VpcSubnetDatabaseArgsDict', 'outputs.VpcSubnetDatabase']]]] databases: (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         :param pulumi.Input[_builtins.str] ipv4: The IPv4 range of this subnet in CIDR format.
                
                * `ipv6` - (Optional, Nested Attribute List) A list of IPv6 ranges under this VPC subnet. NOTE: IPv6 VPCs may not currently be available to all users.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]] ipv6s: The IPv6 ranges of this subnet.
         :param pulumi.Input[_builtins.str] label: The label of the VPC. Only contains ASCII letters, digits and dashes.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetLinodeArgs', 'VpcSubnetLinodeArgsDict', 'outputs.VpcSubnetLinode']]]] linodes: (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetNodebalancerArgs', 'VpcSubnetNodebalancerArgsDict', 'outputs.VpcSubnetNodebalancer']]]] nodebalancers: (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetLinodeArgs', 'VpcSubnetLinodeArgsDict', 'outputs.VpcSubnetLinode']]]] linodes: (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
+        :param pulumi.Input[Union['VpcSubnetNatgatewayDetailsArgs', 'VpcSubnetNatgatewayDetailsArgsDict', 'outputs.VpcSubnetNatgatewayDetails']] natgateway_details: (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        :param pulumi.Input[_builtins.int] natgateway_id: The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcSubnetNodebalancerArgs', 'VpcSubnetNodebalancerArgsDict', 'outputs.VpcSubnetNodebalancer']]]] nodebalancers: (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         :param pulumi.Input[_builtins.str] updated: The date and time when the VPC was last updated.
         :param pulumi.Input[_builtins.int] vpc_id: The id of the parent VPC for this VPC subnet.
         :param pulumi.Input[_builtins.str] vpc_type: The type of the parent VPC (`regular` or `rdma`).
@@ -492,6 +579,8 @@ class VpcSubnet(pulumi.CustomResource):
         __props__.__dict__["ipv6s"] = ipv6s
         __props__.__dict__["label"] = label
         __props__.__dict__["linodes"] = linodes
+        __props__.__dict__["natgateway_details"] = natgateway_details
+        __props__.__dict__["natgateway_id"] = natgateway_id
         __props__.__dict__["nodebalancers"] = nodebalancers
         __props__.__dict__["updated"] = updated
         __props__.__dict__["vpc_id"] = vpc_id
@@ -507,6 +596,8 @@ class VpcSubnet(pulumi.CustomResource):
             ipv6s: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetIpv6Args', 'VpcSubnetIpv6ArgsDict', 'outputs.VpcSubnetIpv6']]]]] = None,
             label: pulumi.Input[Optional[_builtins.str]] = None,
             linodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetLinodeArgs', 'VpcSubnetLinodeArgsDict', 'outputs.VpcSubnetLinode']]]]] = None,
+            natgateway_details: pulumi.Input[Optional[Union['VpcSubnetNatgatewayDetailsArgs', 'VpcSubnetNatgatewayDetailsArgsDict', 'outputs.VpcSubnetNatgatewayDetails']]] = None,
+            natgateway_id: pulumi.Input[Optional[_builtins.int]] = None,
             nodebalancers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcSubnetNodebalancerArgs', 'VpcSubnetNodebalancerArgsDict', 'outputs.VpcSubnetNodebalancer']]]]] = None,
             updated: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -518,6 +609,8 @@ class VpcSubnet(pulumi.CustomResource):
         __props__["ipv6s"] = ipv6s
         __props__["label"] = label
         __props__["linodes"] = linodes
+        __props__["natgatewayDetails"] = natgateway_details
+        __props__["natgatewayId"] = natgateway_id
         __props__["nodebalancers"] = nodebalancers
         __props__["updated"] = updated
         __props__["vpcId"] = vpc_id
@@ -536,7 +629,7 @@ class VpcSubnet(pulumi.CustomResource):
     @pulumi.getter
     def databases(self) -> pulumi.Output[Sequence['outputs.VpcSubnetDatabase']]:
         """
-        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         """
         return pulumi.get(self, "databases")
 
@@ -570,15 +663,31 @@ class VpcSubnet(pulumi.CustomResource):
     @pulumi.getter
     def linodes(self) -> pulumi.Output[Sequence['outputs.VpcSubnetLinode']]:
         """
-        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         """
         return pulumi.get(self, "linodes")
+
+    @_builtins.property
+    @pulumi.getter(name="natgatewayDetails")
+    def natgateway_details(self) -> pulumi.Output['outputs.VpcSubnetNatgatewayDetails']:
+        """
+        (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        """
+        return pulumi.get(self, "natgateway_details")
+
+    @_builtins.property
+    @pulumi.getter(name="natgatewayId")
+    def natgateway_id(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+        """
+        return pulumi.get(self, "natgateway_id")
 
     @_builtins.property
     @pulumi.getter
     def nodebalancers(self) -> pulumi.Output[Sequence['outputs.VpcSubnetNodebalancer']]:
         """
-        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         """
         return pulumi.get(self, "nodebalancers")
 

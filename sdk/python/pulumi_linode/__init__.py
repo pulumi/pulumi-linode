@@ -7,10 +7,12 @@ from . import _utilities
 import typing
 # Export this package's modules as members:
 from .account_settings import *
+from .account_tfa_optional_users import *
 from .consumer_image_share_group_token import *
 from .database_access_controls import *
 from .database_mysql_v2 import *
 from .database_postgresql_v2 import *
+from .database_valkey_v2 import *
 from .domain import *
 from .domain_record import *
 from .firewall import *
@@ -22,6 +24,7 @@ from .get_account_availability import *
 from .get_account_login import *
 from .get_account_logins import *
 from .get_account_settings import *
+from .get_account_tfa_optional_users import *
 from .get_account_transfer import *
 from .get_child_account import *
 from .get_child_accounts import *
@@ -34,6 +37,8 @@ from .get_database_mysql_config import *
 from .get_database_mysql_v2 import *
 from .get_database_postgresql_config import *
 from .get_database_postgresql_v2 import *
+from .get_database_valkey_config import *
+from .get_database_valkey_v2 import *
 from .get_databases import *
 from .get_domain import *
 from .get_domain_record import *
@@ -78,10 +83,25 @@ from .get_monitor_logs_stream import *
 from .get_monitor_logs_stream_history import *
 from .get_monitor_logs_stream_quotas import *
 from .get_monitor_logs_streams import *
+from .get_natgateway import *
+from .get_natgateway_address import *
+from .get_natgateway_addresses import *
+from .get_natgateway_interfaces import *
+from .get_natgateway_settings import *
+from .get_natgateway_types import *
+from .get_natgateways import *
 from .get_nb_types import *
 from .get_network_transfer_prices import *
 from .get_networking_ip import *
 from .get_networking_ips import *
+from .get_nfs_filesystem import *
+from .get_nfs_filesystem_access_policy import *
+from .get_nfs_filesystems import *
+from .get_nfs_quota import *
+from .get_nfs_quotas import *
+from .get_nfs_space import *
+from .get_nfs_space_access_policy import *
+from .get_nfs_spaces import *
 from .get_node_balancer import *
 from .get_node_balancer_config import *
 from .get_node_balancer_node import *
@@ -139,8 +159,14 @@ from .lock import *
 from .monitor_alert_definition import *
 from .monitor_logs_destination import *
 from .monitor_logs_stream import *
+from .natgateway import *
 from .networking_ip import *
 from .networking_ip_assignment import *
+from .nfs_filesystem import *
+from .nfs_filesystem_access_policy import *
+from .nfs_quota import *
+from .nfs_space import *
+from .nfs_space_access_policy import *
 from .node_balancer import *
 from .node_balancer_config import *
 from .node_balancer_node import *
@@ -185,6 +211,14 @@ _utilities.register(
  },
  {
   "pkg": "linode",
+  "mod": "index/accountTfaOptionalUsers",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/accountTfaOptionalUsers:AccountTfaOptionalUsers": "AccountTfaOptionalUsers"
+  }
+ },
+ {
+  "pkg": "linode",
   "mod": "index/consumerImageShareGroupToken",
   "fqn": "pulumi_linode",
   "classes": {
@@ -213,6 +247,14 @@ _utilities.register(
   "fqn": "pulumi_linode",
   "classes": {
    "linode:index/databasePostgresqlV2:DatabasePostgresqlV2": "DatabasePostgresqlV2"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/databaseValkeyV2",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/databaseValkeyV2:DatabaseValkeyV2": "DatabaseValkeyV2"
   }
  },
  {
@@ -377,6 +419,14 @@ _utilities.register(
  },
  {
   "pkg": "linode",
+  "mod": "index/natgateway",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/natgateway:Natgateway": "Natgateway"
+  }
+ },
+ {
+  "pkg": "linode",
   "mod": "index/networkingIp",
   "fqn": "pulumi_linode",
   "classes": {
@@ -389,6 +439,46 @@ _utilities.register(
   "fqn": "pulumi_linode",
   "classes": {
    "linode:index/networkingIpAssignment:NetworkingIpAssignment": "NetworkingIpAssignment"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/nfsFilesystem",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/nfsFilesystem:NfsFilesystem": "NfsFilesystem"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/nfsFilesystemAccessPolicy",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/nfsFilesystemAccessPolicy:NfsFilesystemAccessPolicy": "NfsFilesystemAccessPolicy"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/nfsQuota",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/nfsQuota:NfsQuota": "NfsQuota"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/nfsSpace",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/nfsSpace:NfsSpace": "NfsSpace"
+  }
+ },
+ {
+  "pkg": "linode",
+  "mod": "index/nfsSpaceAccessPolicy",
+  "fqn": "pulumi_linode",
+  "classes": {
+   "linode:index/nfsSpaceAccessPolicy:NfsSpaceAccessPolicy": "NfsSpaceAccessPolicy"
   }
  },
  {

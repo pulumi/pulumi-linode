@@ -109,6 +109,14 @@ namespace Pulumi.Linode
         public Output<ImmutableArray<Outputs.ObjectStorageKeyBucketAccess>> BucketAccesses { get; private set; } = null!;
 
         /// <summary>
+        /// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `KeyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `KeyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `KeyClass` forces the creation of a new Object Storage Key.*
+        /// 
+        /// ***
+        /// </summary>
+        [Output("keyClass")]
+        public Output<string> KeyClass { get; private set; } = null!;
+
+        /// <summary>
         /// The label given to this key. For display purposes only.
         /// </summary>
         [Output("label")]
@@ -122,8 +130,6 @@ namespace Pulumi.Linode
 
         /// <summary>
         /// A set of regions where the key will grant access to create buckets.
-        /// 
-        /// ***
         /// </summary>
         [Output("regions")]
         public Output<ImmutableArray<string>> Regions { get; private set; } = null!;
@@ -203,6 +209,14 @@ namespace Pulumi.Linode
         }
 
         /// <summary>
+        /// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `KeyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `KeyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `KeyClass` forces the creation of a new Object Storage Key.*
+        /// 
+        /// ***
+        /// </summary>
+        [Input("keyClass")]
+        public Input<string>? KeyClass { get; set; }
+
+        /// <summary>
         /// The label given to this key. For display purposes only.
         /// </summary>
         [Input("label", required: true)]
@@ -213,8 +227,6 @@ namespace Pulumi.Linode
 
         /// <summary>
         /// A set of regions where the key will grant access to create buckets.
-        /// 
-        /// ***
         /// </summary>
         public InputList<string> Regions
         {
@@ -249,6 +261,14 @@ namespace Pulumi.Linode
         }
 
         /// <summary>
+        /// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `KeyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `KeyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `KeyClass` forces the creation of a new Object Storage Key.*
+        /// 
+        /// ***
+        /// </summary>
+        [Input("keyClass")]
+        public Input<string>? KeyClass { get; set; }
+
+        /// <summary>
         /// The label given to this key. For display purposes only.
         /// </summary>
         [Input("label")]
@@ -265,8 +285,6 @@ namespace Pulumi.Linode
 
         /// <summary>
         /// A set of regions where the key will grant access to create buckets.
-        /// 
-        /// ***
         /// </summary>
         public InputList<string> Regions
         {

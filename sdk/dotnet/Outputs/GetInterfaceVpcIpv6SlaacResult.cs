@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcIpv6SlaacResult
     {
         /// <summary>
-        /// The assigned IPv6 address within the range.
+        /// The IPv4 address on the RDMA VPC interface.
         /// </summary>
         public readonly string Address;
         /// <summary>

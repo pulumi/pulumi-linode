@@ -22,7 +22,7 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+     * @return (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
      * 
      */
     private List<GetInstancesInstance> instances;
@@ -41,7 +41,7 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+     * @return (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
      * 
      */
     public List<GetInstancesInstance> instances() {

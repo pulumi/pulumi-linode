@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfacePublicIpv4AddressResult
     {
         /// <summary>
-        /// The IPv4 address.
+        /// The IPv4 address on the RDMA VPC interface.
         /// </summary>
         public readonly string Address;
         /// <summary>

@@ -120,13 +120,15 @@ type ObjectStorageKey struct {
 	AccessKey pulumi.StringOutput `pulumi:"accessKey"`
 	// Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	BucketAccesses ObjectStorageKeyBucketAccessArrayOutput `pulumi:"bucketAccesses"`
+	// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+	//
+	// ***
+	KeyClass pulumi.StringOutput `pulumi:"keyClass"`
 	// The label given to this key. For display purposes only.
 	Label pulumi.StringOutput `pulumi:"label"`
 	// Whether or not this key is a limited access key.
 	Limited pulumi.BoolOutput `pulumi:"limited"`
 	// A set of regions where the key will grant access to create buckets.
-	//
-	// ***
 	Regions pulumi.StringArrayOutput `pulumi:"regions"`
 	// (Read-Only Object Set) A set of objects containing the detailed info of the regions where this key can access. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	RegionsDetails ObjectStorageKeyRegionsDetailArrayOutput `pulumi:"regionsDetails"`
@@ -175,13 +177,15 @@ type objectStorageKeyState struct {
 	AccessKey *string `pulumi:"accessKey"`
 	// Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	BucketAccesses []ObjectStorageKeyBucketAccess `pulumi:"bucketAccesses"`
+	// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+	//
+	// ***
+	KeyClass *string `pulumi:"keyClass"`
 	// The label given to this key. For display purposes only.
 	Label *string `pulumi:"label"`
 	// Whether or not this key is a limited access key.
 	Limited *bool `pulumi:"limited"`
 	// A set of regions where the key will grant access to create buckets.
-	//
-	// ***
 	Regions []string `pulumi:"regions"`
 	// (Read-Only Object Set) A set of objects containing the detailed info of the regions where this key can access. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	RegionsDetails []ObjectStorageKeyRegionsDetail `pulumi:"regionsDetails"`
@@ -194,13 +198,15 @@ type ObjectStorageKeyState struct {
 	AccessKey pulumi.StringPtrInput
 	// Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	BucketAccesses ObjectStorageKeyBucketAccessArrayInput
+	// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+	//
+	// ***
+	KeyClass pulumi.StringPtrInput
 	// The label given to this key. For display purposes only.
 	Label pulumi.StringPtrInput
 	// Whether or not this key is a limited access key.
 	Limited pulumi.BoolPtrInput
 	// A set of regions where the key will grant access to create buckets.
-	//
-	// ***
 	Regions pulumi.StringArrayInput
 	// (Read-Only Object Set) A set of objects containing the detailed info of the regions where this key can access. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	RegionsDetails ObjectStorageKeyRegionsDetailArrayInput
@@ -221,11 +227,13 @@ func ObjectStorageKeyExists(ctx *pulumi.Context,
 type objectStorageKeyArgs struct {
 	// Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	BucketAccesses []ObjectStorageKeyBucketAccess `pulumi:"bucketAccesses"`
+	// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+	//
+	// ***
+	KeyClass *string `pulumi:"keyClass"`
 	// The label given to this key. For display purposes only.
 	Label string `pulumi:"label"`
 	// A set of regions where the key will grant access to create buckets.
-	//
-	// ***
 	Regions []string `pulumi:"regions"`
 }
 
@@ -233,11 +241,13 @@ type objectStorageKeyArgs struct {
 type ObjectStorageKeyArgs struct {
 	// Defines this key as a Limited Access Key. Limited Access Keys restrict this Object Storage key’s access to only the bucket(s) declared in this array and define their bucket-level permissions. Not providing this block will not limit this Object Storage Key. Set elements can't be referenced by index; use a `for` expression or `tolist(...)` to access them.
 	BucketAccesses ObjectStorageKeyBucketAccessArrayInput
+	// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+	//
+	// ***
+	KeyClass pulumi.StringPtrInput
 	// The label given to this key. For display purposes only.
 	Label pulumi.StringInput
 	// A set of regions where the key will grant access to create buckets.
-	//
-	// ***
 	Regions pulumi.StringArrayInput
 }
 
@@ -338,6 +348,13 @@ func (o ObjectStorageKeyOutput) BucketAccesses() ObjectStorageKeyBucketAccessArr
 	return o.ApplyT(func(v *ObjectStorageKey) ObjectStorageKeyBucketAccessArrayOutput { return v.BucketAccesses }).(ObjectStorageKeyBucketAccessArrayOutput)
 }
 
+// The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key's regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+//
+// ***
+func (o ObjectStorageKeyOutput) KeyClass() pulumi.StringOutput {
+	return o.ApplyT(func(v *ObjectStorageKey) pulumi.StringOutput { return v.KeyClass }).(pulumi.StringOutput)
+}
+
 // The label given to this key. For display purposes only.
 func (o ObjectStorageKeyOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectStorageKey) pulumi.StringOutput { return v.Label }).(pulumi.StringOutput)
@@ -349,8 +366,6 @@ func (o ObjectStorageKeyOutput) Limited() pulumi.BoolOutput {
 }
 
 // A set of regions where the key will grant access to create buckets.
-//
-// ***
 func (o ObjectStorageKeyOutput) Regions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ObjectStorageKey) pulumi.StringArrayOutput { return v.Regions }).(pulumi.StringArrayOutput)
 }

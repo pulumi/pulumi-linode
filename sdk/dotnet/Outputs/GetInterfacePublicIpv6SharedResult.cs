@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfacePublicIpv6SharedResult
     {
         /// <summary>
-        /// The IPv6 range.
+        /// The IPv6 network range in CIDR notation.
         /// </summary>
         public readonly string Range;
         /// <summary>

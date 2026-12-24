@@ -100,7 +100,7 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances.0.id`).
+     * (Read-Only Object List) The matched Linode instances. Referenced with an index (e.g. `instances[0].id`).
      */
     readonly instances: outputs.GetInstancesInstance[];
     readonly order?: string;

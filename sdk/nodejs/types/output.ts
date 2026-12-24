@@ -148,6 +148,70 @@ export interface DatabasePostgresqlV2Updates {
     hourOfDay: number;
 }
 
+export interface DatabaseValkeyV2PendingUpdate {
+    /**
+     * The time when a mandatory update needs to be applied.
+     */
+    deadline: string;
+    /**
+     * A description of the update.
+     */
+    description: string;
+    /**
+     * The date and time a maintenance update will be applied.
+     */
+    plannedFor: string;
+}
+
+export interface DatabaseValkeyV2PrivateNetwork {
+    /**
+     * Set to `true` to allow clients outside of the VPC to connect to the database using a public IP address.
+     */
+    publicAccess: boolean;
+    /**
+     * The ID of the VPC subnet to restrict access to this database using.
+     */
+    subnetId: number;
+    /**
+     * The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     */
+    vpcId: number;
+}
+
+export interface DatabaseValkeyV2Timeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: string;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: string;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: string;
+}
+
+export interface DatabaseValkeyV2Updates {
+    /**
+     * The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     */
+    dayOfWeek: number;
+    /**
+     * The maximum maintenance window time in hours. Currently can only be 4.
+     */
+    duration: number;
+    /**
+     * How frequently maintenance occurs. Currently can only be weekly.
+     */
+    frequency: string;
+    /**
+     * How frequently maintenance occurs. Currently can only be weekly.
+     */
+    hourOfDay: number;
+}
+
 export interface FirewallDevice {
     /**
      * The ID of the underlying entity this device references (i.e. the Linode's ID).
@@ -1032,11 +1096,291 @@ export interface GetDatabasePostgresqlV2Updates {
     hourOfDay: number;
 }
 
+export interface GetDatabaseValkeyConfigBackupHour {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    example: number;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigBackupMinute {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    example: number;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigFrequentSnapshot {
+    default: boolean;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyAclChannelsDefault {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    enums: string[];
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyActiveExpireEffort {
+    default: number;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyActivedefrag {
+    default: boolean;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyLfuDecayTime {
+    default: number;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyLfuLogFactor {
+    default: number;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyMaxmemoryPolicy {
+    default: string;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    enums: string[];
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyNumberOfDatabase {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    example: number;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyPersistence {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    enums: string[];
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyPubsubClientOutputBufferLimit {
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    example: number;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyConfigValkeyTimeout {
+    default: number;
+    /**
+     * The description of the configuration option.
+     */
+    description: string;
+    maximum: number;
+    minimum: number;
+    /**
+     * Whether changing the option requires the database to restart.
+     */
+    requiresRestart: boolean;
+    /**
+     * A list of accepted API types, including `null` when supported (for example `["integer", "null"]`).
+     */
+    types: string[];
+}
+
+export interface GetDatabaseValkeyV2PendingUpdate {
+    /**
+     * The time when a mandatory update needs to be applied.
+     */
+    deadline: string;
+    /**
+     * A description of the update.
+     */
+    description: string;
+    /**
+     * The date and time a maintenance update will be applied.
+     */
+    plannedFor: string;
+}
+
+export interface GetDatabaseValkeyV2PrivateNetwork {
+    /**
+     * If true, clients outside of the VPC can connect to the database using a public IP address.
+     */
+    publicAccess: boolean;
+    /**
+     * The ID of the VPC subnet to restrict access to this database using.
+     */
+    subnetId: number;
+    /**
+     * The ID of the virtual private cloud (VPC) to restrict access to this database using.
+     */
+    vpcId: number;
+}
+
+export interface GetDatabaseValkeyV2Updates {
+    /**
+     * The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+     */
+    dayOfWeek: number;
+    /**
+     * The maximum maintenance window time in hours. Currently can only be 4.
+     */
+    duration: number;
+    /**
+     * How frequently maintenance occurs. Currently can only be weekly.
+     */
+    frequency: string;
+    /**
+     * The hour of the day (0-23) when maintenance occurs.
+     */
+    hourOfDay: number;
+}
+
 export interface GetDatabasesDatabase {
     /**
      * A list of IP addresses that can access the Managed Database.
      */
     allowLists: string[];
+    /**
+     * For Valkey databases, the available discrete
+     * restore snapshot times. This list is not a continuous point-in-time recovery
+     * range; use one of the returned timestamps when forking a Valkey database.
+     */
+    availableRestoreTimes: string[];
     /**
      * The number of Linode Instance nodes deployed to the Managed Database.
      */
@@ -1088,7 +1432,8 @@ export interface GetDatabasesDatabase {
      */
     label: string;
     /**
-     * The oldest time to which a database can be restored.
+     * For MySQL and PostgreSQL databases, the oldest time to
+     * which the database can be restored.
      */
     oldestRestoreTime: string;
     /**
@@ -1348,7 +1693,7 @@ export interface GetFirewallTemplatesFirewallTemplate {
      */
     inboundPolicy: string;
     /**
-     * (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound.0.action`).
+     * (Read-Only Object List) A list of firewall rules specifying allowed inbound network traffic. Referenced with an index (e.g. `inbound[0].action`).
      */
     inbounds: outputs.GetFirewallTemplatesFirewallTemplateInbound[];
     /**
@@ -1356,7 +1701,7 @@ export interface GetFirewallTemplatesFirewallTemplate {
      */
     outboundPolicy: string;
     /**
-     * (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound.0.action`).
+     * (Read-Only Object List) A list of firewall rules specifying allowed outbound network traffic. Referenced with an index (e.g. `outbound[0].action`).
      */
     outbounds: outputs.GetFirewallTemplatesFirewallTemplateOutbound[];
     /**
@@ -1963,7 +2308,7 @@ export interface GetInstanceNetworkingIpv4Private {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv4PrivateAssignedEntity;
     /**
@@ -2011,7 +2356,7 @@ export interface GetInstanceNetworkingIpv4Private {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv4PrivateVpcNat11;
 }
@@ -2056,7 +2401,7 @@ export interface GetInstanceNetworkingIpv4Public {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv4PublicAssignedEntity;
     /**
@@ -2104,7 +2449,7 @@ export interface GetInstanceNetworkingIpv4Public {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv4PublicVpcNat11;
 }
@@ -2149,7 +2494,7 @@ export interface GetInstanceNetworkingIpv4Reserved {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv4ReservedAssignedEntity;
     /**
@@ -2197,7 +2542,7 @@ export interface GetInstanceNetworkingIpv4Reserved {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv4ReservedVpcNat11;
 }
@@ -2242,7 +2587,7 @@ export interface GetInstanceNetworkingIpv4Shared {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv4SharedAssignedEntity;
     /**
@@ -2290,7 +2635,7 @@ export interface GetInstanceNetworkingIpv4Shared {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv4SharedVpcNat11;
 }
@@ -2355,7 +2700,7 @@ export interface GetInstanceNetworkingIpv4Vpc {
      */
     interfaceId: number;
     /**
-     * (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4.0.vpc.0.ipv6_addresses.0.slaac_address`).
+     * (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4[0].vpc[0].ipv6_addresses[0].slaac_address`).
      */
     ipv6Addresses: outputs.GetInstanceNetworkingIpv4VpcIpv6Address[];
     /**
@@ -2435,7 +2780,7 @@ export interface GetInstanceNetworkingIpv6LinkLocal {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv6LinkLocalAssignedEntity;
     /**
@@ -2483,7 +2828,7 @@ export interface GetInstanceNetworkingIpv6LinkLocal {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv6LinkLocalVpcNat11;
 }
@@ -2528,7 +2873,7 @@ export interface GetInstanceNetworkingIpv6Slaac {
      */
     address: string;
     /**
-     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      */
     assignedEntity: outputs.GetInstanceNetworkingIpv6SlaacAssignedEntity;
     /**
@@ -2576,7 +2921,7 @@ export interface GetInstanceNetworkingIpv6Slaac {
      */
     type: string;
     /**
-     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      */
     vpcNat11: outputs.GetInstanceNetworkingIpv6SlaacVpcNat11;
 }
@@ -2641,7 +2986,7 @@ export interface GetInstanceNetworkingIpv6Vpc {
      */
     interfaceId: number;
     /**
-     * (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4.0.vpc.0.ipv6_addresses.0.slaac_address`).
+     * (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4[0].vpc[0].ipv6_addresses[0].slaac_address`).
      */
     ipv6Addresses: outputs.GetInstanceNetworkingIpv6VpcIpv6Address[];
     /**
@@ -2690,31 +3035,22 @@ export interface GetInstanceNetworkingIpv6VpcIpv6Address {
 }
 
 export interface GetInstanceTypeAddon {
-    /**
-     * (Read-Only Object List) Backups add-on pricing information. Referenced with an index (e.g. `addons.0.backups.0.price`).
-     */
     backups: outputs.GetInstanceTypeAddonBackup[];
 }
 
 export interface GetInstanceTypeAddonBackup {
     /**
-     * (Read-Only Object List) The price to add Backups service. Referenced with an index (e.g. `addons.0.backups.0.price.0.hourly`).
+     * (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetInstanceTypeAddonBackupPrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      */
     regionPrices: outputs.GetInstanceTypeAddonBackupRegionPrice[];
 }
 
 export interface GetInstanceTypeAddonBackupPrice {
-    /**
-     * The cost (in US dollars) per hour to add Backups service.
-     */
     hourly: number;
-    /**
-     * The cost (in US dollars) per month to add Backups service.
-     */
     monthly: number;
 }
 
@@ -2728,13 +3064,7 @@ export interface GetInstanceTypeAddonBackupRegionPrice {
 }
 
 export interface GetInstanceTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -2768,7 +3098,7 @@ export interface GetInstanceTypesType {
      */
     acceleratedDevices: number;
     /**
-     * (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons.0.backups`).
+     * (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons[0].backups`).
      */
     addons: outputs.GetInstanceTypesTypeAddon[];
     /**
@@ -2796,11 +3126,11 @@ export interface GetInstanceTypesType {
      */
     networkOut: number;
     /**
-     * (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetInstanceTypesTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      */
     regionPrices: outputs.GetInstanceTypesTypeRegionPrice[];
     /**
@@ -2814,31 +3144,22 @@ export interface GetInstanceTypesType {
 }
 
 export interface GetInstanceTypesTypeAddon {
-    /**
-     * (Read-Only Object List) Backup add-on pricing for this Linode Type. Referenced with an index (e.g. `addons.0.backups.0.price`).
-     */
     backups: outputs.GetInstanceTypesTypeAddonBackup[];
 }
 
 export interface GetInstanceTypesTypeAddonBackup {
     /**
-     * (Read-Only Object List) Backup add-on costs for this Linode Type. Referenced with an index (e.g. `addons.0.backups.0.price.0.hourly`).
+     * (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetInstanceTypesTypeAddonBackupPrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      */
     regionPrices: outputs.GetInstanceTypesTypeAddonBackupRegionPrice[];
 }
 
 export interface GetInstanceTypesTypeAddonBackupPrice {
-    /**
-     * The cost (in US dollars) per hour to add Backups service.
-     */
     hourly: number;
-    /**
-     * The cost (in US dollars) per month to add Backups service.
-     */
     monthly: number;
 }
 
@@ -2852,13 +3173,7 @@ export interface GetInstanceTypesTypeAddonBackupRegionPrice {
 }
 
 export interface GetInstanceTypesTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -2888,11 +3203,11 @@ export interface GetInstancesFilter {
 
 export interface GetInstancesInstance {
     /**
-     * (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts.0.cpu`).
+     * (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts[0].cpu`).
      */
     alerts: outputs.GetInstancesInstanceAlert[];
     /**
-     * (Read-Only Object List) Information about the Linode's backup status. Referenced with an index (e.g. `backups.0.enabled`).
+     * (Read-Only Object List) Information about the Linode's backup status. Referenced with an index (e.g. `backups[0].enabled`).
      */
     backups: outputs.GetInstancesInstanceBackup[];
     /**
@@ -2904,7 +3219,7 @@ export interface GetInstancesInstance {
      */
     capabilities: string[];
     /**
-     * (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config.0.label`).
+     * (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config[0].label`).
      */
     configs: outputs.GetInstancesInstanceConfig[];
     /**
@@ -2912,7 +3227,7 @@ export interface GetInstancesInstance {
      */
     diskEncryption: string;
     /**
-     * (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk.0.label`).
+     * (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk[0].label`).
      */
     disks: outputs.GetInstancesInstanceDisk[];
     /**
@@ -2964,7 +3279,7 @@ export interface GetInstancesInstance {
      */
     maintenancePolicy: string;
     /**
-     * (Read-Only Object List) Information about the Linode's Placement Groups. Referenced with an index (e.g. `placement_group.0.id`).
+     * (Read-Only Object List) Information about the Linode's Placement Groups. Referenced with an index (e.g. `placement_group[0].id`).
      */
     placementGroups: outputs.GetInstancesInstancePlacementGroup[];
     /**
@@ -2976,7 +3291,7 @@ export interface GetInstancesInstance {
      */
     region: string;
     /**
-     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+     * (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
      */
     specs: outputs.GetInstancesInstanceSpec[];
     /**
@@ -3003,7 +3318,7 @@ export interface GetInstancesInstance {
 
 export interface GetInstancesInstanceAlert {
     /**
-     * The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
+     * The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll Device can be either a Disk or Volume identified by diskId or volume_id. Only one type per slot allowed.send you an alert. If this is set to 0, the alert is disabled.
      */
     cpu: number;
     /**
@@ -3019,7 +3334,7 @@ export interface GetInstancesInstanceAlert {
      */
     networkOut: number;
     /**
-     * A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * A list of system alerts associated with current instance.
      */
     systemAlerts: number[];
     /**
@@ -3027,7 +3342,7 @@ export interface GetInstancesInstanceAlert {
      */
     transferQuota: number;
     /**
-     * A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+     * A list of user alerts associated with current instance.
      */
     userAlerts: number[];
 }
@@ -3042,7 +3357,7 @@ export interface GetInstancesInstanceBackup {
      */
     enabled: boolean;
     /**
-     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule.0.day`).
+     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `schedule[0].day`).
      */
     schedules: outputs.GetInstancesInstanceBackupSchedule[];
 }
@@ -3064,11 +3379,11 @@ export interface GetInstancesInstanceConfig {
      */
     comments: string;
     /**
-     * (Read-Only Object List) A list of `disk` or `volume` attachments for this `config`.  If the `bootConfigLabel` omits a `devices` block, the Linode will not be booted. Referenced with an index (e.g. `devices.0.sda`).
+     * (Read-Only Object List) A list of `disk` or `volume` attachments for this `config`.  If the `bootConfigLabel` omits a `devices` block, the Linode will not be booted. Referenced with an index (e.g. `devices[0].sda`).
      */
     devices: outputs.GetInstancesInstanceConfigDevice[];
     /**
-     * (Read-Only Object List) Helpers enabled when booting to this Linode Config. Referenced with an index (e.g. `helpers.0.distro`).
+     * (Read-Only Object List) Helpers enabled when booting to this Linode Config. Referenced with an index (e.g. `helpers[0].distro`).
      */
     helpers: outputs.GetInstancesInstanceConfigHelper[];
     /**
@@ -3107,7 +3422,7 @@ export interface GetInstancesInstanceConfig {
 
 export interface GetInstancesInstanceConfigDevice {
     /**
-     * ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda.0.disk_label`).
+     * ... `sdbl` - (Read-Only Object List) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskLabel` or `volumeId`. Referenced with an index (e.g. `sda[0].disk_label`).
      */
     sda: outputs.GetInstancesInstanceConfigDeviceSda[];
     /**
@@ -4475,7 +4790,7 @@ export interface GetInstancesInstanceSpec {
      */
     acceleratedDevices: number;
     /**
-     * The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+     * (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk[0].label`).
      */
     disk: number;
     /**
@@ -4498,40 +4813,40 @@ export interface GetInstancesInstanceSpec {
 
 export interface GetInterfaceDefaultRoute {
     /**
-     * Whether this interface is used for the IPv4 default route.
+     * (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      */
     ipv4: boolean;
     /**
-     * Whether this interface is used for the IPv6 default route.
+     * (Nested Attribute) IPv6 configuration for the VPC interface.
      */
     ipv6: boolean;
 }
 
 export interface GetInterfacePublic {
     /**
-     * The public IPv4 configuration for the interface.
+     * (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      */
     ipv4: outputs.GetInterfacePublicIpv4;
     /**
-     * The public IPv6 configuration for the interface.
+     * (Nested Attribute) IPv6 configuration for the VPC interface.
      */
     ipv6: outputs.GetInterfacePublicIpv6;
 }
 
 export interface GetInterfacePublicIpv4 {
     /**
-     * IPv4 addresses assigned to this interface.
+     * (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      */
     addresses: outputs.GetInterfacePublicIpv4Address[];
     /**
-     * IPv4 addresses shared with other Linodes.
+     * (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      */
     shareds: outputs.GetInterfacePublicIpv4Shared[];
 }
 
 export interface GetInterfacePublicIpv4Address {
     /**
-     * The IPv4 address.
+     * The IPv4 address on the RDMA VPC interface.
      */
     address: string;
     /**
@@ -4542,33 +4857,33 @@ export interface GetInterfacePublicIpv4Address {
 
 export interface GetInterfacePublicIpv4Shared {
     /**
-     * The shared IPv4 address.
+     * The IPv4 address on the RDMA VPC interface.
      */
     address: string;
     /**
-     * The ID of the Linode that this shared address belongs to.
+     * The ID of the Linode the interface is attached to.
      */
     linodeId: number;
 }
 
 export interface GetInterfacePublicIpv6 {
     /**
-     * IPv6 ranges assigned to this interface.
+     * (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      */
     ranges: outputs.GetInterfacePublicIpv6Range[];
     /**
-     * IPv6 ranges shared with other Linodes.
+     * (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      */
     shareds: outputs.GetInterfacePublicIpv6Shared[];
     /**
-     * IPv6 SLAAC configuration.
+     * (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      */
     slaacs: outputs.GetInterfacePublicIpv6Slaac[];
 }
 
 export interface GetInterfacePublicIpv6Range {
     /**
-     * The IPv6 range.
+     * The IPv6 network range in CIDR notation.
      */
     range: string;
     /**
@@ -4579,7 +4894,7 @@ export interface GetInterfacePublicIpv6Range {
 
 export interface GetInterfacePublicIpv6Shared {
     /**
-     * The IPv6 range.
+     * The IPv6 network range in CIDR notation.
      */
     range: string;
     /**
@@ -4590,7 +4905,7 @@ export interface GetInterfacePublicIpv6Shared {
 
 export interface GetInterfacePublicIpv6Slaac {
     /**
-     * The IPv6 SLAAC address.
+     * The IPv4 address on the RDMA VPC interface.
      */
     address: string;
     /**
@@ -4601,7 +4916,7 @@ export interface GetInterfacePublicIpv6Slaac {
 
 export interface GetInterfaceRdmaVpc {
     /**
-     * The IPv4 configuration for the RDMA VPC interface.
+     * (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      */
     ipv4: outputs.GetInterfaceRdmaVpcIpv4;
     /**
@@ -4616,7 +4931,7 @@ export interface GetInterfaceRdmaVpc {
 
 export interface GetInterfaceRdmaVpcIpv4 {
     /**
-     * IPv4 addresses for the RDMA VPC interface.
+     * (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      */
     addresses: outputs.GetInterfaceRdmaVpcIpv4Address[];
 }
@@ -4645,33 +4960,37 @@ export interface GetInterfaceVlan {
 
 export interface GetInterfaceVpc {
     /**
-     * The IPv4 configuration for the VPC interface.
+     * (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      */
     ipv4: outputs.GetInterfaceVpcIpv4;
     /**
-     * The IPv6 configuration for the VPC interface.
+     * (Nested Attribute) IPv6 configuration for the VPC interface.
      */
     ipv6: outputs.GetInterfaceVpcIpv6;
     /**
-     * The ID of the VPC subnet.
+     * The ID of the RDMA VPC subnet.
      */
     subnetId: number;
 }
 
 export interface GetInterfaceVpcIpv4 {
     /**
-     * IPv4 addresses assigned to this VPC interface.
+     * (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      */
     addresses: outputs.GetInterfaceVpcIpv4Address[];
     /**
-     * IPv4 ranges assigned to this VPC interface.
+     * (Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     */
+    natgateway: outputs.GetInterfaceVpcIpv4Natgateway;
+    /**
+     * (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      */
     ranges: outputs.GetInterfaceVpcIpv4Range[];
 }
 
 export interface GetInterfaceVpcIpv4Address {
     /**
-     * The VPC IPv4 address.
+     * The IPv4 address on the RDMA VPC interface.
      */
     address: string;
     /**
@@ -4679,29 +4998,78 @@ export interface GetInterfaceVpcIpv4Address {
      */
     nat11Address: string;
     /**
-     * Whether this is the primary VPC IPv4 address.
+     * Whether this is the primary IPv4 address.
      */
     primary: boolean;
 }
 
+export interface GetInterfaceVpcIpv4Natgateway {
+    /**
+     * (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
+     */
+    addresses: string[];
+    /**
+     * The ID of the Linode interface.
+     */
+    id: number;
+    /**
+     * The label of the NAT gateway.
+     */
+    label: string;
+    /**
+     * The number of portsets currently assigned to the NAT gateway.
+     */
+    portsetAssignments: number;
+    /**
+     * The maximum number of portsets the NAT gateway can assign.
+     */
+    portsetCapacity: number;
+    /**
+     * (Nested Attribute List) The portsets assigned to the NAT gateway. Each object supports:
+     */
+    portsets: outputs.GetInterfaceVpcIpv4NatgatewayPortset[];
+}
+
+export interface GetInterfaceVpcIpv4NatgatewayPortset {
+    /**
+     * The IPv4 address on the RDMA VPC interface.
+     */
+    address: string;
+    /**
+     * (Nested Attribute List) The port ranges assigned to the portset. Each object supports:
+     */
+    ports: outputs.GetInterfaceVpcIpv4NatgatewayPortsetPort[];
+}
+
+export interface GetInterfaceVpcIpv4NatgatewayPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
+}
+
 export interface GetInterfaceVpcIpv4Range {
     /**
-     * The VPC IPv4 range.
+     * The IPv6 network range in CIDR notation.
      */
     range: string;
 }
 
 export interface GetInterfaceVpcIpv6 {
     /**
-     * Indicates whether the IPv6 configuration on the Linode interface is public.
+     * Indicates whether the IPv6 configuration on the interface is public.
      */
     isPublic: boolean;
     /**
-     * IPv6 ranges assigned to this VPC interface.
+     * (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      */
     ranges: outputs.GetInterfaceVpcIpv6Range[];
     /**
-     * IPv6 SLAAC address ranges.
+     * (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      */
     slaacs: outputs.GetInterfaceVpcIpv6Slaac[];
 }
@@ -4715,7 +5083,7 @@ export interface GetInterfaceVpcIpv6Range {
 
 export interface GetInterfaceVpcIpv6Slaac {
     /**
-     * The assigned IPv6 address within the range.
+     * The IPv4 address on the RDMA VPC interface.
      */
     address: string;
     /**
@@ -4832,6 +5200,10 @@ export interface GetLkeClusterControlPlaneAcl {
      * The default policy. A value of true means a default policy of DENY. A value of false means a default policy of ALLOW.
      */
     enabled: boolean;
+    /**
+     * The unique identifier of the current revision of the control plane ACL.
+     */
+    revisionId: string;
 }
 
 export interface GetLkeClusterControlPlaneAclAddress {
@@ -5165,11 +5537,11 @@ export interface GetLkeTypesType {
      */
     label: string;
     /**
-     * (Read-Only Object List) Pricing information for this LKE type. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) Pricing information for this LKE type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetLkeTypesTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing information for this LKE type. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing information for this LKE type. Referenced with an index (e.g. `region_prices[0].id`).
      */
     regionPrices: outputs.GetLkeTypesTypeRegionPrice[];
     /**
@@ -5179,13 +5551,7 @@ export interface GetLkeTypesType {
 }
 
 export interface GetLkeTypesTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -5979,6 +6345,296 @@ export interface GetMonitorLogsStreamsStream {
     version: number;
 }
 
+export interface GetNatgatewayAddress {
+    /**
+     * The public IP address assigned to this NAT Gateway.
+     */
+    address: string;
+}
+
+export interface GetNatgatewayAddressesAddress {
+    /**
+     * The public IPv4 address assigned to the NAT Gateway.
+     */
+    address: string;
+    /**
+     * Whether the address is currently in use by one or more interfaces.
+     */
+    inUse: boolean;
+    /**
+     * The number of interfaces using this address.
+     */
+    interfaceCount: number;
+    /**
+     * The API URL of the interfaces using this address.
+     */
+    interfaceUrl: string;
+    /**
+     * The number of portsets currently assigned to interfaces using this address, excluding system-reserved ports.
+     */
+    portsetAssignments: number;
+    /**
+     * The total number of portsets available to allocate for this address, excluding system-reserved ports.
+     */
+    portsetCapacity: number;
+}
+
+export interface GetNatgatewayAddressesFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewayInterfacesInterface {
+    /**
+     * The public IPv4 addresses assigned to the interface.
+     */
+    addresses: string[];
+    /**
+     * The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+     */
+    id: number;
+    /**
+     * The Linode the interface belongs to.
+     */
+    linode: outputs.GetNatgatewayInterfacesInterfaceLinode;
+    /**
+     * The portsets assigned to the interface. May not be available for all accounts.
+     */
+    portsets: outputs.GetNatgatewayInterfacesInterfacePortset[];
+}
+
+export interface GetNatgatewayInterfacesInterfaceLinode {
+    /**
+     * The data source's unique ID. This is the NAT Gateway ID, or the NAT Gateway ID and address when `address` is set.
+     */
+    id: number;
+    /**
+     * The label of the Linode the interface belongs to.
+     */
+    label: string;
+    /**
+     * The type of the attached resource. Always linode.
+     */
+    type: string;
+    /**
+     * The API URL of the Linode the interface belongs to.
+     */
+    url: string;
+}
+
+export interface GetNatgatewayInterfacesInterfacePortset {
+    /**
+     * A public IPv4 address of the NAT Gateway. When set, only interfaces using this address are returned.
+     */
+    address: string;
+    /**
+     * The port ranges in this portset.
+     */
+    ports: outputs.GetNatgatewayInterfacesInterfacePortsetPort[];
+}
+
+export interface GetNatgatewayInterfacesInterfacePortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
+}
+
+export interface GetNatgatewayTypesFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewayTypesType {
+    /**
+     * The ID representing the NAT Gateway type.
+     */
+    id: string;
+    /**
+     * The NAT Gateway type label is for display purposes only.
+     */
+    label: string;
+    /**
+     * (Read-Only Object List) Pricing information for this NAT Gateway type. Referenced with an index (e.g. `price.0.hourly`).
+     */
+    prices: outputs.GetNatgatewayTypesTypePrice[];
+    /**
+     * (Read-Only Object List) Region-specific pricing information for this NAT Gateway type. Referenced with an index (e.g. `region_prices.0.hourly`).
+     */
+    regionPrices: outputs.GetNatgatewayTypesTypeRegionPrice[];
+    /**
+     * The monthly outbound transfer amount, in MB.
+     */
+    transfer: number;
+}
+
+export interface GetNatgatewayTypesTypePrice {
+    /**
+     * Cost (in US dollars) per hour.
+     */
+    hourly: number;
+    /**
+     * Cost (in US dollars) per month.
+     */
+    monthly: number;
+}
+
+export interface GetNatgatewayTypesTypeRegionPrice {
+    hourly: number;
+    /**
+     * The ID representing the NAT Gateway type.
+     */
+    id: string;
+    monthly: number;
+}
+
+export interface GetNatgatewayVpcSubnet {
+    /**
+     * The unique ID of this NAT Gateway.
+     */
+    id: string;
+    /**
+     * The label of the NAT Gateway.
+     */
+    label: string;
+    /**
+     * The type of the attached resource. Always vpc_subnet.
+     */
+    type: string;
+    /**
+     * The API URL of the attached VPC subnet.
+     */
+    url: string;
+    /**
+     * The unique ID of the parent VPC.
+     */
+    vpcId: string;
+    /**
+     * The label of the parent VPC.
+     */
+    vpcLabel: string;
+}
+
+export interface GetNatgatewaysFilter {
+    /**
+     * The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+     */
+    matchBy?: string;
+    /**
+     * The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+     */
+    name: string;
+    /**
+     * A list of values for the filter to allow. These values should all be in string form.
+     */
+    values: string[];
+}
+
+export interface GetNatgatewaysNatgateway {
+    /**
+     * The maximum number of auto-allocated IP addresses allowed for this NAT Gateway instance.
+     */
+    addressAutoscaleMax: number;
+    /**
+     * The public IP addresses assigned to this NAT Gateway.
+     */
+    addresses: outputs.GetNatgatewaysNatgatewayAddress[];
+    /**
+     * The date and time when the NAT Gateway was created.
+     */
+    created: string;
+    /**
+     * The default number of ports per interface for the NAT Gateway.
+     */
+    defaultPortsPerInterface: number;
+    /**
+     * The unique ID of the NAT Gateway.
+     */
+    id: number;
+    /**
+     * The label of the NAT Gateway.
+     */
+    label: string;
+    /**
+     * The number of portsets currently assigned to interfaces behind this NAT Gateway, excluding system-reserved ports.
+     */
+    portsetAssignments: number;
+    /**
+     * The total number of portsets available to allocate across all current and potential autoscaled public IP addresses assigned to this NAT Gateway, excluding system-reserved ports.
+     */
+    portsetCapacity: number;
+    /**
+     * The region where the NAT Gateway is located.
+     */
+    region: string;
+    /**
+     * The date and time when the NAT Gateway was last updated.
+     */
+    updated: string;
+    /**
+     * Information about the VPC subnet attached to this NAT Gateway, if there is one attached.
+     */
+    vpcSubnet: outputs.GetNatgatewaysNatgatewayVpcSubnet;
+}
+
+export interface GetNatgatewaysNatgatewayAddress {
+    /**
+     * The public IP address assigned to this NAT Gateway.
+     */
+    address: string;
+}
+
+export interface GetNatgatewaysNatgatewayVpcSubnet {
+    /**
+     * The unique ID of the NAT Gateway.
+     */
+    id: string;
+    /**
+     * The label of the NAT Gateway.
+     */
+    label: string;
+    /**
+     * The type of the attached resource. Always vpc_subnet.
+     */
+    type: string;
+    /**
+     * The API URL of the attached VPC subnet.
+     */
+    url: string;
+    /**
+     * The unique ID of the parent VPC.
+     */
+    vpcId: string;
+    /**
+     * The label of the parent VPC.
+     */
+    vpcLabel: string;
+}
+
 export interface GetNbTypesFilter {
     /**
      * The type of comparison to use for this filter.
@@ -6053,11 +6709,11 @@ export interface GetNetworkTransferPricesType {
      */
     label: string;
     /**
-     * (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) The base cost for this Network Transfer Price. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetNetworkTransferPricesTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing for this Network Transfer Price. Referenced with an index (e.g. `region_prices[0].id`).
      */
     regionPrices: outputs.GetNetworkTransferPricesTypeRegionPrice[];
     /**
@@ -6067,13 +6723,7 @@ export interface GetNetworkTransferPricesType {
 }
 
 export interface GetNetworkTransferPricesTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -6226,6 +6876,492 @@ export interface GetNetworkingIpsIpAddressVpcNat11 {
      * The `id` of the VPC configured for this Interface.
      */
     vpcId: number;
+}
+
+export interface GetNfsFilesystemAccessPolicyLinodeAcl {
+    /**
+     * The ID of the Linode.
+     */
+    id: number;
+    /**
+     * The resolved IPv6 address of the Linode.
+     */
+    ipv6: string;
+    /**
+     * The label of the Linode.
+     */
+    label: string;
+    /**
+     * The relative URL of the Linode.
+     */
+    url: string;
+}
+
+export interface GetNfsFilesystemStats {
+    /**
+     * When these statistics were collected.
+     */
+    collectedAt: string;
+    /**
+     * Capacity currently in use, in bytes.
+     */
+    usedCapacityBytes: number;
+    /**
+     * Number of files and directories currently in use.
+     */
+    usedFileCount: number;
+}
+
+export interface GetNfsFilesystemsFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsFilesystemsNfsFilesystem {
+    /**
+     * When this filesystem was created.
+     */
+    created: string;
+    /**
+     * The unique numeric ID of the NFS Filesystem.
+     */
+    id: string;
+    /**
+     * The customer-provided label of the NFS Filesystem.
+     */
+    label: string;
+    /**
+     * The ID of the LDAP Config associated with this filesystem's parent NFS Space, if any.
+     */
+    ldapConfigId: string;
+    /**
+     * The provisioned capacity of the filesystem, in bytes.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files and directories allowed in the filesystem. Null if unlimited.
+     */
+    maxFileCount: number;
+    /**
+     * The full NFS mount string using the DNS-resolvable FQDN.
+     */
+    mountTargetFqdn: string;
+    /**
+     * A list of NFS mount strings using NFS endpoint IPv6 addresses.
+     */
+    mountTargetIps: string[];
+    /**
+     * The NFS protocol versions supported by this filesystem.
+     */
+    protocolVersions: string[];
+    /**
+     * The region where this filesystem is provisioned.
+     */
+    region: string;
+    /**
+     * The total unique snapshot capacity in bytes for this filesystem.
+     */
+    snapshotUsageBytes: number;
+    /**
+     * The source snapshot ID if this filesystem was created via snapshot clone.
+     */
+    sourceSnapshotId: number;
+    /**
+     * The ID of the NFS Space to list filesystems for.
+     *
+     * **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+     *
+     * * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Filesystems that meet certain requirements.
+     */
+    spaceId: number;
+    /**
+     * Live usage statistics for this filesystem.
+     */
+    stats: outputs.GetNfsFilesystemsNfsFilesystemStats;
+    /**
+     * The current lifecycle status of the filesystem.
+     */
+    status: string;
+    /**
+     * A set of customer-defined metadata tags.
+     */
+    tags: string[];
+    /**
+     * When this filesystem was last updated.
+     */
+    updated: string;
+}
+
+export interface GetNfsFilesystemsNfsFilesystemStats {
+    /**
+     * When these statistics were collected.
+     */
+    collectedAt: string;
+    /**
+     * Capacity currently in use, in bytes.
+     */
+    usedCapacityBytes: number;
+    /**
+     * Number of files and directories currently in use.
+     */
+    usedFileCount: number;
+}
+
+export interface GetNfsQuotaUserGroupConfig {
+    /**
+     * The default limit applied to each group. See capacity limit for details.
+     */
+    defaultGroupLimit: outputs.GetNfsQuotaUserGroupConfigDefaultGroupLimit;
+    /**
+     * The default limit applied to each user. See capacity limit for details.
+     */
+    defaultUserLimit: outputs.GetNfsQuotaUserGroupConfigDefaultUserLimit;
+    /**
+     * A list of per-group quota limits. See identified limit for details.
+     */
+    groupLimits: outputs.GetNfsQuotaUserGroupConfigGroupLimit[];
+    /**
+     * A list of per-user quota limits. See identified limit for details.
+     */
+    userLimits: outputs.GetNfsQuotaUserGroupConfigUserLimit[];
+}
+
+export interface GetNfsQuotaUserGroupConfigDefaultGroupLimit {
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotaUserGroupConfigDefaultUserLimit {
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotaUserGroupConfigGroupLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotaUserGroupConfigUserLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotasFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsQuotasNfsQuota {
+    /**
+     * When this NFS Quota's usage data was last collected.
+     */
+    collectedAt: string;
+    /**
+     * When this NFS Quota was created.
+     */
+    created: string;
+    /**
+     * The ID of the NFS Filesystem to list quotas for.
+     *
+     * **NOTE:** Nested fields are tagged as either **Block** (declared as `field { ... }`) or **Nested Attribute** (declared as `field = { ... }`). See the Blocks vs. Nested Attributes guide for details.
+     *
+     * * `filter` - (Optional, Nested Attribute Set) A set of filters used to select NFS Quotas that meet certain requirements.
+     */
+    filesystemId: number;
+    /**
+     * The unique ID of this NFS Quota.
+     */
+    id: number;
+    /**
+     * Whether this quota applies to the root of the filesystem.
+     */
+    isRoot: boolean;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+    /**
+     * The path within the filesystem that this quota applies to.
+     */
+    path: string;
+    /**
+     * Whether the quota has been exceeded.
+     */
+    quotaExceeded: boolean;
+    /**
+     * The ID of the NFS Space the filesystem belongs to.
+     */
+    spaceId: number;
+    /**
+     * The current status of this NFS Quota.
+     */
+    status: string;
+    /**
+     * When this NFS Quota was last updated.
+     */
+    updated: string;
+    /**
+     * The capacity in bytes currently used under this quota.
+     */
+    usedCapacityBytes: number;
+    /**
+     * The number of files currently used under this quota.
+     */
+    usedFileCount: number;
+    /**
+     * User and group level quota configuration.
+     */
+    userGroupConfig: outputs.GetNfsQuotasNfsQuotaUserGroupConfig;
+}
+
+export interface GetNfsQuotasNfsQuotaUserGroupConfig {
+    /**
+     * The default limit applied to each group. See capacity limit for details.
+     */
+    defaultGroupLimit: outputs.GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit;
+    /**
+     * The default limit applied to each user. See capacity limit for details.
+     */
+    defaultUserLimit: outputs.GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit;
+    /**
+     * A list of per-group quota limits. See identified limit for details.
+     */
+    groupLimits: outputs.GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit[];
+    /**
+     * A list of per-user quota limits. See identified limit for details.
+     */
+    userLimits: outputs.GetNfsQuotasNfsQuotaUserGroupConfigUserLimit[];
+}
+
+export interface GetNfsQuotasNfsQuotaUserGroupConfigDefaultGroupLimit {
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotasNfsQuotaUserGroupConfigDefaultUserLimit {
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotasNfsQuotaUserGroupConfigGroupLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsQuotasNfsQuotaUserGroupConfigUserLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount: number;
+}
+
+export interface GetNfsSpaceAccessPolicyVpc {
+    /**
+     * The ID of the subnet.
+     */
+    id: number;
+    /**
+     * (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+     */
+    subnets: number[];
+}
+
+export interface GetNfsSpaceAccessPolicyVpcAcl {
+    /**
+     * The ID of the subnet.
+     */
+    id: number;
+    /**
+     * The label of the subnet.
+     */
+    label: string;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range: string;
+    /**
+     * (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+     */
+    subnets: outputs.GetNfsSpaceAccessPolicyVpcAclSubnet[];
+    /**
+     * The relative URL of the subnet.
+     */
+    url: string;
+}
+
+export interface GetNfsSpaceAccessPolicyVpcAclSubnet {
+    /**
+     * The ID of the subnet.
+     */
+    id: number;
+    /**
+     * The label of the subnet.
+     */
+    label: string;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range: string;
+    /**
+     * The relative URL of the subnet.
+     */
+    url: string;
+}
+
+export interface GetNfsSpacesFilter {
+    /**
+     * The type of comparison to use for this filter.
+     */
+    matchBy?: string;
+    /**
+     * The name of the attribute to filter on.
+     */
+    name: string;
+    /**
+     * The value(s) to be used in the filter.
+     */
+    values: string[];
+}
+
+export interface GetNfsSpacesNfsSpace {
+    /**
+     * When this NFS Space was created.
+     */
+    created: string;
+    /**
+     * An optional free-text description of this NFS Space.
+     */
+    description: string;
+    /**
+     * The unique numeric ID of the NFS Space.
+     */
+    id: string;
+    /**
+     * The customer-provided label of the NFS Space.
+     */
+    label: string;
+    /**
+     * The maximum total capacity available to this NFS Space across all of its filesystems, in bytes.
+     */
+    maxCapacityBytes: number;
+    /**
+     * The current lifecycle status of the NFS Space.
+     */
+    status: string;
+    /**
+     * A set of customer-defined metadata tags.
+     */
+    tags: string[];
+    /**
+     * When this NFS Space was last updated.
+     */
+    updated: string;
+    /**
+     * The current used capacity across the NFS Space, in bytes.
+     */
+    usedCapacityBytes: number;
 }
 
 export interface GetNodeBalancerConfigNodeStatus {
@@ -6658,6 +7794,10 @@ export interface GetNodebalancersNodebalancerTransfer {
 
 export interface GetObjectStorageEndpointsEndpoint {
     /**
+     * The country of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+     */
+    country: string;
+    /**
      * The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
      */
     endpointType: string;
@@ -6666,9 +7806,17 @@ export interface GetObjectStorageEndpointsEndpoint {
      */
     region: string;
     /**
+     * The display label of the endpoint's region. Output as null if the account has no access to Infrequent Access.
+     */
+    regionLabel: string;
+    /**
      * Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven't assigned an endpoint for your user in this region with the specific endpoint type.
      */
     s3Endpoint: string;
+    /**
+     * The key classes (`E`, `IA`) that can be created in this endpoint's region. Output as null if the account has no access to Infrequent Access.
+     */
+    supportedKeyClasses: string[];
 }
 
 export interface GetObjectStorageEndpointsFilter {
@@ -6821,11 +7969,11 @@ export interface GetPlacementGroupMember {
 
 export interface GetPlacementGroupMigrations {
     /**
-     * (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound.0.linode_id`).
+     * (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `migrations.inbound[0].linode_id`).
      */
     inbounds: outputs.GetPlacementGroupMigrationsInbound[];
     /**
-     * (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound.0.linode_id`).
+     * (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `migrations.outbound[0].linode_id`).
      */
     outbounds: outputs.GetPlacementGroupMigrationsOutbound[];
 }
@@ -6907,11 +8055,11 @@ export interface GetPlacementGroupsPlacementGroupMember {
 
 export interface GetPlacementGroupsPlacementGroupMigrations {
     /**
-     * (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+     * (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
      */
     inbounds: outputs.GetPlacementGroupsPlacementGroupMigrationsInbound[];
     /**
-     * (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+     * (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
      */
     outbounds: outputs.GetPlacementGroupsPlacementGroupMigrationsOutbound[];
 }
@@ -7331,23 +8479,17 @@ export interface GetReservedIpTypesType {
      */
     label: string;
     /**
-     * (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) Pricing information for this Reserved IP type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetReservedIpTypesTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices.0.hourly`).
+     * (Read-Only Object List) Region-specific pricing information for this Reserved IP type. Referenced with an index (e.g. `region_prices[0].hourly`).
      */
     regionPrices: outputs.GetReservedIpTypesTypeRegionPrice[];
 }
 
 export interface GetReservedIpTypesTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -7482,7 +8624,7 @@ export interface GetStackScriptsStackscript {
      */
     updated: string;
     /**
-     * (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields.0.default`).
+     * (Read-Only Object List) This is a list of fields defined with a special syntax inside this StackScript that allow for supplying customized parameters during deployment. Referenced with an index (e.g. `user_defined_fields[0].default`).
      */
     userDefinedFields: outputs.GetStackScriptsStackscriptUserDefinedField[];
     /**
@@ -7812,6 +8954,10 @@ export interface GetUsersUser {
      */
     tfaEnabled: boolean;
     /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+     */
+    tfaEnforced: boolean;
+    /**
      * The type of this user.
      */
     userType: string;
@@ -8094,11 +9240,11 @@ export interface GetVolumeTypesType {
      */
     label: string;
     /**
-     * (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) Pricing information for this Linode Volume type. Referenced with an index (e.g. `price[0].hourly`).
      */
     prices: outputs.GetVolumeTypesTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices.0.hourly`).
+     * (Read-Only Object List) Region-specific pricing information for this Linode Volume type. Referenced with an index (e.g. `region_prices[0].hourly`).
      */
     regionPrices: outputs.GetVolumeTypesTypeRegionPrice[];
     /**
@@ -8108,13 +9254,7 @@ export interface GetVolumeTypesType {
 }
 
 export interface GetVolumeTypesTypePrice {
-    /**
-     * Cost (in US dollars) per hour.
-     */
     hourly: number;
-    /**
-     * Cost (in US dollars) per month.
-     */
     monthly: number;
 }
 
@@ -8347,7 +9487,7 @@ export interface GetVpcSubnetDatabase {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.GetVpcSubnetDatabaseIpv6Range[];
 }
@@ -8372,7 +9512,7 @@ export interface GetVpcSubnetLinode {
      */
     id: number;
     /**
-     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes.0.interfaces.0.id`).
+     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `linodes[0].interfaces[0].id`).
      */
     interfaces: outputs.GetVpcSubnetLinodeInterface[];
 }
@@ -8392,6 +9532,55 @@ export interface GetVpcSubnetLinodeInterface {
     id: number;
 }
 
+export interface GetVpcSubnetNatgateway {
+    /**
+     * (Read-Only List) The addresses of the assigned NAT Gateway.
+     */
+    addresses: string[];
+    /**
+     * The unique id of this VPC subnet.
+     */
+    id: number;
+    /**
+     * The label of the assigned NAT Gateway.
+     */
+    label: string;
+    /**
+     * The number of portset assignments on the assigned NAT Gateway.
+     */
+    portsetAssignments: number;
+    /**
+     * The total portset capacity of the assigned NAT Gateway.
+     */
+    portsetCapacity: number;
+    /**
+     * (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+     */
+    portsets: outputs.GetVpcSubnetNatgatewayPortset[];
+}
+
+export interface GetVpcSubnetNatgatewayPortset {
+    /**
+     * The address of the portset.
+     */
+    address: string;
+    /**
+     * (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+     */
+    ports: outputs.GetVpcSubnetNatgatewayPortsetPort[];
+}
+
+export interface GetVpcSubnetNatgatewayPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
+}
+
 export interface GetVpcSubnetNodebalancer {
     /**
      * The unique id of this VPC subnet.
@@ -8402,7 +9591,7 @@ export interface GetVpcSubnetNodebalancer {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers.0.ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `nodebalancers[0].ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.GetVpcSubnetNodebalancerIpv6Range[];
 }
@@ -8435,11 +9624,11 @@ export interface GetVpcSubnetsVpcSubnet {
      */
     created: string;
     /**
-     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+     * (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
      */
     databases: outputs.GetVpcSubnetsVpcSubnetDatabase[];
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
@@ -8451,15 +9640,19 @@ export interface GetVpcSubnetsVpcSubnet {
      */
     ipv6s: outputs.GetVpcSubnetsVpcSubnetIpv6[];
     /**
-     * The label of the VPC subnet.
+     * The label of the assigned NAT Gateway.
      */
     label: string;
     /**
-     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+     * (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
      */
     linodes: outputs.GetVpcSubnetsVpcSubnetLinode[];
     /**
-     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+     * (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+     */
+    natgateway: outputs.GetVpcSubnetsVpcSubnetNatgateway;
+    /**
+     * (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
      */
     nodebalancers: outputs.GetVpcSubnetsVpcSubnetNodebalancer[];
     /**
@@ -8470,7 +9663,7 @@ export interface GetVpcSubnetsVpcSubnet {
 
 export interface GetVpcSubnetsVpcSubnetDatabase {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
@@ -8478,7 +9671,7 @@ export interface GetVpcSubnetsVpcSubnetDatabase {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.GetVpcSubnetsVpcSubnetDatabaseIpv6Range[];
 }
@@ -8499,11 +9692,11 @@ export interface GetVpcSubnetsVpcSubnetIpv6 {
 
 export interface GetVpcSubnetsVpcSubnetLinode {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
-     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
      */
     interfaces: outputs.GetVpcSubnetsVpcSubnetLinodeInterface[];
 }
@@ -8518,14 +9711,63 @@ export interface GetVpcSubnetsVpcSubnetLinodeInterface {
      */
     configId: number;
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
 }
 
+export interface GetVpcSubnetsVpcSubnetNatgateway {
+    /**
+     * (Read-Only List) The addresses of the assigned NAT Gateway.
+     */
+    addresses: string[];
+    /**
+     * The ID of the assigned NAT Gateway.
+     */
+    id: number;
+    /**
+     * The label of the assigned NAT Gateway.
+     */
+    label: string;
+    /**
+     * The number of portset assignments on the assigned NAT Gateway.
+     */
+    portsetAssignments: number;
+    /**
+     * The total portset capacity of the assigned NAT Gateway.
+     */
+    portsetCapacity: number;
+    /**
+     * (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway.portsets.0.address`).
+     */
+    portsets: outputs.GetVpcSubnetsVpcSubnetNatgatewayPortset[];
+}
+
+export interface GetVpcSubnetsVpcSubnetNatgatewayPortset {
+    /**
+     * The address of the portset.
+     */
+    address: string;
+    /**
+     * (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+     */
+    ports: outputs.GetVpcSubnetsVpcSubnetNatgatewayPortsetPort[];
+}
+
+export interface GetVpcSubnetsVpcSubnetNatgatewayPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
+}
+
 export interface GetVpcSubnetsVpcSubnetNodebalancer {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
@@ -8533,7 +9775,7 @@ export interface GetVpcSubnetsVpcSubnetNodebalancer {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.GetVpcSubnetsVpcSubnetNodebalancerIpv6Range[];
 }
@@ -8821,7 +10063,7 @@ export interface InstanceBackup {
      */
     enabled: boolean;
     /**
-     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      */
     schedules: outputs.InstanceBackupSchedule[];
 }
@@ -8901,7 +10143,7 @@ export interface InstanceConfigDevice {
 
 export interface InstanceConfigDevices {
     /**
-     * ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskId` or `volumeId`. Referenced with an index (e.g. `sda.0.disk_id`).
+     * ... `sdbl` - (Optional, Block) Device slots for attaching disks and volumes (named `sda`-`sdz`, `sdaa`-`sdaz`, `sdba`-`sdbl`). The maximum number of available devices is determined by the instance type's RAM (up to 64 devices). Each slot accepts either a Disk or Volume via `diskId` or `volumeId`. Referenced with an index (e.g. `sda[0].disk_id`).
      */
     sda?: outputs.InstanceConfigDevicesSda;
     /**
@@ -9940,9 +11182,9 @@ export interface InstanceConfigInterface {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: boolean;
     /**
@@ -10111,9 +11353,9 @@ export interface InstanceInterface {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: boolean;
     /**
@@ -10270,9 +11512,9 @@ export interface InstanceLinodeInterfacePublicIpv4Address {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: boolean;
 }
@@ -10365,9 +11607,9 @@ export interface InstanceLinodeInterfaceVpcIpv4Address {
     /**
      * Whether the interface is the primary interface that should have the default route for this Linode. This field is only allowed for interfaces with the `public` or `vpc` purpose.
      *
-     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4.0.vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
+     * * `ipv4` - (Optional, Block) The IPv4 configuration of the VPC interface. Referenced with an index (e.g. `ipv4[0].vpc`). This field is currently only allowed for interfaces with the `vpc` purpose.
      *
-     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6.0.is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
+     * * `ipv6` - (Optional, Block) The IPv6 configuration of the VPC interface. Referenced with an index (e.g. `ipv6[0].is_public`). This field is currently only allowed for interfaces with the `vpc` purpose. NOTE: IPv6 VPCs may not yet be available to all users.
      */
     primary?: boolean;
 }
@@ -10412,7 +11654,7 @@ export interface InstanceSpec {
      */
     acceleratedDevices: number;
     /**
-     * The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image through POST /linode/instances.
+     * The amount of storage space, in GB. this Linode has access to. A typical Linode will divide this space between a primary disk with an image deployed to it, and a swap disk, usually 512 MB. This is the default configuration created when deploying a Linode with an image without specifying disks.
      */
     disk: number;
     /**
@@ -10483,7 +11725,7 @@ export interface InterfacePublicIpv4Address {
 
 export interface InterfacePublicIpv4AssignedAddress {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address: string;
     /**
@@ -10494,7 +11736,7 @@ export interface InterfacePublicIpv4AssignedAddress {
 
 export interface InterfacePublicIpv4Shared {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address: string;
     /**
@@ -10553,7 +11795,7 @@ export interface InterfacePublicIpv6Shared {
 
 export interface InterfacePublicIpv6Slaac {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address: string;
     /**
@@ -10635,6 +11877,10 @@ export interface InterfaceVpcIpv4 {
      */
     assignedRanges: outputs.InterfaceVpcIpv4AssignedRange[];
     /**
+     * (Computed, Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Read-only; NAT gateways are assigned through the VPC subnet. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+     */
+    natgateway: outputs.InterfaceVpcIpv4Natgateway;
+    /**
      * IPv4 ranges in CIDR notation (1.2.3.4/24) or prefix-only format (/24). Each object in this list supports:
      */
     ranges?: outputs.InterfaceVpcIpv4Range[];
@@ -10657,7 +11903,7 @@ export interface InterfaceVpcIpv4Address {
 
 export interface InterfaceVpcIpv4AssignedAddress {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address: string;
     /**
@@ -10675,6 +11921,55 @@ export interface InterfaceVpcIpv4AssignedRange {
      * The IPv6 network range in CIDR notation.
      */
     range: string;
+}
+
+export interface InterfaceVpcIpv4Natgateway {
+    /**
+     * The public IPv4 addresses of the NAT gateway used by this interface.
+     */
+    addresses: string[];
+    /**
+     * The ID of the NAT gateway.
+     */
+    id: number;
+    /**
+     * The label of the NAT gateway.
+     */
+    label: string;
+    /**
+     * The number of portsets currently assigned to the NAT gateway.
+     */
+    portsetAssignments: number;
+    /**
+     * The maximum number of portsets the NAT gateway can assign.
+     */
+    portsetCapacity: number;
+    /**
+     * (Nested Attribute List) The portsets assigned to the NAT gateway.
+     */
+    portsets: outputs.InterfaceVpcIpv4NatgatewayPortset[];
+}
+
+export interface InterfaceVpcIpv4NatgatewayPortset {
+    /**
+     * The public IP address of the portset.
+     */
+    address: string;
+    /**
+     * (Nested Attribute List) The port ranges assigned to the portset.
+     */
+    ports: outputs.InterfaceVpcIpv4NatgatewayPortsetPort[];
+}
+
+export interface InterfaceVpcIpv4NatgatewayPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
 }
 
 export interface InterfaceVpcIpv4Range {
@@ -10716,7 +12011,7 @@ export interface InterfaceVpcIpv6AssignedRange {
 
 export interface InterfaceVpcIpv6AssignedSlaac {
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      */
     address: string;
     /**
@@ -10747,7 +12042,7 @@ export interface LkeClusterControlPlane {
     /**
      * Enables audit logs on the cluster's control plane.
      *
-     * * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl.0.enabled`).
+     * * `acl` - (Optional, Block) Defines the ACL configuration for an LKE cluster's control plane. Referenced with an index (e.g. `acl[0].enabled`).
      */
     auditLogsEnabled: boolean;
     /**
@@ -10763,10 +12058,14 @@ export interface LkeClusterControlPlaneAcl {
     addresses: outputs.LkeClusterControlPlaneAclAddress[];
     /**
      * Defines default policy. A value of true results in a default policy of DENY. A value of false results in default policy of ALLOW, and has the same effect as delete the ACL configuration.
+     */
+    enabled: boolean;
+    /**
+     * The unique identifier of the current revision of the control plane ACL. If not specified, one is generated by the API.
      *
      * * `addresses` - (Optional, Block List) A list of ip addresses to allow.
      */
-    enabled: boolean;
+    revisionId: string;
 }
 
 export interface LkeClusterControlPlaneAclAddress {
@@ -10914,7 +12213,7 @@ export interface LkeClusterPoolTaint {
     /**
      * The Kubernetes taint value.
      *
-     * * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler.0.min`).
+     * * `autoscaler` - (Optional, Block) If defined, an autoscaler will be enabled with the given configuration. Referenced with an index (e.g. `autoscaler[0].min`).
      */
     value: string;
 }
@@ -11205,6 +12504,40 @@ export interface MonitorLogsStreamDetails {
     isAutoAddAllClustersEnabled: boolean;
 }
 
+export interface NatgatewayAddress {
+    /**
+     * The public IP address assigned to this NAT Gateway.
+     */
+    address: string;
+}
+
+export interface NatgatewayVpcSubnet {
+    /**
+     * The ID of the NAT Gateway.
+     */
+    id: string;
+    /**
+     * The label for the NAT Gateway.
+     */
+    label: string;
+    /**
+     * The type of the attached vpc_subnet.
+     */
+    type: string;
+    /**
+     * The API URL of the attached VPC subnet.
+     */
+    url: string;
+    /**
+     * The unique ID of the parent VPC.
+     */
+    vpcId: string;
+    /**
+     * The label of the parent VPC.
+     */
+    vpcLabel: string;
+}
+
 export interface NetworkingIpAssignedEntity {
     /**
      * The ID of the entity.
@@ -11279,6 +12612,172 @@ export interface NetworkingIpVpcNat11 {
      * The `id` of the VPC configured for this Interface.
      */
     vpcId: number;
+}
+
+export interface NfsFilesystemAccessPolicyLinodeAcl {
+    /**
+     * The ID of the Linode.
+     */
+    id: number;
+    /**
+     * The resolved IPv6 address of the Linode.
+     */
+    ipv6: string;
+    /**
+     * The label of the Linode.
+     */
+    label: string;
+    /**
+     * The relative URL of the Linode.
+     */
+    url: string;
+}
+
+export interface NfsFilesystemStats {
+    /**
+     * When these statistics were collected.
+     */
+    collectedAt: string;
+    /**
+     * Capacity currently in use, in bytes.
+     */
+    usedCapacityBytes: number;
+    /**
+     * Number of files and directories currently in use.
+     */
+    usedFileCount: number;
+}
+
+export interface NfsQuotaUserGroupConfig {
+    /**
+     * The default limit applied to each group.
+     */
+    defaultGroupLimit?: outputs.NfsQuotaUserGroupConfigDefaultGroupLimit;
+    /**
+     * The default limit applied to each user.
+     */
+    defaultUserLimit?: outputs.NfsQuotaUserGroupConfigDefaultUserLimit;
+    /**
+     * Per-group quota limits.
+     */
+    groupLimits?: outputs.NfsQuotaUserGroupConfigGroupLimit[];
+    /**
+     * Per-user quota limits.
+     */
+    userLimits?: outputs.NfsQuotaUserGroupConfigUserLimit[];
+}
+
+export interface NfsQuotaUserGroupConfigDefaultGroupLimit {
+    /**
+     * The maximum capacity in bytes allowed by this limit.
+     */
+    maxCapacityBytes?: number;
+    /**
+     * The maximum number of files allowed by this limit.
+     */
+    maxFileCount?: number;
+}
+
+export interface NfsQuotaUserGroupConfigDefaultUserLimit {
+    /**
+     * The maximum capacity in bytes allowed by this limit.
+     */
+    maxCapacityBytes?: number;
+    /**
+     * The maximum number of files allowed by this limit.
+     */
+    maxFileCount?: number;
+}
+
+export interface NfsQuotaUserGroupConfigGroupLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes?: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount?: number;
+}
+
+export interface NfsQuotaUserGroupConfigUserLimit {
+    /**
+     * The user or group identifier value.
+     */
+    identifier: string;
+    /**
+     * The identifier type. One of: `uid`, `username`, `gid`, `groupname`.
+     */
+    identifierType: string;
+    /**
+     * The maximum capacity in bytes allowed for this identifier.
+     */
+    maxCapacityBytes?: number;
+    /**
+     * The maximum number of files allowed for this identifier.
+     */
+    maxFileCount?: number;
+}
+
+export interface NfsSpaceAccessPolicyVpc {
+    /**
+     * The ID of the VPC.
+     */
+    id: number;
+    /**
+     * The IDs of the subnets within the VPC to permit. When unset, all subnets in the VPC are permitted.
+     */
+    subnets?: number[];
+}
+
+export interface NfsSpaceAccessPolicyVpcAcl {
+    /**
+     * The ID of the subnet.
+     */
+    id: number;
+    /**
+     * The label of the subnet.
+     */
+    label: string;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range: string;
+    /**
+     * (Read-Only Nested Attribute List) The resolved subnet entries within the VPC. Only populated when specific subnets were requested.
+     */
+    subnets: outputs.NfsSpaceAccessPolicyVpcAclSubnet[];
+    /**
+     * The relative URL of the subnet.
+     */
+    url: string;
+}
+
+export interface NfsSpaceAccessPolicyVpcAclSubnet {
+    /**
+     * The ID of the subnet.
+     */
+    id: number;
+    /**
+     * The label of the subnet.
+     */
+    label: string;
+    /**
+     * The resolved CIDR range of the subnet.
+     */
+    range: string;
+    /**
+     * The relative URL of the subnet.
+     */
+    url: string;
 }
 
 export interface NodeBalancerConfigNodeStatus {
@@ -11454,9 +12953,9 @@ export interface ObjectStorageBucketLifecycleRule {
     /**
      * Specifies the number of days after initiating a multipart upload when the multipart upload must be completed.
      *
-     * * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule.0.expiration.0.date`).
+     * * `expiration` - (Optional, Block) Specifies a period in the object's expire. Referenced with an index (e.g. `lifecycle_rule[0].expiration[0].date`).
      *
-     * * `noncurrentVersionExpiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule.0.noncurrent_version_expiration.0.days`).
+     * * `noncurrentVersionExpiration` - (Optional, Block) Specifies when non-current object versions expire. Referenced with an index (e.g. `lifecycle_rule[0].noncurrent_version_expiration[0].days`).
      */
     abortIncompleteMultipartUploadDays?: number;
     /**
@@ -11894,7 +13393,7 @@ export interface VpcSubnet {
 
 export interface VpcSubnetDatabase {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
@@ -11902,7 +13401,7 @@ export interface VpcSubnetDatabase {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.VpcSubnetDatabaseIpv6Range[];
 }
@@ -11927,11 +13426,11 @@ export interface VpcSubnetIpv6 {
 
 export interface VpcSubnetLinode {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
-     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+     * (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
      */
     interfaces: outputs.VpcSubnetLinodeInterface[];
 }
@@ -11946,14 +13445,63 @@ export interface VpcSubnetLinodeInterface {
      */
     configId: number;
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
 }
 
+export interface VpcSubnetNatgatewayDetails {
+    /**
+     * (Read-Only List) The addresses of the assigned NAT Gateway.
+     */
+    addresses: string[];
+    /**
+     * The ID of the assigned NAT Gateway.
+     */
+    id: number;
+    /**
+     * The label of the VPC. Only contains ASCII letters, digits and dashes.
+     */
+    label: string;
+    /**
+     * The number of portset assignments on the assigned NAT Gateway.
+     */
+    portsetAssignments: number;
+    /**
+     * The total portset capacity of the assigned NAT Gateway.
+     */
+    portsetCapacity: number;
+    /**
+     * (Read-Only Object List) The portsets assigned to the NAT Gateway. Referenced with an index (e.g. `natgateway_details.portsets.0.address`).
+     */
+    portsets: outputs.VpcSubnetNatgatewayDetailsPortset[];
+}
+
+export interface VpcSubnetNatgatewayDetailsPortset {
+    /**
+     * The address of the portset.
+     */
+    address: string;
+    /**
+     * (Read-Only Object List) The port ranges assigned to the portset. Referenced with an index (e.g. `ports.0.start`).
+     */
+    ports: outputs.VpcSubnetNatgatewayDetailsPortsetPort[];
+}
+
+export interface VpcSubnetNatgatewayDetailsPortsetPort {
+    /**
+     * The last port in the range.
+     */
+    end: number;
+    /**
+     * The first port in the range.
+     */
+    start: number;
+}
+
 export interface VpcSubnetNodebalancer {
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     id: number;
     /**
@@ -11961,7 +13509,7 @@ export interface VpcSubnetNodebalancer {
      */
     ipv4Range: string;
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      */
     ipv6Ranges: outputs.VpcSubnetNodebalancerIpv6Range[];
 }

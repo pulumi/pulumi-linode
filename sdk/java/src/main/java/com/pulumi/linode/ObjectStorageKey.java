@@ -173,6 +173,24 @@ public class ObjectStorageKey extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.bucketAccesses);
     }
     /**
+     * The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     * 
+     * ***
+     * 
+     */
+    @Export(name="keyClass", refs={String.class}, tree="[0]")
+    private Output<String> keyClass;
+
+    /**
+     * @return The storage class this key works with, `E` or `IA` (Infrequent Access). When omitted, the API infers the class from the key&#39;s regions and buckets. Without Infrequent Access API access, the API ignores `keyClass`. One key holds one class, so every region on the key must support that class: for a configuration mixing IA regions with other regions on one key and omitting `keyClass`, the API answers with an unexpected error (HTTP 500), which the provider retries, so the apply stalls instead of failing with a clear message. Use a separate key for each class. *Changing `keyClass` forces the creation of a new Object Storage Key.*
+     * 
+     * ***
+     * 
+     */
+    public Output<String> keyClass() {
+        return this.keyClass;
+    }
+    /**
      * The label given to this key. For display purposes only.
      * 
      */
@@ -203,16 +221,12 @@ public class ObjectStorageKey extends com.pulumi.resources.CustomResource {
     /**
      * A set of regions where the key will grant access to create buckets.
      * 
-     * ***
-     * 
      */
     @Export(name="regions", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> regions;
 
     /**
      * @return A set of regions where the key will grant access to create buckets.
-     * 
-     * ***
      * 
      */
     public Output<List<String>> regions() {

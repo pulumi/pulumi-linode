@@ -235,7 +235,7 @@ namespace Pulumi.Linode
         public Output<ImmutableArray<string>> ReplicaRegions { get; private set; } = null!;
 
         /// <summary>
-        /// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        /// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         /// </summary>
         [Output("replications")]
         public Output<ImmutableArray<Outputs.ImageReplication>> Replications { get; private set; } = null!;
@@ -550,7 +550,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.ImageReplicationGetArgs>? _replications;
 
         /// <summary>
-        /// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+        /// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
         /// </summary>
         public InputList<Inputs.ImageReplicationGetArgs> Replications
         {

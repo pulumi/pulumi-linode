@@ -14,15 +14,15 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcIpv6Result
     {
         /// <summary>
-        /// Indicates whether the IPv6 configuration on the Linode interface is public.
+        /// Indicates whether the IPv6 configuration on the interface is public.
         /// </summary>
         public readonly bool IsPublic;
         /// <summary>
-        /// IPv6 ranges assigned to this VPC interface.
+        /// (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfaceVpcIpv6RangeResult> Ranges;
         /// <summary>
-        /// IPv6 SLAAC address ranges.
+        /// (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfaceVpcIpv6SlaacResult> Slaacs;
 

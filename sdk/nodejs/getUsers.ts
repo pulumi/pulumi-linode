@@ -37,7 +37,9 @@ import * as utilities from "./utilities";
  *
  * * `tfaEnabled`
  *
- * * `verfiedPhoneNumber`
+ * * `tfaEnforced`
+ *
+ * * `verifiedPhoneNumber`
  */
 export function getUsers(args?: GetUsersArgs, opts?: pulumi.InvokeOptions): Promise<GetUsersResult> {
     args = args || {};
@@ -111,7 +113,9 @@ export interface GetUsersResult {
  *
  * * `tfaEnabled`
  *
- * * `verfiedPhoneNumber`
+ * * `tfaEnforced`
+ *
+ * * `verifiedPhoneNumber`
  */
 export function getUsersOutput(args?: GetUsersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUsersResult> {
     args = args || {};

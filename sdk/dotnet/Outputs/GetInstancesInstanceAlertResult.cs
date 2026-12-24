@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInstancesInstanceAlertResult
     {
         /// <summary>
-        /// The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll send you an alert. If this is set to 0, the alert is disabled.
+        /// The percentage of CPU usage required to trigger an alert. If the average CPU usage over two hours exceeds this value, we'll Device can be either a Disk or Volume identified by DiskId or volume_id. Only one type per slot allowed.send you an alert. If this is set to 0, the alert is disabled.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly int NetworkOut;
         /// <summary>
-        /// A list of system alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+        /// A list of system alerts associated with current instance.
         /// </summary>
         public readonly ImmutableArray<int> SystemAlerts;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly int TransferQuota;
         /// <summary>
-        /// A list of user alerts associated with current instance. (**Note: v4beta only and may not currently be available to all users.**)
+        /// A list of user alerts associated with current instance.
         /// </summary>
         public readonly ImmutableArray<int> UserAlerts;
 

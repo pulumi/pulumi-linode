@@ -24,7 +24,7 @@ public final class InstanceBackup {
      */
     private @Nullable Boolean enabled;
     /**
-     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      * 
      */
     private @Nullable List<InstanceBackupSchedule> schedules;
@@ -45,7 +45,7 @@ public final class InstanceBackup {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups.0.schedule.0.day`).
+     * @return (Read-Only Object List) The backup schedule. Referenced with an index (e.g. `backups[0].schedule[0].day`).
      * 
      */
     public List<InstanceBackupSchedule> schedules() {

@@ -18,7 +18,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// (Read-Only Object) The entity this IP address has been assigned to. This is `Null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+        /// (Read-Only Object) The entity this IP address has been assigned to. This is `Null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
         /// </summary>
         public readonly Outputs.GetInstanceNetworkingIpv4PublicAssignedEntityResult AssignedEntity;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+        /// (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
         /// </summary>
         public readonly Outputs.GetInstanceNetworkingIpv4PublicVpcNat11Result VpcNat11;
 

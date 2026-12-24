@@ -146,14 +146,14 @@ public class User extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="domainGrants", refs={List.class,UserDomainGrant.class}, tree="[0,1]")
-    private Output<List<UserDomainGrant>> domainGrants;
+    private Output</* @Nullable */ List<UserDomainGrant>> domainGrants;
 
     /**
      * @return The domains the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserDomainGrant>> domainGrants() {
-        return this.domainGrants;
+    public Output<Optional<List<UserDomainGrant>>> domainGrants() {
+        return Codegen.optional(this.domainGrants);
     }
     /**
      * The email address of the user.
@@ -174,14 +174,14 @@ public class User extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="firewallGrants", refs={List.class,UserFirewallGrant.class}, tree="[0,1]")
-    private Output<List<UserFirewallGrant>> firewallGrants;
+    private Output</* @Nullable */ List<UserFirewallGrant>> firewallGrants;
 
     /**
      * @return The firewalls the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserFirewallGrant>> firewallGrants() {
-        return this.firewallGrants;
+    public Output<Optional<List<UserFirewallGrant>>> firewallGrants() {
+        return Codegen.optional(this.firewallGrants);
     }
     /**
      * A structure containing the Account-level grants a User has.
@@ -202,63 +202,67 @@ public class User extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="imageGrants", refs={List.class,UserImageGrant.class}, tree="[0,1]")
-    private Output<List<UserImageGrant>> imageGrants;
+    private Output</* @Nullable */ List<UserImageGrant>> imageGrants;
 
     /**
      * @return The images the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserImageGrant>> imageGrants() {
-        return this.imageGrants;
+    public Output<Optional<List<UserImageGrant>>> imageGrants() {
+        return Codegen.optional(this.imageGrants);
     }
     /**
      * The Linodes the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
     @Export(name="linodeGrants", refs={List.class,UserLinodeGrant.class}, tree="[0,1]")
-    private Output<List<UserLinodeGrant>> linodeGrants;
+    private Output</* @Nullable */ List<UserLinodeGrant>> linodeGrants;
 
     /**
      * @return The Linodes the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserLinodeGrant>> linodeGrants() {
-        return this.linodeGrants;
+    public Output<Optional<List<UserLinodeGrant>>> linodeGrants() {
+        return Codegen.optional(this.linodeGrants);
     }
     /**
      * The longview the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
     @Export(name="longviewGrants", refs={List.class,UserLongviewGrant.class}, tree="[0,1]")
-    private Output<List<UserLongviewGrant>> longviewGrants;
+    private Output</* @Nullable */ List<UserLongviewGrant>> longviewGrants;
 
     /**
      * @return The longview the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserLongviewGrant>> longviewGrants() {
-        return this.longviewGrants;
+    public Output<Optional<List<UserLongviewGrant>>> longviewGrants() {
+        return Codegen.optional(this.longviewGrants);
     }
     /**
      * The NodeBalancers the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
     @Export(name="nodebalancerGrants", refs={List.class,UserNodebalancerGrant.class}, tree="[0,1]")
-    private Output<List<UserNodebalancerGrant>> nodebalancerGrants;
+    private Output</* @Nullable */ List<UserNodebalancerGrant>> nodebalancerGrants;
 
     /**
      * @return The NodeBalancers the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserNodebalancerGrant>> nodebalancerGrants() {
-        return this.nodebalancerGrants;
+    public Output<Optional<List<UserNodebalancerGrant>>> nodebalancerGrants() {
+        return Codegen.optional(this.nodebalancerGrants);
     }
     /**
      * If true, this user will only have explicit permissions granted.
      * 
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     * 
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      * 
      * The following arguments are sets of entity grants:
+     * 
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      * 
      */
     @Export(name="restricted", refs={Boolean.class}, tree="[0]")
@@ -267,9 +271,13 @@ public class User extends com.pulumi.resources.CustomResource {
     /**
      * @return If true, this user will only have explicit permissions granted.
      * 
+     * Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+     * 
      * * `globalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
      * 
      * The following arguments are sets of entity grants:
+     * 
+     * Omitting all blocks for an entity grant set removes all grants of that type from the user.
      * 
      */
     public Output<Optional<Boolean>> restricted() {
@@ -294,14 +302,14 @@ public class User extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="stackscriptGrants", refs={List.class,UserStackscriptGrant.class}, tree="[0,1]")
-    private Output<List<UserStackscriptGrant>> stackscriptGrants;
+    private Output</* @Nullable */ List<UserStackscriptGrant>> stackscriptGrants;
 
     /**
      * @return The StackScripts the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserStackscriptGrant>> stackscriptGrants() {
-        return this.stackscriptGrants;
+    public Output<Optional<List<UserStackscriptGrant>>> stackscriptGrants() {
+        return Codegen.optional(this.stackscriptGrants);
     }
     /**
      * Whether the user has two-factor-authentication enabled.
@@ -316,6 +324,20 @@ public class User extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> tfaEnabled() {
         return this.tfaEnabled;
+    }
+    /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     * 
+     */
+    @Export(name="tfaEnforced", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> tfaEnforced;
+
+    /**
+     * @return Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+     * 
+     */
+    public Output<Boolean> tfaEnforced() {
+        return this.tfaEnforced;
     }
     /**
      * The type of this user.
@@ -350,28 +372,28 @@ public class User extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="volumeGrants", refs={List.class,UserVolumeGrant.class}, tree="[0,1]")
-    private Output<List<UserVolumeGrant>> volumeGrants;
+    private Output</* @Nullable */ List<UserVolumeGrant>> volumeGrants;
 
     /**
      * @return The volumes the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserVolumeGrant>> volumeGrants() {
-        return this.volumeGrants;
+    public Output<Optional<List<UserVolumeGrant>>> volumeGrants() {
+        return Codegen.optional(this.volumeGrants);
     }
     /**
      * The Virtual Private Clouds (VPCs) the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
     @Export(name="vpcGrants", refs={List.class,UserVpcGrant.class}, tree="[0,1]")
-    private Output<List<UserVpcGrant>> vpcGrants;
+    private Output</* @Nullable */ List<UserVpcGrant>> vpcGrants;
 
     /**
      * @return The Virtual Private Clouds (VPCs) the user has permissions access to. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
      */
-    public Output<List<UserVpcGrant>> vpcGrants() {
-        return this.vpcGrants;
+    public Output<Optional<List<UserVpcGrant>>> vpcGrants() {
+        return Codegen.optional(this.vpcGrants);
     }
 
     /**

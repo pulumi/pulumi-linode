@@ -203,7 +203,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly replicaRegions: pulumi.Output<string[] | undefined>;
     /**
-     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      */
     declare public /*out*/ readonly replications: pulumi.Output<outputs.ImageReplication[]>;
     /**
@@ -391,7 +391,7 @@ export interface ImageState {
      */
     replicaRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+     * (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
      */
     replications?: pulumi.Input<pulumi.Input<inputs.ImageReplication>[] | undefined>;
     /**

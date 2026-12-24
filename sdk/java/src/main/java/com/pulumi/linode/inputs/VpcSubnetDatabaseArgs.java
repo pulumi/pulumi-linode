@@ -18,14 +18,14 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
     public static final VpcSubnetDatabaseArgs Empty = new VpcSubnetDatabaseArgs();
 
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      * 
      */
     @Import(name="id", required=true)
     private Output<Integer> id;
 
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Output<Integer> id() {
@@ -48,14 +48,14 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      * 
      */
     @Import(name="ipv6Ranges", required=true)
     private Output<List<VpcSubnetDatabaseIpv6RangeArgs>> ipv6Ranges;
 
     /**
-     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      * 
      */
     public Output<List<VpcSubnetDatabaseIpv6RangeArgs>> ipv6Ranges() {
@@ -89,7 +89,7 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param id ID of a NodeBalancer assigned to the VPC Subnet.
+         * @param id The ID of the assigned NAT Gateway.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param id ID of a NodeBalancer assigned to the VPC Subnet.
+         * @param id The ID of the assigned NAT Gateway.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class VpcSubnetDatabaseArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+         * @param ipv6Ranges (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
          * 
          * @return builder
          * 

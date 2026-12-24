@@ -83,7 +83,7 @@ type GetConsumerImageShareGroupTokensArgs struct {
 	Filters []GetConsumerImageShareGroupTokensFilter `pulumi:"filters"`
 	Order   *string                                  `pulumi:"order"`
 	OrderBy *string                                  `pulumi:"orderBy"`
-	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
 	Tokens []GetConsumerImageShareGroupTokensToken `pulumi:"tokens"`
 }
 
@@ -93,7 +93,7 @@ type GetConsumerImageShareGroupTokensResult struct {
 	Id      string                                   `pulumi:"id"`
 	Order   *string                                  `pulumi:"order"`
 	OrderBy *string                                  `pulumi:"orderBy"`
-	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
 	Tokens []GetConsumerImageShareGroupTokensToken `pulumi:"tokens"`
 }
 
@@ -107,7 +107,7 @@ type GetConsumerImageShareGroupTokensOutputArgs struct {
 	Filters GetConsumerImageShareGroupTokensFilterArrayInput `pulumi:"filters"`
 	Order   pulumi.StringPtrInput                            `pulumi:"order"`
 	OrderBy pulumi.StringPtrInput                            `pulumi:"orderBy"`
-	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+	// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
 	Tokens GetConsumerImageShareGroupTokensTokenArrayInput `pulumi:"tokens"`
 }
 
@@ -148,7 +148,7 @@ func (o GetConsumerImageShareGroupTokensResultOutput) OrderBy() pulumi.StringPtr
 	return o.ApplyT(func(v GetConsumerImageShareGroupTokensResult) *string { return v.OrderBy }).(pulumi.StringPtrOutput)
 }
 
-// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+// (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
 func (o GetConsumerImageShareGroupTokensResultOutput) Tokens() GetConsumerImageShareGroupTokensTokenArrayOutput {
 	return o.ApplyT(func(v GetConsumerImageShareGroupTokensResult) []GetConsumerImageShareGroupTokensToken {
 		return v.Tokens

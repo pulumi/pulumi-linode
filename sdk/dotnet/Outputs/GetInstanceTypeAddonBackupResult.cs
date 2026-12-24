@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInstanceTypeAddonBackupResult
     {
         /// <summary>
-        /// (Read-Only Object List) The price to add Backups service. Referenced with an index (e.g. `addons.0.backups.0.price.0.hourly`).
+        /// (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypeAddonBackupPriceResult> Prices;
         /// <summary>
-        /// (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+        /// (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceTypeAddonBackupRegionPriceResult> RegionPrices;
 

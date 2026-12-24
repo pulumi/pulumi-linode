@@ -18,11 +18,11 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Created;
         /// <summary>
-        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases.0.id`).
+        /// (Read-Only Object List) A list of Managed databases assigned to the VPC Subnet. Referenced with an index (e.g. `databases[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetDatabaseResult> Databases;
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         public readonly int Id;
         /// <summary>
@@ -34,15 +34,19 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetIpv6Result> Ipv6s;
         /// <summary>
-        /// The label of the VPC subnet.
+        /// The label of the assigned NAT Gateway.
         /// </summary>
         public readonly string Label;
         /// <summary>
-        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes.0.id`).
+        /// (Read-Only Object List) A list of Linodes added to this subnet. Referenced with an index (e.g. `linodes[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetLinodeResult> Linodes;
         /// <summary>
-        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers.0.id`).
+        /// (Read-Only Object) The details of the NAT Gateway currently assigned to this subnet.
+        /// </summary>
+        public readonly Outputs.GetVpcSubnetsVpcSubnetNatgatewayResult Natgateway;
+        /// <summary>
+        /// (Read-Only Object List) A list of NodeBalancers assigned to the VPC Subnet. Referenced with an index (e.g. `nodebalancers[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetNodebalancerResult> Nodebalancers;
         /// <summary>
@@ -66,6 +70,8 @@ namespace Pulumi.Linode.Outputs
 
             ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetLinodeResult> linodes,
 
+            Outputs.GetVpcSubnetsVpcSubnetNatgatewayResult natgateway,
+
             ImmutableArray<Outputs.GetVpcSubnetsVpcSubnetNodebalancerResult> nodebalancers,
 
             string updated)
@@ -77,6 +83,7 @@ namespace Pulumi.Linode.Outputs
             Ipv6s = ipv6s;
             Label = label;
             Linodes = linodes;
+            Natgateway = natgateway;
             Nodebalancers = nodebalancers;
             Updated = updated;
         }

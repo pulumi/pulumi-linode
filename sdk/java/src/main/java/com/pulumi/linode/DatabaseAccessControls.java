@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database.
+ * Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database. Do not manage the same database&#39;s allow list with both this resource and the database cluster resource; choose one owner to avoid competing updates.
  * For more information, see the Linode APIv4 docs for [MySQL](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) and [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance).
  * 
  * ## Example Usage
@@ -106,14 +106,14 @@ public class DatabaseAccessControls extends com.pulumi.resources.CustomResource 
         return this.databaseId;
     }
     /**
-     * The unique type of the target database. (`mysql`, `postgresql`)
+     * The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      * 
      */
     @Export(name="databaseType", refs={String.class}, tree="[0]")
     private Output<String> databaseType;
 
     /**
-     * @return The unique type of the target database. (`mysql`, `postgresql`)
+     * @return The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      * 
      */
     public Output<String> databaseType() {

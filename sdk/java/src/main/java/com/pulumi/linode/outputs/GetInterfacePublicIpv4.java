@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublicIpv4 {
     /**
-     * @return IPv4 addresses assigned to this interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     private List<GetInterfacePublicIpv4Address> addresses;
     /**
-     * @return IPv4 addresses shared with other Linodes.
+     * @return (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      * 
      */
     private List<GetInterfacePublicIpv4Shared> shareds;
 
     private GetInterfacePublicIpv4() {}
     /**
-     * @return IPv4 addresses assigned to this interface.
+     * @return (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
      * 
      */
     public List<GetInterfacePublicIpv4Address> addresses() {
         return this.addresses;
     }
     /**
-     * @return IPv4 addresses shared with other Linodes.
+     * @return (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      * 
      */
     public List<GetInterfacePublicIpv4Shared> shareds() {

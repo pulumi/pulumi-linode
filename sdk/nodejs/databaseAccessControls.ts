@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database.
+ * Manages the access control for a Linode Database. Only one `linode.DatabaseAccessControls` resource should be defined per-database. Do not manage the same database's allow list with both this resource and the database cluster resource; choose one owner to avoid competing updates.
  * For more information, see the Linode APIv4 docs for [MySQL](https://techdocs.akamai.com/linode-api/reference/put-databases-mysql-instance) and [PostgreSQL](https://techdocs.akamai.com/linode-api/reference/put-databases-postgre-sql-instance).
  *
  * ## Example Usage
@@ -83,7 +83,7 @@ export class DatabaseAccessControls extends pulumi.CustomResource {
      */
     declare public readonly databaseId: pulumi.Output<number>;
     /**
-     * The unique type of the target database. (`mysql`, `postgresql`)
+     * The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      */
     declare public readonly databaseType: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.DatabaseAccessControlsTimeouts | undefined>;
@@ -139,7 +139,7 @@ export interface DatabaseAccessControlsState {
      */
     databaseId?: pulumi.Input<number | undefined>;
     /**
-     * The unique type of the target database. (`mysql`, `postgresql`)
+     * The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      */
     databaseType?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.DatabaseAccessControlsTimeouts | undefined>;
@@ -158,7 +158,7 @@ export interface DatabaseAccessControlsArgs {
      */
     databaseId: pulumi.Input<number>;
     /**
-     * The unique type of the target database. (`mysql`, `postgresql`)
+     * The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      */
     databaseType: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.DatabaseAccessControlsTimeouts | undefined>;

@@ -66,6 +66,8 @@ type LookupAccountSettingsResult struct {
 	NetworkHelper bool `pulumi:"networkHelper"`
 	// A string describing the status of this account’s Object Storage service enrollment.
 	ObjectStorage string `pulumi:"objectStorage"`
+	// Whether two-factor authentication is required by default for account users.
+	TfaEnforced bool `pulumi:"tfaEnforced"`
 }
 
 func LookupAccountSettingsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) LookupAccountSettingsResultOutput {
@@ -125,6 +127,11 @@ func (o LookupAccountSettingsResultOutput) NetworkHelper() pulumi.BoolOutput {
 // A string describing the status of this account’s Object Storage service enrollment.
 func (o LookupAccountSettingsResultOutput) ObjectStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountSettingsResult) string { return v.ObjectStorage }).(pulumi.StringOutput)
+}
+
+// Whether two-factor authentication is required by default for account users.
+func (o LookupAccountSettingsResultOutput) TfaEnforced() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupAccountSettingsResult) bool { return v.TfaEnforced }).(pulumi.BoolOutput)
 }
 
 func init() {

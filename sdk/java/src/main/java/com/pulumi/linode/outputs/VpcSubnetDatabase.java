@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class VpcSubnetDatabase {
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private Integer id;
@@ -24,14 +24,14 @@ public final class VpcSubnetDatabase {
      */
     private String ipv4Range;
     /**
-     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      * 
      */
     private List<VpcSubnetDatabaseIpv6Range> ipv6Ranges;
 
     private VpcSubnetDatabase() {}
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Integer id() {
@@ -45,7 +45,7 @@ public final class VpcSubnetDatabase {
         return this.ipv4Range;
     }
     /**
-     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges.0.range`).
+     * @return (Read-Only Object List) A list of IPv6 ranges assigned to the NodeBalancer. Referenced with an index (e.g. `ipv6_ranges[0].range`).
      * 
      */
     public List<VpcSubnetDatabaseIpv6Range> ipv6Ranges() {

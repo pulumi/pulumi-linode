@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfacePublicIpv4SharedResult
     {
         /// <summary>
-        /// The shared IPv4 address.
+        /// The IPv4 address on the RDMA VPC interface.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The ID of the Linode that this shared address belongs to.
+        /// The ID of the Linode the interface is attached to.
         /// </summary>
         public readonly int LinodeId;
 

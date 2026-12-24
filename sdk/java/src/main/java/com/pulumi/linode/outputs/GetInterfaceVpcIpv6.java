@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceVpcIpv6 {
     /**
-     * @return Indicates whether the IPv6 configuration on the Linode interface is public.
+     * @return Indicates whether the IPv6 configuration on the interface is public.
      * 
      */
     private Boolean isPublic;
     /**
-     * @return IPv6 ranges assigned to this VPC interface.
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     private List<GetInterfaceVpcIpv6Range> ranges;
     /**
-     * @return IPv6 SLAAC address ranges.
+     * @return (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      * 
      */
     private List<GetInterfaceVpcIpv6Slaac> slaacs;
 
     private GetInterfaceVpcIpv6() {}
     /**
-     * @return Indicates whether the IPv6 configuration on the Linode interface is public.
+     * @return Indicates whether the IPv6 configuration on the interface is public.
      * 
      */
     public Boolean isPublic() {
         return this.isPublic;
     }
     /**
-     * @return IPv6 ranges assigned to this VPC interface.
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     public List<GetInterfaceVpcIpv6Range> ranges() {
         return this.ranges;
     }
     /**
-     * @return IPv6 SLAAC address ranges.
+     * @return (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      * 
      */
     public List<GetInterfaceVpcIpv6Slaac> slaacs() {

@@ -53,13 +53,17 @@ export interface GetProfileResult {
      */
     readonly lishAuthMethod: string;
     /**
-     * (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals.0.code`).
+     * (Read-Only Object List) Credit Card information associated with this Account. Referenced with an index (e.g. `referrals[0].code`).
      */
     readonly referrals: outputs.GetProfileReferral[];
     /**
      * If true, the user has restrictions on what can be accessed on the Account.
      */
     readonly restricted: boolean;
+    /**
+     * Whether the account policy and exemptions require this profile to use two-factor authentication, independently of whether it is enabled.
+     */
+    readonly tfaEnforced: boolean;
     /**
      * The profile's preferred timezone. This is not used by the API, and is for the benefit of clients only. All times the API returns are in UTC.
      */

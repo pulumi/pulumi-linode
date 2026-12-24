@@ -14,11 +14,11 @@ namespace Pulumi.Linode.Outputs
     public sealed class VpcSubnetLinode
     {
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+        /// (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.VpcSubnetLinodeInterface> Interfaces;
 

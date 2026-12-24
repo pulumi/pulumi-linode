@@ -150,7 +150,7 @@ export class ObjectStorageBucket extends pulumi.CustomResource {
      *
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      *
-     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      */
     declare public readonly versioning: pulumi.Output<boolean>;
 
@@ -272,7 +272,7 @@ export interface ObjectStorageBucketState {
      *
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      *
-     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      */
     versioning?: pulumi.Input<boolean | undefined>;
 }
@@ -330,7 +330,7 @@ export interface ObjectStorageBucketArgs {
      *
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      *
-     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      */
     versioning?: pulumi.Input<boolean | undefined>;
 }

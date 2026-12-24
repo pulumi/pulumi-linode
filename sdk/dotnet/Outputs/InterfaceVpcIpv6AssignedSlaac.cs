@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class InterfaceVpcIpv6AssignedSlaac
     {
         /// <summary>
-        /// The assigned IPv4 address.
+        /// The public IP address of the portset.
         /// </summary>
         public readonly string? Address;
         /// <summary>

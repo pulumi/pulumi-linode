@@ -66,7 +66,7 @@ export interface GetConsumerImageShareGroupTokensArgs {
     order?: string;
     orderBy?: string;
     /**
-     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      */
     tokens?: inputs.GetConsumerImageShareGroupTokensToken[];
 }
@@ -80,7 +80,7 @@ export interface GetConsumerImageShareGroupTokensResult {
     readonly order?: string;
     readonly orderBy?: string;
     /**
-     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      */
     readonly tokens?: outputs.GetConsumerImageShareGroupTokensToken[];
 }
@@ -144,7 +144,7 @@ export interface GetConsumerImageShareGroupTokensOutputArgs {
     order?: pulumi.Input<string | undefined>;
     orderBy?: pulumi.Input<string | undefined>;
     /**
-     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens.0.id`).
+     * (Block List) The returned list of tokens. Referenced by index (e.g. `tokens[0].id`).
      */
     tokens?: pulumi.Input<pulumi.Input<inputs.GetConsumerImageShareGroupTokensTokenArgs>[] | undefined>;
 }

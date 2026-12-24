@@ -45,7 +45,7 @@ public final class GetInstanceNetworkingIpv4Vpc {
      */
     private Integer interfaceId;
     /**
-     * @return (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4.0.vpc.0.ipv6_addresses.0.slaac_address`).
+     * @return (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4[0].vpc[0].ipv6_addresses[0].slaac_address`).
      * 
      */
     private List<GetInstanceNetworkingIpv4VpcIpv6Address> ipv6Addresses;
@@ -139,7 +139,7 @@ public final class GetInstanceNetworkingIpv4Vpc {
         return this.interfaceId;
     }
     /**
-     * @return (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4.0.vpc.0.ipv6_addresses.0.slaac_address`).
+     * @return (Read-Only Object List) A list of IPv6 addresses associated with this VPC interface. Referenced with an index (e.g. `ipv4[0].vpc[0].ipv6_addresses[0].slaac_address`).
      * 
      */
     public List<GetInstanceNetworkingIpv4VpcIpv6Address> ipv6Addresses() {

@@ -6,10 +6,16 @@ package com.pulumi.linode.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetObjectStorageEndpointsEndpoint {
+    /**
+     * @return The country of the endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    private String country;
     /**
      * @return The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
      * 
@@ -21,12 +27,29 @@ public final class GetObjectStorageEndpointsEndpoint {
      */
     private String region;
     /**
+     * @return The display label of the endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    private String regionLabel;
+    /**
      * @return Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven&#39;t assigned an endpoint for your user in this region with the specific endpoint type.
      * 
      */
     private String s3Endpoint;
+    /**
+     * @return The key classes (`E`, `IA`) that can be created in this endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    private List<String> supportedKeyClasses;
 
     private GetObjectStorageEndpointsEndpoint() {}
+    /**
+     * @return The country of the endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    public String country() {
+        return this.country;
+    }
     /**
      * @return The type of `s3Endpoint` available to the active `user`. See [Endpoint types](https://techdocs.akamai.com/cloud-computing/docs/object-storage#endpoint-type) for more information.
      * 
@@ -42,11 +65,25 @@ public final class GetObjectStorageEndpointsEndpoint {
         return this.region;
     }
     /**
+     * @return The display label of the endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    public String regionLabel() {
+        return this.regionLabel;
+    }
+    /**
      * @return Your s3 endpoint URL, based on the `endpointType` and `region`. Output as null if you haven&#39;t assigned an endpoint for your user in this region with the specific endpoint type.
      * 
      */
     public String s3Endpoint() {
         return this.s3Endpoint;
+    }
+    /**
+     * @return The key classes (`E`, `IA`) that can be created in this endpoint&#39;s region. Output as null if the account has no access to Infrequent Access.
+     * 
+     */
+    public List<String> supportedKeyClasses() {
+        return this.supportedKeyClasses;
     }
 
     public static Builder builder() {
@@ -58,17 +95,31 @@ public final class GetObjectStorageEndpointsEndpoint {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String country;
         private String endpointType;
         private String region;
+        private String regionLabel;
         private String s3Endpoint;
+        private List<String> supportedKeyClasses;
         public Builder() {}
         public Builder(GetObjectStorageEndpointsEndpoint defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.country = defaults.country;
     	      this.endpointType = defaults.endpointType;
     	      this.region = defaults.region;
+    	      this.regionLabel = defaults.regionLabel;
     	      this.s3Endpoint = defaults.s3Endpoint;
+    	      this.supportedKeyClasses = defaults.supportedKeyClasses;
         }
 
+        @CustomType.Setter
+        public Builder country(String country) {
+            if (country == null) {
+              throw new MissingRequiredPropertyException("GetObjectStorageEndpointsEndpoint", "country");
+            }
+            this.country = country;
+            return this;
+        }
         @CustomType.Setter
         public Builder endpointType(String endpointType) {
             if (endpointType == null) {
@@ -86,6 +137,14 @@ public final class GetObjectStorageEndpointsEndpoint {
             return this;
         }
         @CustomType.Setter
+        public Builder regionLabel(String regionLabel) {
+            if (regionLabel == null) {
+              throw new MissingRequiredPropertyException("GetObjectStorageEndpointsEndpoint", "regionLabel");
+            }
+            this.regionLabel = regionLabel;
+            return this;
+        }
+        @CustomType.Setter
         public Builder s3Endpoint(String s3Endpoint) {
             if (s3Endpoint == null) {
               throw new MissingRequiredPropertyException("GetObjectStorageEndpointsEndpoint", "s3Endpoint");
@@ -93,11 +152,25 @@ public final class GetObjectStorageEndpointsEndpoint {
             this.s3Endpoint = s3Endpoint;
             return this;
         }
+        @CustomType.Setter
+        public Builder supportedKeyClasses(List<String> supportedKeyClasses) {
+            if (supportedKeyClasses == null) {
+              throw new MissingRequiredPropertyException("GetObjectStorageEndpointsEndpoint", "supportedKeyClasses");
+            }
+            this.supportedKeyClasses = supportedKeyClasses;
+            return this;
+        }
+        public Builder supportedKeyClasses(String... supportedKeyClasses) {
+            return supportedKeyClasses(List.of(supportedKeyClasses));
+        }
         public GetObjectStorageEndpointsEndpoint build() {
             final var _resultValue = new GetObjectStorageEndpointsEndpoint();
+            _resultValue.country = country;
             _resultValue.endpointType = endpointType;
             _resultValue.region = region;
+            _resultValue.regionLabel = regionLabel;
             _resultValue.s3Endpoint = s3Endpoint;
+            _resultValue.supportedKeyClasses = supportedKeyClasses;
             return _resultValue;
         }
     }

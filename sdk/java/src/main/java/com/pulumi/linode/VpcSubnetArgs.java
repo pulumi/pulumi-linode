@@ -69,6 +69,21 @@ public final class VpcSubnetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+     * 
+     */
+    @Import(name="natgatewayId")
+    private @Nullable Output<Integer> natgatewayId;
+
+    /**
+     * @return The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+     * 
+     */
+    public Optional<Output<Integer>> natgatewayId() {
+        return Optional.ofNullable(this.natgatewayId);
+    }
+
+    /**
      * The id of the parent VPC for this VPC subnet.
      * 
      */
@@ -89,6 +104,7 @@ public final class VpcSubnetArgs extends com.pulumi.resources.ResourceArgs {
         this.ipv4 = $.ipv4;
         this.ipv6s = $.ipv6s;
         this.label = $.label;
+        this.natgatewayId = $.natgatewayId;
         this.vpcId = $.vpcId;
     }
 
@@ -185,6 +201,27 @@ public final class VpcSubnetArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder label(String label) {
             return label(Output.of(label));
+        }
+
+        /**
+         * @param natgatewayId The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder natgatewayId(@Nullable Output<Integer> natgatewayId) {
+            $.natgatewayId = natgatewayId;
+            return this;
+        }
+
+        /**
+         * @param natgatewayId The ID of the NAT Gateway to assign to this VPC subnet. Setting this field assigns the NAT Gateway. Omitting it, or setting it to `null`, unassigns any NAT Gateway from the subnet.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder natgatewayId(Integer natgatewayId) {
+            return natgatewayId(Output.of(natgatewayId));
         }
 
         /**

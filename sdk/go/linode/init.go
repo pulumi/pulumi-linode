@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "linode:index/accountSettings:AccountSettings":
 		r = &AccountSettings{}
+	case "linode:index/accountTfaOptionalUsers:AccountTfaOptionalUsers":
+		r = &AccountTfaOptionalUsers{}
 	case "linode:index/consumerImageShareGroupToken:ConsumerImageShareGroupToken":
 		r = &ConsumerImageShareGroupToken{}
 	case "linode:index/databaseAccessControls:DatabaseAccessControls":
@@ -31,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DatabaseMysqlV2{}
 	case "linode:index/databasePostgresqlV2:DatabasePostgresqlV2":
 		r = &DatabasePostgresqlV2{}
+	case "linode:index/databaseValkeyV2:DatabaseValkeyV2":
+		r = &DatabaseValkeyV2{}
 	case "linode:index/domain:Domain":
 		r = &Domain{}
 	case "linode:index/domainRecord:DomainRecord":
@@ -71,10 +75,22 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MonitorLogsDestination{}
 	case "linode:index/monitorLogsStream:MonitorLogsStream":
 		r = &MonitorLogsStream{}
+	case "linode:index/natgateway:Natgateway":
+		r = &Natgateway{}
 	case "linode:index/networkingIp:NetworkingIp":
 		r = &NetworkingIp{}
 	case "linode:index/networkingIpAssignment:NetworkingIpAssignment":
 		r = &NetworkingIpAssignment{}
+	case "linode:index/nfsFilesystem:NfsFilesystem":
+		r = &NfsFilesystem{}
+	case "linode:index/nfsFilesystemAccessPolicy:NfsFilesystemAccessPolicy":
+		r = &NfsFilesystemAccessPolicy{}
+	case "linode:index/nfsQuota:NfsQuota":
+		r = &NfsQuota{}
+	case "linode:index/nfsSpace:NfsSpace":
+		r = &NfsSpace{}
+	case "linode:index/nfsSpaceAccessPolicy:NfsSpaceAccessPolicy":
+		r = &NfsSpaceAccessPolicy{}
 	case "linode:index/nodeBalancer:NodeBalancer":
 		r = &NodeBalancer{}
 	case "linode:index/nodeBalancerConfig:NodeBalancerConfig":
@@ -153,6 +169,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"linode",
+		"index/accountTfaOptionalUsers",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
 		"index/consumerImageShareGroupToken",
 		&module{version},
 	)
@@ -169,6 +190,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"linode",
 		"index/databasePostgresqlV2",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/databaseValkeyV2",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -273,12 +299,42 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"linode",
+		"index/natgateway",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
 		"index/networkingIp",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"linode",
 		"index/networkingIpAssignment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/nfsFilesystem",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/nfsFilesystemAccessPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/nfsQuota",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/nfsSpace",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"linode",
+		"index/nfsSpaceAccessPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

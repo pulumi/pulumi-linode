@@ -14,11 +14,15 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcIpv4Result
     {
         /// <summary>
-        /// IPv4 addresses assigned to this VPC interface.
+        /// (Nested Attribute List) IPv4 addresses for the RDMA VPC interface. Each object supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfaceVpcIpv4AddressResult> Addresses;
         /// <summary>
-        /// IPv4 ranges assigned to this VPC interface.
+        /// (Nested Attribute) The NAT gateway serving this VPC interface's IPv4 configuration. Null if none is assigned. Referenced directly (e.g. `vpc.ipv4.natgateway.id`).
+        /// </summary>
+        public readonly Outputs.GetInterfaceVpcIpv4NatgatewayResult Natgateway;
+        /// <summary>
+        /// (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInterfaceVpcIpv4RangeResult> Ranges;
 
@@ -26,9 +30,12 @@ namespace Pulumi.Linode.Outputs
         private GetInterfaceVpcIpv4Result(
             ImmutableArray<Outputs.GetInterfaceVpcIpv4AddressResult> addresses,
 
+            Outputs.GetInterfaceVpcIpv4NatgatewayResult natgateway,
+
             ImmutableArray<Outputs.GetInterfaceVpcIpv4RangeResult> ranges)
         {
             Addresses = addresses;
+            Natgateway = natgateway;
             Ranges = ranges;
         }
     }

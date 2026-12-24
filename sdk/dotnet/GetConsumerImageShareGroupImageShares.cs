@@ -183,7 +183,7 @@ namespace Pulumi.Linode
         private List<Inputs.GetConsumerImageShareGroupImageSharesImageShareArgs>? _imageShares;
 
         /// <summary>
-        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
         /// </summary>
         public List<Inputs.GetConsumerImageShareGroupImageSharesImageShareArgs> ImageShares
         {
@@ -225,7 +225,7 @@ namespace Pulumi.Linode
         private InputList<Inputs.GetConsumerImageShareGroupImageSharesImageShareInputArgs>? _imageShares;
 
         /// <summary>
-        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
         /// </summary>
         public InputList<Inputs.GetConsumerImageShareGroupImageSharesImageShareInputArgs> ImageShares
         {
@@ -263,7 +263,7 @@ namespace Pulumi.Linode
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+        /// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConsumerImageShareGroupImageSharesImageShareResult> ImageShares;
         public readonly string? Order;

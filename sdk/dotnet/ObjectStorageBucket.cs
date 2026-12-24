@@ -163,7 +163,7 @@ namespace Pulumi.Linode
         /// 
         /// * `LifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `AccessKey` and `SecretKey`)
         /// 
-        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         /// </summary>
         [Output("versioning")]
         public Output<bool> Versioning { get; private set; } = null!;
@@ -303,7 +303,7 @@ namespace Pulumi.Linode
         /// 
         /// * `LifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `AccessKey` and `SecretKey`)
         /// 
-        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         /// </summary>
         [Input("versioning")]
         public Input<bool>? Versioning { get; set; }
@@ -414,7 +414,7 @@ namespace Pulumi.Linode
         /// 
         /// * `LifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `AccessKey` and `SecretKey`)
         /// 
-        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+        /// * `Cert` - (Optional, Block) The bucket's TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
         /// </summary>
         [Input("versioning")]
         public Input<bool>? Versioning { get; set; }

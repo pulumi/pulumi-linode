@@ -148,9 +148,13 @@ namespace Pulumi.Linode
         /// <summary>
         /// If true, this user will only have explicit permissions granted.
         /// 
+        /// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+        /// 
         /// * `GlobalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
         /// 
         /// The following arguments are sets of entity grants:
+        /// 
+        /// Omitting all blocks for an entity grant set removes all grants of that type from the user.
         /// </summary>
         [Output("restricted")]
         public Output<bool?> Restricted { get; private set; } = null!;
@@ -172,6 +176,12 @@ namespace Pulumi.Linode
         /// </summary>
         [Output("tfaEnabled")]
         public Output<bool> TfaEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+        /// </summary>
+        [Output("tfaEnforced")]
+        public Output<bool> TfaEnforced { get; private set; } = null!;
 
         /// <summary>
         /// The type of this user.
@@ -330,9 +340,13 @@ namespace Pulumi.Linode
         /// <summary>
         /// If true, this user will only have explicit permissions granted.
         /// 
+        /// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+        /// 
         /// * `GlobalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
         /// 
         /// The following arguments are sets of entity grants:
+        /// 
+        /// Omitting all blocks for an entity grant set removes all grants of that type from the user.
         /// </summary>
         [Input("restricted")]
         public Input<bool>? Restricted { get; set; }
@@ -474,9 +488,13 @@ namespace Pulumi.Linode
         /// <summary>
         /// If true, this user will only have explicit permissions granted.
         /// 
+        /// Grant blocks can only be configured when `restricted = true`. When switching a user to unrestricted, remove all grant blocks. When switching back to restricted, the API starts the user with no grants; configure any required grants explicitly.
+        /// 
         /// * `GlobalGrants` - (optional, Block) A structure containing the Account-level grants a User has. Referenced with an index (e.g. `global_grants.0.account_access`).
         /// 
         /// The following arguments are sets of entity grants:
+        /// 
+        /// Omitting all blocks for an entity grant set removes all grants of that type from the user.
         /// </summary>
         [Input("restricted")]
         public Input<bool>? Restricted { get; set; }
@@ -510,6 +528,12 @@ namespace Pulumi.Linode
         /// </summary>
         [Input("tfaEnabled")]
         public Input<bool>? TfaEnabled { get; set; }
+
+        /// <summary>
+        /// Whether the account policy and exemptions require this user to use two-factor authentication. Read-only; manage exemptions with `linode.AccountTfaOptionalUsers`. This does not indicate whether the user has configured 2FA.
+        /// </summary>
+        [Input("tfaEnforced")]
+        public Input<bool>? TfaEnforced { get; set; }
 
         /// <summary>
         /// The type of this user.

@@ -5,6 +5,15 @@
                 "current": "linode:index/accountSettings:AccountSettings",
                 "majorVersion": 6
             },
+            "linode_account_tfa_optional_users": {
+                "current": "linode:index/accountTfaOptionalUsers:AccountTfaOptionalUsers",
+                "majorVersion": 6,
+                "fields": {
+                    "usernames": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "linode_consumer_image_share_group_token": {
                 "current": "linode:index/consumerImageShareGroupToken:ConsumerImageShareGroupToken",
                 "majorVersion": 6
@@ -35,6 +44,21 @@
                 "majorVersion": 6,
                 "fields": {
                     "allow_list": {
+                        "maxItemsOne": false
+                    },
+                    "pending_updates": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_database_valkey_v2": {
+                "current": "linode:index/databaseValkeyV2:DatabaseValkeyV2",
+                "majorVersion": 6,
+                "fields": {
+                    "allow_list": {
+                        "maxItemsOne": false
+                    },
+                    "available_restore_times": {
                         "maxItemsOne": false
                     },
                     "pending_updates": {
@@ -891,6 +915,23 @@
                                     "assigned_ranges": {
                                         "maxItemsOne": false
                                     },
+                                    "natgateway": {
+                                        "fields": {
+                                            "addresses": {
+                                                "maxItemsOne": false
+                                            },
+                                            "portsets": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "ports": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
                                     "ranges": {
                                         "maxItemsOne": false
                                     }
@@ -1082,6 +1123,15 @@
                     }
                 }
             },
+            "linode_natgateway": {
+                "current": "linode:index/natgateway:Natgateway",
+                "majorVersion": 6,
+                "fields": {
+                    "addresses": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "linode_networking_ip": {
                 "current": "linode:index/networkingIp:NetworkingIp",
                 "majorVersion": 6,
@@ -1100,6 +1150,87 @@
                         "elem": {
                             "fields": {
                                 "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_filesystem": {
+                "current": "linode:index/nfsFilesystem:NfsFilesystem",
+                "majorVersion": 6,
+                "fields": {
+                    "mount_target_ips": {
+                        "maxItemsOne": false
+                    },
+                    "protocol_versions": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_filesystem_access_policy": {
+                "current": "linode:index/nfsFilesystemAccessPolicy:NfsFilesystemAccessPolicy",
+                "majorVersion": 6,
+                "fields": {
+                    "linode_acl": {
+                        "maxItemsOne": false
+                    },
+                    "linode_ids": {
+                        "maxItemsOne": false
+                    },
+                    "protocols": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_quota": {
+                "current": "linode:index/nfsQuota:NfsQuota",
+                "majorVersion": 6,
+                "fields": {
+                    "user_group_config": {
+                        "fields": {
+                            "group_limits": {
+                                "maxItemsOne": false
+                            },
+                            "user_limits": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_space": {
+                "current": "linode:index/nfsSpace:NfsSpace",
+                "majorVersion": 6,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_space_access_policy": {
+                "current": "linode:index/nfsSpaceAccessPolicy:NfsSpaceAccessPolicy",
+                "majorVersion": 6,
+                "fields": {
+                    "vpc_acl": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "vpcs": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -1419,6 +1550,23 @@
                             }
                         }
                     },
+                    "natgateway_details": {
+                        "fields": {
+                            "addresses": {
+                                "maxItemsOne": false
+                            },
+                            "portsets": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "ports": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "nodebalancers": {
                         "maxItemsOne": false,
                         "elem": {
@@ -1509,6 +1657,15 @@
             "linode_account_settings": {
                 "current": "linode:index/getAccountSettings:getAccountSettings",
                 "majorVersion": 6
+            },
+            "linode_account_tfa_optional_users": {
+                "current": "linode:index/getAccountTfaOptionalUsers:getAccountTfaOptionalUsers",
+                "majorVersion": 6,
+                "fields": {
+                    "usernames": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "linode_account_transfer": {
                 "current": "linode:index/getAccountTransfer:getAccountTransfer",
@@ -1750,6 +1907,166 @@
                     }
                 }
             },
+            "linode_database_valkey_config": {
+                "current": "linode:index/getDatabaseValkeyConfig:getDatabaseValkeyConfig",
+                "majorVersion": 6,
+                "fields": {
+                    "backup_hour": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "backup_minute": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "frequent_snapshots": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_acl_channels_default": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "enum": {
+                                    "maxItemsOne": false
+                                },
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_active_expire_effort": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_activedefrag": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_lfu_decay_time": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_lfu_log_factor": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_maxmemory_policy": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "enum": {
+                                    "maxItemsOne": false
+                                },
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_number_of_databases": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_persistence": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "enum": {
+                                    "maxItemsOne": false
+                                },
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_pubsub_client_output_buffer_limit": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "valkey_timeout": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "type": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_database_valkey_v2": {
+                "current": "linode:index/getDatabaseValkeyV2:getDatabaseValkeyV2",
+                "majorVersion": 6,
+                "fields": {
+                    "allow_list": {
+                        "maxItemsOne": false
+                    },
+                    "available_restore_times": {
+                        "maxItemsOne": false
+                    },
+                    "pending_updates": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "linode_databases": {
                 "current": "linode:index/getDatabases:getDatabases",
                 "majorVersion": 6,
@@ -1759,6 +2076,9 @@
                         "elem": {
                             "fields": {
                                 "allow_list": {
+                                    "maxItemsOne": false
+                                },
+                                "available_restore_times": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -2691,6 +3011,23 @@
                                     "addresses": {
                                         "maxItemsOne": false
                                     },
+                                    "natgateway": {
+                                        "fields": {
+                                            "addresses": {
+                                                "maxItemsOne": false
+                                            },
+                                            "portsets": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "ports": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
                                     "ranges": {
                                         "maxItemsOne": false
                                     }
@@ -3171,6 +3508,128 @@
                     }
                 }
             },
+            "linode_natgateway": {
+                "current": "linode:index/getNatgateway:getNatgateway",
+                "majorVersion": 6,
+                "fields": {
+                    "addresses": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_natgateway_address": {
+                "current": "linode:index/getNatgatewayAddress:getNatgatewayAddress",
+                "majorVersion": 6
+            },
+            "linode_natgateway_addresses": {
+                "current": "linode:index/getNatgatewayAddresses:getNatgatewayAddresses",
+                "majorVersion": 6,
+                "fields": {
+                    "addresses": {
+                        "maxItemsOne": false
+                    },
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_natgateway_interfaces": {
+                "current": "linode:index/getNatgatewayInterfaces:getNatgatewayInterfaces",
+                "majorVersion": 6,
+                "fields": {
+                    "interfaces": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "addresses": {
+                                    "maxItemsOne": false
+                                },
+                                "portsets": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "ports": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_natgateway_settings": {
+                "current": "linode:index/getNatgatewaySettings:getNatgatewaySettings",
+                "majorVersion": 6,
+                "fields": {
+                    "allowed_ports_per_interface": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_natgateway_types": {
+                "current": "linode:index/getNatgatewayTypes:getNatgatewayTypes",
+                "majorVersion": 6,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "types": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "price": {
+                                    "maxItemsOne": false
+                                },
+                                "region_prices": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_natgateways": {
+                "current": "linode:index/getNatgateways:getNatgateways",
+                "majorVersion": 6,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "natgateways": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "addresses": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "linode_nb_types": {
                 "current": "linode:index/getNbTypes:getNbTypes",
                 "majorVersion": 6,
@@ -3253,6 +3712,178 @@
                         }
                     },
                     "ip_addresses": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_filesystem": {
+                "current": "linode:index/getNfsFilesystem:getNfsFilesystem",
+                "majorVersion": 6,
+                "fields": {
+                    "mount_target_ips": {
+                        "maxItemsOne": false
+                    },
+                    "protocol_versions": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_filesystem_access_policy": {
+                "current": "linode:index/getNfsFilesystemAccessPolicy:getNfsFilesystemAccessPolicy",
+                "majorVersion": 6,
+                "fields": {
+                    "linode_acl": {
+                        "maxItemsOne": false
+                    },
+                    "linode_ids": {
+                        "maxItemsOne": false
+                    },
+                    "protocols": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_filesystems": {
+                "current": "linode:index/getNfsFilesystems:getNfsFilesystems",
+                "majorVersion": 6,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "nfs_filesystems": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "mount_target_ips": {
+                                    "maxItemsOne": false
+                                },
+                                "protocol_versions": {
+                                    "maxItemsOne": false
+                                },
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_quota": {
+                "current": "linode:index/getNfsQuota:getNfsQuota",
+                "majorVersion": 6,
+                "fields": {
+                    "user_group_config": {
+                        "fields": {
+                            "group_limits": {
+                                "maxItemsOne": false
+                            },
+                            "user_limits": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_quotas": {
+                "current": "linode:index/getNfsQuotas:getNfsQuotas",
+                "majorVersion": 6,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "nfs_quotas": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "user_group_config": {
+                                    "fields": {
+                                        "group_limits": {
+                                            "maxItemsOne": false
+                                        },
+                                        "user_limits": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_space": {
+                "current": "linode:index/getNfsSpace:getNfsSpace",
+                "majorVersion": 6,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "linode_nfs_space_access_policy": {
+                "current": "linode:index/getNfsSpaceAccessPolicy:getNfsSpaceAccessPolicy",
+                "majorVersion": 6,
+                "fields": {
+                    "vpc_acl": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "vpcs": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "linode_nfs_spaces": {
+                "current": "linode:index/getNfsSpaces:getNfsSpaces",
+                "majorVersion": 6,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "nfs_spaces": {
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
@@ -3421,7 +4052,14 @@
                 "majorVersion": 6,
                 "fields": {
                     "endpoints": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "supported_key_classes": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "filter": {
                         "maxItemsOne": false,
@@ -4125,6 +4763,23 @@
                             }
                         }
                     },
+                    "natgateway": {
+                        "fields": {
+                            "addresses": {
+                                "maxItemsOne": false
+                            },
+                            "portsets": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "ports": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "nodebalancers": {
                         "maxItemsOne": false,
                         "elem": {
@@ -4174,6 +4829,23 @@
                                         "fields": {
                                             "interfaces": {
                                                 "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "natgateway": {
+                                    "fields": {
+                                        "addresses": {
+                                            "maxItemsOne": false
+                                        },
+                                        "portsets": {
+                                            "maxItemsOne": false,
+                                            "elem": {
+                                                "fields": {
+                                                    "ports": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -4278,6 +4950,7 @@
     "default-resource-schema-fixups": {
         "resources": {
             "linode_account_settings": {},
+            "linode_account_tfa_optional_users": {},
             "linode_consumer_image_share_group_token": {
                 "computeID": {
                     "kind": "missing"
@@ -4286,6 +4959,7 @@
             "linode_database_access_controls": {},
             "linode_database_mysql_v2": {},
             "linode_database_postgresql_v2": {},
+            "linode_database_valkey_v2": {},
             "linode_firewall": {},
             "linode_firewall_device": {},
             "linode_firewall_settings": {},
@@ -4311,8 +4985,20 @@
             },
             "linode_monitor_logs_destination": {},
             "linode_monitor_logs_stream": {},
+            "linode_natgateway": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
             "linode_networking_ip": {},
             "linode_networking_ip_assignment": {},
+            "linode_nfs_filesystem": {},
+            "linode_nfs_filesystem_access_policy": {},
+            "linode_nfs_quota": {},
+            "linode_nfs_space": {},
+            "linode_nfs_space_access_policy": {},
             "linode_nodebalancer": {},
             "linode_nodebalancer_config": {},
             "linode_nodebalancer_node": {},
@@ -4346,10 +5032,12 @@
     "mux": {
         "resources": {
             "linode:index/accountSettings:AccountSettings": 1,
+            "linode:index/accountTfaOptionalUsers:AccountTfaOptionalUsers": 1,
             "linode:index/consumerImageShareGroupToken:ConsumerImageShareGroupToken": 1,
             "linode:index/databaseAccessControls:DatabaseAccessControls": 1,
             "linode:index/databaseMysqlV2:DatabaseMysqlV2": 1,
             "linode:index/databasePostgresqlV2:DatabasePostgresqlV2": 1,
+            "linode:index/databaseValkeyV2:DatabaseValkeyV2": 1,
             "linode:index/domain:Domain": 0,
             "linode:index/domainRecord:DomainRecord": 0,
             "linode:index/firewall:Firewall": 1,
@@ -4370,8 +5058,14 @@
             "linode:index/monitorAlertDefinition:MonitorAlertDefinition": 1,
             "linode:index/monitorLogsDestination:MonitorLogsDestination": 1,
             "linode:index/monitorLogsStream:MonitorLogsStream": 1,
+            "linode:index/natgateway:Natgateway": 1,
             "linode:index/networkingIp:NetworkingIp": 1,
             "linode:index/networkingIpAssignment:NetworkingIpAssignment": 1,
+            "linode:index/nfsFilesystem:NfsFilesystem": 1,
+            "linode:index/nfsFilesystemAccessPolicy:NfsFilesystemAccessPolicy": 1,
+            "linode:index/nfsQuota:NfsQuota": 1,
+            "linode:index/nfsSpace:NfsSpace": 1,
+            "linode:index/nfsSpaceAccessPolicy:NfsSpaceAccessPolicy": 1,
             "linode:index/nodeBalancer:NodeBalancer": 1,
             "linode:index/nodeBalancerConfig:NodeBalancerConfig": 1,
             "linode:index/nodeBalancerNode:NodeBalancerNode": 1,
@@ -4400,6 +5094,7 @@
             "linode:index/getAccountLogin:getAccountLogin": 1,
             "linode:index/getAccountLogins:getAccountLogins": 1,
             "linode:index/getAccountSettings:getAccountSettings": 1,
+            "linode:index/getAccountTfaOptionalUsers:getAccountTfaOptionalUsers": 1,
             "linode:index/getAccountTransfer:getAccountTransfer": 1,
             "linode:index/getChildAccount:getChildAccount": 1,
             "linode:index/getChildAccounts:getChildAccounts": 1,
@@ -4412,6 +5107,8 @@
             "linode:index/getDatabaseMysqlV2:getDatabaseMysqlV2": 1,
             "linode:index/getDatabasePostgresqlConfig:getDatabasePostgresqlConfig": 1,
             "linode:index/getDatabasePostgresqlV2:getDatabasePostgresqlV2": 1,
+            "linode:index/getDatabaseValkeyConfig:getDatabaseValkeyConfig": 1,
+            "linode:index/getDatabaseValkeyV2:getDatabaseValkeyV2": 1,
             "linode:index/getDatabases:getDatabases": 1,
             "linode:index/getDomain:getDomain": 1,
             "linode:index/getDomainRecord:getDomainRecord": 1,
@@ -4456,10 +5153,25 @@
             "linode:index/getMonitorLogsStreamHistory:getMonitorLogsStreamHistory": 1,
             "linode:index/getMonitorLogsStreamQuotas:getMonitorLogsStreamQuotas": 1,
             "linode:index/getMonitorLogsStreams:getMonitorLogsStreams": 1,
+            "linode:index/getNatgateway:getNatgateway": 1,
+            "linode:index/getNatgatewayAddress:getNatgatewayAddress": 1,
+            "linode:index/getNatgatewayAddresses:getNatgatewayAddresses": 1,
+            "linode:index/getNatgatewayInterfaces:getNatgatewayInterfaces": 1,
+            "linode:index/getNatgatewaySettings:getNatgatewaySettings": 1,
+            "linode:index/getNatgatewayTypes:getNatgatewayTypes": 1,
+            "linode:index/getNatgateways:getNatgateways": 1,
             "linode:index/getNbTypes:getNbTypes": 1,
             "linode:index/getNetworkTransferPrices:getNetworkTransferPrices": 1,
             "linode:index/getNetworkingIp:getNetworkingIp": 1,
             "linode:index/getNetworkingIps:getNetworkingIps": 1,
+            "linode:index/getNfsFilesystem:getNfsFilesystem": 1,
+            "linode:index/getNfsFilesystemAccessPolicy:getNfsFilesystemAccessPolicy": 1,
+            "linode:index/getNfsFilesystems:getNfsFilesystems": 1,
+            "linode:index/getNfsQuota:getNfsQuota": 1,
+            "linode:index/getNfsQuotas:getNfsQuotas": 1,
+            "linode:index/getNfsSpace:getNfsSpace": 1,
+            "linode:index/getNfsSpaceAccessPolicy:getNfsSpaceAccessPolicy": 1,
+            "linode:index/getNfsSpaces:getNfsSpaces": 1,
             "linode:index/getNodeBalancer:getNodeBalancer": 1,
             "linode:index/getNodeBalancerConfig:getNodeBalancerConfig": 1,
             "linode:index/getNodeBalancerNode:getNodeBalancerNode": 1,

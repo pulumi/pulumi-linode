@@ -100,6 +100,10 @@ export interface GetUserResult {
      */
     readonly tfaEnabled: boolean;
     /**
+     * Whether the account policy and exemptions require this user to use two-factor authentication, independently of whether it is enabled.
+     */
+    readonly tfaEnforced: boolean;
+    /**
      * The type of this user.
      */
     readonly userType: string;

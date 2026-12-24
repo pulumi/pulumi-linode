@@ -71,7 +71,7 @@ export interface GetVpcSubnetsArgs {
 export interface GetVpcSubnetsResult {
     readonly filters?: outputs.GetVpcSubnetsFilter[];
     /**
-     * ID of a NodeBalancer assigned to the VPC Subnet.
+     * The ID of the assigned NAT Gateway.
      */
     readonly id: string;
     readonly vpcId: number;

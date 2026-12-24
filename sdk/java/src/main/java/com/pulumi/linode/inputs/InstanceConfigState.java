@@ -40,7 +40,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
     /**
      * Optional field for arbitrary User comments on this Config.
      * 
-     * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+     * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
      * 
      * * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
@@ -55,7 +55,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
     /**
      * @return Optional field for arbitrary User comments on this Config.
      * 
-     * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+     * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
      * 
      * * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
      * 
@@ -303,7 +303,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         /**
          * @param comments Optional field for arbitrary User comments on this Config.
          * 
-         * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+         * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
          * 
          * * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
          * 
@@ -322,7 +322,7 @@ public final class InstanceConfigState extends com.pulumi.resources.ResourceArgs
         /**
          * @param comments Optional field for arbitrary User comments on this Config.
          * 
-         * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices.0.sda`).
+         * * `devices` - (Optional, Block) A dictionary of device disks to use as a device map in a Linode’s configuration profile. Referenced with an index (e.g. `devices[0].sda`).
          * 
          * * `device` - (Optional, Block Set) An assignment between a disk and a configuration profile device. This block supersedes the `devices` block. Set elements can&#39;t be referenced by index; use a `for` expression or `tolist(...)` to access them.
          * 

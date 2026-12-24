@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetVpcSubnetsVpcSubnetLinode {
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     private Integer id;
     /**
-     * @return (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+     * @return (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
      * 
      */
     private List<GetVpcSubnetsVpcSubnetLinodeInterface> interfaces;
 
     private GetVpcSubnetsVpcSubnetLinode() {}
     /**
-     * @return ID of a NodeBalancer assigned to the VPC Subnet.
+     * @return The ID of the assigned NAT Gateway.
      * 
      */
     public Integer id() {
         return this.id;
     }
     /**
-     * @return (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces.0.id`).
+     * @return (Read-Only Object List) A list of networking interfaces objects. Referenced with an index (e.g. `interfaces[0].id`).
      * 
      */
     public List<GetVpcSubnetsVpcSubnetLinodeInterface> interfaces() {

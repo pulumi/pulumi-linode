@@ -54,7 +54,7 @@ export interface GetInstanceTypeResult {
      */
     readonly acceleratedDevices: number;
     /**
-     * (Read-Only Object List) Add-ons available for this Linode Type. Referenced with an index (e.g. `addons.0.backups`).
+     * (Read-Only Object List) Add-ons available for this Linode Type. Referenced with an index (e.g. `addons[0].backups`).
      */
     readonly addons: outputs.GetInstanceTypeAddon[];
     /**
@@ -82,11 +82,11 @@ export interface GetInstanceTypeResult {
      */
     readonly networkOut: number;
     /**
-     * (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price.0.hourly`).
+     * (Read-Only Object List) Pricing information for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      */
     readonly prices: outputs.GetInstanceTypePrice[];
     /**
-     * (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * (Read-Only Object List) Region-specific pricing information for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      */
     readonly regionPrices: outputs.GetInstanceTypeRegionPrice[];
     /**

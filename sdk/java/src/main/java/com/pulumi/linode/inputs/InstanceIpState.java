@@ -170,14 +170,14 @@ public final class InstanceIpState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     @Import(name="vpcNat11s")
     private @Nullable Output<List<InstanceIpVpcNat11Args>> vpcNat11s;
 
     /**
-     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     public Optional<Output<List<InstanceIpVpcNat11Args>>> vpcNat11s() {
@@ -429,7 +429,7 @@ public final class InstanceIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class InstanceIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 
@@ -450,7 +450,7 @@ public final class InstanceIpState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+         * @param vpcNat11s (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
          * 
          * @return builder
          * 

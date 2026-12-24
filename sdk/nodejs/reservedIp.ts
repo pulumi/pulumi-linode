@@ -91,7 +91,7 @@ export class ReservedIp extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly address: pulumi.Output<string>;
     /**
-     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      */
     declare public /*out*/ readonly assignedEntities: pulumi.Output<outputs.ReservedIpAssignedEntity[]>;
     /**
@@ -135,7 +135,7 @@ export class ReservedIp extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      */
     declare public /*out*/ readonly vpcNat11s: pulumi.Output<outputs.ReservedIpVpcNat11[]>;
 
@@ -198,7 +198,7 @@ export interface ReservedIpState {
      */
     address?: pulumi.Input<string | undefined>;
     /**
-     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      */
     assignedEntities?: pulumi.Input<pulumi.Input<inputs.ReservedIpAssignedEntity>[] | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface ReservedIpState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      */
     vpcNat11s?: pulumi.Input<pulumi.Input<inputs.ReservedIpVpcNat11>[] | undefined>;
 }

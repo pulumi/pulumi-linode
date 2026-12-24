@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class InterfaceVpcIpv4AssignedAddress
     {
         /// <summary>
-        /// The assigned IPv4 address.
+        /// The public IP address of the portset.
         /// </summary>
         public readonly string? Address;
         /// <summary>

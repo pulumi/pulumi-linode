@@ -21,7 +21,7 @@ public final class GetInstanceNetworkingIpv6LinkLocal {
      */
     private String address;
     /**
-     * @return (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * @return (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      * 
      */
     private GetInstanceNetworkingIpv6LinkLocalAssignedEntity assignedEntity;
@@ -81,7 +81,7 @@ public final class GetInstanceNetworkingIpv6LinkLocal {
      */
     private String type;
     /**
-     * @return (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * @return (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      * 
      */
     private GetInstanceNetworkingIpv6LinkLocalVpcNat11 vpcNat11;
@@ -95,7 +95,7 @@ public final class GetInstanceNetworkingIpv6LinkLocal {
         return this.address;
     }
     /**
-     * @return (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6.0.slaac.assigned_entity.id`).
+     * @return (Read-Only Object) The entity this IP address has been assigned to. This is `null` if the address is not assigned to an entity. Referenced directly (e.g. `ipv6[0].slaac.assigned_entity.id`).
      * 
      */
     public GetInstanceNetworkingIpv6LinkLocalAssignedEntity assignedEntity() {
@@ -179,7 +179,7 @@ public final class GetInstanceNetworkingIpv6LinkLocal {
         return this.type;
     }
     /**
-     * @return (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6.0.slaac.vpc_nat_1_1.address`).
+     * @return (Read-Only Object) IPv4 address configured as a 1:1 NAT for this Interface. Referenced directly (e.g. `ipv6[0].slaac.vpc_nat_1_1.address`).
      * 
      */
     public GetInstanceNetworkingIpv6LinkLocalVpcNat11 vpcNat11() {

@@ -18,6 +18,12 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly ImmutableArray<string> AllowLists;
         /// <summary>
+        /// For Valkey databases, the available discrete
+        /// restore snapshot times. This list is not a continuous point-in-time recovery
+        /// range; use one of the returned timestamps when forking a Valkey database.
+        /// </summary>
+        public readonly ImmutableArray<string> AvailableRestoreTimes;
+        /// <summary>
         /// The number of Linode Instance nodes deployed to the Managed Database.
         /// </summary>
         public readonly int ClusterSize;
@@ -67,7 +73,8 @@ namespace Pulumi.Linode.Outputs
         /// </summary>
         public readonly string Label;
         /// <summary>
-        /// The oldest time to which a database can be restored.
+        /// For MySQL and PostgreSQL databases, the oldest time to
+        /// which the database can be restored.
         /// </summary>
         public readonly string OldestRestoreTime;
         /// <summary>
@@ -102,6 +109,8 @@ namespace Pulumi.Linode.Outputs
         [OutputConstructor]
         private GetDatabasesDatabaseResult(
             ImmutableArray<string> allowLists,
+
+            ImmutableArray<string> availableRestoreTimes,
 
             int clusterSize,
 
@@ -144,6 +153,7 @@ namespace Pulumi.Linode.Outputs
             string version)
         {
             AllowLists = allowLists;
+            AvailableRestoreTimes = availableRestoreTimes;
             ClusterSize = clusterSize;
             Created = created;
             Encrypted = encrypted;

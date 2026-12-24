@@ -21,15 +21,22 @@ namespace Pulumi.Linode.Outputs
         /// The default policy. A value of true means a default policy of DENY. A value of false means a default policy of ALLOW.
         /// </summary>
         public readonly bool Enabled;
+        /// <summary>
+        /// The unique identifier of the current revision of the control plane ACL.
+        /// </summary>
+        public readonly string RevisionId;
 
         [OutputConstructor]
         private GetLkeClusterControlPlaneAclResult(
             ImmutableArray<Outputs.GetLkeClusterControlPlaneAclAddressResult> addresses,
 
-            bool enabled)
+            bool enabled,
+
+            string revisionId)
         {
             Addresses = addresses;
             Enabled = enabled;
+            RevisionId = revisionId;
         }
     }
 }

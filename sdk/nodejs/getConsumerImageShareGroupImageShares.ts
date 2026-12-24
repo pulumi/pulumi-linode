@@ -58,7 +58,7 @@ export function getConsumerImageShareGroupImageShares(args: GetConsumerImageShar
 export interface GetConsumerImageShareGroupImageSharesArgs {
     filters?: inputs.GetConsumerImageShareGroupImageSharesFilter[];
     /**
-     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      */
     imageShares?: inputs.GetConsumerImageShareGroupImageSharesImageShare[];
     order?: string;
@@ -81,7 +81,7 @@ export interface GetConsumerImageShareGroupImageSharesResult {
      */
     readonly id: string;
     /**
-     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      */
     readonly imageShares?: outputs.GetConsumerImageShareGroupImageSharesImageShare[];
     readonly order?: string;
@@ -140,7 +140,7 @@ export function getConsumerImageShareGroupImageSharesOutput(args: GetConsumerIma
 export interface GetConsumerImageShareGroupImageSharesOutputArgs {
     filters?: pulumi.Input<pulumi.Input<inputs.GetConsumerImageShareGroupImageSharesFilterArgs>[] | undefined>;
     /**
-     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      */
     imageShares?: pulumi.Input<pulumi.Input<inputs.GetConsumerImageShareGroupImageSharesImageShareArgs>[] | undefined>;
     order?: pulumi.Input<string | undefined>;

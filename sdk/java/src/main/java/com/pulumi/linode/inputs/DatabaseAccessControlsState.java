@@ -49,14 +49,14 @@ public final class DatabaseAccessControlsState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The unique type of the target database. (`mysql`, `postgresql`)
+     * The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      * 
      */
     @Import(name="databaseType")
     private @Nullable Output<String> databaseType;
 
     /**
-     * @return The unique type of the target database. (`mysql`, `postgresql`)
+     * @return The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
      * 
      */
     public Optional<Output<String>> databaseType() {
@@ -150,7 +150,7 @@ public final class DatabaseAccessControlsState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param databaseType The unique type of the target database. (`mysql`, `postgresql`)
+         * @param databaseType The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class DatabaseAccessControlsState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param databaseType The unique type of the target database. (`mysql`, `postgresql`)
+         * @param databaseType The unique type of the target database. (`mysql`, `postgresql`, or `valkey`)
          * 
          * @return builder
          * 

@@ -26,14 +26,14 @@ public final class GetConsumerImageShareGroupImageSharesPlainArgs extends com.pu
     }
 
     /**
-     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     @Import(name="imageShares")
     private @Nullable List<GetConsumerImageShareGroupImageSharesImageShare> imageShares;
 
     /**
-     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+     * @return (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
      * 
      */
     public Optional<List<GetConsumerImageShareGroupImageSharesImageShare>> imageShares() {
@@ -111,7 +111,7 @@ public final class GetConsumerImageShareGroupImageSharesPlainArgs extends com.pu
         }
 
         /**
-         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class GetConsumerImageShareGroupImageSharesPlainArgs extends com.pu
         }
 
         /**
-         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+         * @param imageShares (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
          * 
          * @return builder
          * 

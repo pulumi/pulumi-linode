@@ -17,14 +17,14 @@ public final class InterfaceVpcIpv4AssignedAddressArgs extends com.pulumi.resour
     public static final InterfaceVpcIpv4AssignedAddressArgs Empty = new InterfaceVpcIpv4AssignedAddressArgs();
 
     /**
-     * The assigned IPv4 address.
+     * The public IP address of the portset.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return The assigned IPv4 address.
+     * @return The public IP address of the portset.
      * 
      */
     public Optional<Output<String>> address() {
@@ -88,7 +88,7 @@ public final class InterfaceVpcIpv4AssignedAddressArgs extends com.pulumi.resour
         }
 
         /**
-         * @param address The assigned IPv4 address.
+         * @param address The public IP address of the portset.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class InterfaceVpcIpv4AssignedAddressArgs extends com.pulumi.resour
         }
 
         /**
-         * @param address The assigned IPv4 address.
+         * @param address The public IP address of the portset.
          * 
          * @return builder
          * 

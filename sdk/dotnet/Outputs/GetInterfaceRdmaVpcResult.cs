@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceRdmaVpcResult
     {
         /// <summary>
-        /// The IPv4 configuration for the RDMA VPC interface.
+        /// (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
         /// </summary>
         public readonly Outputs.GetInterfaceRdmaVpcIpv4Result Ipv4;
         /// <summary>

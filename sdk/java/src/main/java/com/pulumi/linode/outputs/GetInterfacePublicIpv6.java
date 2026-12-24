@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfacePublicIpv6 {
     /**
-     * @return IPv6 ranges assigned to this interface.
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     private List<GetInterfacePublicIpv6Range> ranges;
     /**
-     * @return IPv6 ranges shared with other Linodes.
+     * @return (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      * 
      */
     private List<GetInterfacePublicIpv6Shared> shareds;
     /**
-     * @return IPv6 SLAAC configuration.
+     * @return (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      * 
      */
     private List<GetInterfacePublicIpv6Slaac> slaacs;
 
     private GetInterfacePublicIpv6() {}
     /**
-     * @return IPv6 ranges assigned to this interface.
+     * @return (Nested Attribute Set) IPv6 ranges assigned to this VPC interface. Each object supports:
      * 
      */
     public List<GetInterfacePublicIpv6Range> ranges() {
         return this.ranges;
     }
     /**
-     * @return IPv6 ranges shared with other Linodes.
+     * @return (Nested Attribute Set) IPv6 ranges shared with other Linodes. Each object supports the same fields as `ranges`.
      * 
      */
     public List<GetInterfacePublicIpv6Shared> shareds() {
         return this.shareds;
     }
     /**
-     * @return IPv6 SLAAC configuration.
+     * @return (Nested Attribute Set) IPv6 SLAAC address ranges. Each object supports:
      * 
      */
     public List<GetInterfacePublicIpv6Slaac> slaacs() {

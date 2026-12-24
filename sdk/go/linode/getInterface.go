@@ -11,6 +11,71 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Provides information about a Linode interface.
+//
+// This data source is specifically for Linode interfaces. For legacy config interfaces, see the `InstanceConfig` resource.
+//
+// For more information, see the [Linode APIv4 docs](https://techdocs.akamai.com/linode-api/reference/get-linode-interface).
+//
+// ## Example Usage
+//
+// The following example shows how one might use this data source to access information about a Linode interface.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-linode/sdk/v6/go/linode"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			foo, err := linode.GetInterface(ctx, &linode.LookupInterfaceArgs{
+//				Id:       "67890",
+//				LinodeId: 12345,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("interface", foo)
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### VPC Interface NAT Gateway Example
+//
+// The following example reads a VPC interface and outputs the NAT gateway serving its IPv4 configuration.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-linode/sdk/v6/go/linode"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			vpc, err := linode.GetInterface(ctx, &linode.LookupInterfaceArgs{
+//				Id:       vpcLinodeInterface.Id,
+//				LinodeId: my_instance.Id,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("natgatewayAddresses", vpc.Vpc.Ipv4.Natgateway.Addresses)
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupInterface(ctx *pulumi.Context, args *LookupInterfaceArgs, opts ...pulumi.InvokeOption) (*LookupInterfaceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupInterfaceResult
@@ -23,19 +88,28 @@ func LookupInterface(ctx *pulumi.Context, args *LookupInterfaceArgs, opts ...pul
 
 // A collection of arguments for invoking getInterface.
 type LookupInterfaceArgs struct {
-	Id       string `pulumi:"id"`
-	LinodeId int    `pulumi:"linodeId"`
+	// The ID of the Linode interface.
+	Id string `pulumi:"id"`
+	// The ID of the Linode the interface is attached to.
+	LinodeId int `pulumi:"linodeId"`
 }
 
 // A collection of values returned by getInterface.
 type LookupInterfaceResult struct {
+	// (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
 	DefaultRoute GetInterfaceDefaultRoute `pulumi:"defaultRoute"`
-	Id           string                   `pulumi:"id"`
-	LinodeId     int                      `pulumi:"linodeId"`
-	Public       GetInterfacePublic       `pulumi:"public"`
-	RdmaVpc      GetInterfaceRdmaVpc      `pulumi:"rdmaVpc"`
-	Vlan         GetInterfaceVlan         `pulumi:"vlan"`
-	Vpc          GetInterfaceVpc          `pulumi:"vpc"`
+	// The ID of the NAT gateway.
+	Id string `pulumi:"id"`
+	// The ID of the Linode that this shared address belongs to.
+	LinodeId int `pulumi:"linodeId"`
+	// (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
+	Public GetInterfacePublic `pulumi:"public"`
+	// (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
+	RdmaVpc GetInterfaceRdmaVpc `pulumi:"rdmaVpc"`
+	// (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
+	Vlan GetInterfaceVlan `pulumi:"vlan"`
+	// (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
+	Vpc GetInterfaceVpc `pulumi:"vpc"`
 }
 
 func LookupInterfaceOutput(ctx *pulumi.Context, args LookupInterfaceOutputArgs, opts ...pulumi.InvokeOption) LookupInterfaceResultOutput {
@@ -45,8 +119,10 @@ func LookupInterfaceOutput(ctx *pulumi.Context, args LookupInterfaceOutputArgs, 
 
 // A collection of arguments for invoking getInterface.
 type LookupInterfaceOutputArgs struct {
-	Id       pulumi.StringInput `pulumi:"id"`
-	LinodeId pulumi.IntInput    `pulumi:"linodeId"`
+	// The ID of the Linode interface.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of the Linode the interface is attached to.
+	LinodeId pulumi.IntInput `pulumi:"linodeId"`
 }
 
 func (LookupInterfaceOutputArgs) ElementType() reflect.Type {
@@ -68,30 +144,37 @@ func (o LookupInterfaceResultOutput) ToLookupInterfaceResultOutputWithContext(ct
 	return o
 }
 
+// (Nested Attribute) Indicates if the interface serves as the default route. Referenced directly (e.g. `default_route.ipv4`).
 func (o LookupInterfaceResultOutput) DefaultRoute() GetInterfaceDefaultRouteOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) GetInterfaceDefaultRoute { return v.DefaultRoute }).(GetInterfaceDefaultRouteOutput)
 }
 
+// The ID of the NAT gateway.
 func (o LookupInterfaceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The ID of the Linode that this shared address belongs to.
 func (o LookupInterfaceResultOutput) LinodeId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) int { return v.LinodeId }).(pulumi.IntOutput)
 }
 
+// (Nested Attribute) The public interface configuration. Referenced directly (e.g. `public.ipv4.addresses`).
 func (o LookupInterfaceResultOutput) Public() GetInterfacePublicOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) GetInterfacePublic { return v.Public }).(GetInterfacePublicOutput)
 }
 
+// (Nested Attribute) The RDMA VPC interface configuration. **NOTE: RDMA VPC interfaces may not currently be available to all users.**
 func (o LookupInterfaceResultOutput) RdmaVpc() GetInterfaceRdmaVpcOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) GetInterfaceRdmaVpc { return v.RdmaVpc }).(GetInterfaceRdmaVpcOutput)
 }
 
+// (Nested Attribute) The VLAN interface configuration. Referenced directly (e.g. `vlan.vlan_label`).
 func (o LookupInterfaceResultOutput) Vlan() GetInterfaceVlanOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) GetInterfaceVlan { return v.Vlan }).(GetInterfaceVlanOutput)
 }
 
+// (Nested Attribute) The VPC interface configuration. Referenced directly (e.g. `vpc.subnet_id`).
 func (o LookupInterfaceResultOutput) Vpc() GetInterfaceVpcOutput {
 	return o.ApplyT(func(v LookupInterfaceResult) GetInterfaceVpc { return v.Vpc }).(GetInterfaceVpcOutput)
 }

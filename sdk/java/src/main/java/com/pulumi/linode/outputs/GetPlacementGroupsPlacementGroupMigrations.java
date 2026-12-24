@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetPlacementGroupsPlacementGroupMigrations {
     /**
-     * @return (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+     * @return (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
      * 
      */
     private List<GetPlacementGroupsPlacementGroupMigrationsInbound> inbounds;
     /**
-     * @return (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+     * @return (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
      * 
      */
     private List<GetPlacementGroupsPlacementGroupMigrationsOutbound> outbounds;
 
     private GetPlacementGroupsPlacementGroupMigrations() {}
     /**
-     * @return (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound.0.linode_id`).
+     * @return (Read-Only Object List) A list of the Linodes the system is migrating into the placement group. Referenced with an index (e.g. `inbound[0].linode_id`).
      * 
      */
     public List<GetPlacementGroupsPlacementGroupMigrationsInbound> inbounds() {
         return this.inbounds;
     }
     /**
-     * @return (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound.0.linode_id`).
+     * @return (Read-Only Object List) A list of the Linodes the system is migrating out of the placement group. Referenced with an index (e.g. `outbound[0].linode_id`).
      * 
      */
     public List<GetPlacementGroupsPlacementGroupMigrationsOutbound> outbounds() {

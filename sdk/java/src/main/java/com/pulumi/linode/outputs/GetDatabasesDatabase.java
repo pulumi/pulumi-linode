@@ -20,6 +20,13 @@ public final class GetDatabasesDatabase {
      */
     private List<String> allowLists;
     /**
+     * @return For Valkey databases, the available discrete
+     * restore snapshot times. This list is not a continuous point-in-time recovery
+     * range; use one of the returned timestamps when forking a Valkey database.
+     * 
+     */
+    private List<String> availableRestoreTimes;
+    /**
      * @return The number of Linode Instance nodes deployed to the Managed Database.
      * 
      */
@@ -83,7 +90,8 @@ public final class GetDatabasesDatabase {
      */
     private String label;
     /**
-     * @return The oldest time to which a database can be restored.
+     * @return For MySQL and PostgreSQL databases, the oldest time to
+     * which the database can be restored.
      * 
      */
     private String oldestRestoreTime;
@@ -130,6 +138,15 @@ public final class GetDatabasesDatabase {
      */
     public List<String> allowLists() {
         return this.allowLists;
+    }
+    /**
+     * @return For Valkey databases, the available discrete
+     * restore snapshot times. This list is not a continuous point-in-time recovery
+     * range; use one of the returned timestamps when forking a Valkey database.
+     * 
+     */
+    public List<String> availableRestoreTimes() {
+        return this.availableRestoreTimes;
     }
     /**
      * @return The number of Linode Instance nodes deployed to the Managed Database.
@@ -219,7 +236,8 @@ public final class GetDatabasesDatabase {
         return this.label;
     }
     /**
-     * @return The oldest time to which a database can be restored.
+     * @return For MySQL and PostgreSQL databases, the oldest time to
+     * which the database can be restored.
      * 
      */
     public String oldestRestoreTime() {
@@ -285,6 +303,7 @@ public final class GetDatabasesDatabase {
     @CustomType.Builder
     public static final class Builder {
         private List<String> allowLists;
+        private List<String> availableRestoreTimes;
         private Integer clusterSize;
         private String created;
         private Boolean encrypted;
@@ -309,6 +328,7 @@ public final class GetDatabasesDatabase {
         public Builder(GetDatabasesDatabase defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.allowLists = defaults.allowLists;
+    	      this.availableRestoreTimes = defaults.availableRestoreTimes;
     	      this.clusterSize = defaults.clusterSize;
     	      this.created = defaults.created;
     	      this.encrypted = defaults.encrypted;
@@ -341,6 +361,17 @@ public final class GetDatabasesDatabase {
         }
         public Builder allowLists(String... allowLists) {
             return allowLists(List.of(allowLists));
+        }
+        @CustomType.Setter
+        public Builder availableRestoreTimes(List<String> availableRestoreTimes) {
+            if (availableRestoreTimes == null) {
+              throw new MissingRequiredPropertyException("GetDatabasesDatabase", "availableRestoreTimes");
+            }
+            this.availableRestoreTimes = availableRestoreTimes;
+            return this;
+        }
+        public Builder availableRestoreTimes(String... availableRestoreTimes) {
+            return availableRestoreTimes(List.of(availableRestoreTimes));
         }
         @CustomType.Setter
         public Builder clusterSize(Integer clusterSize) {
@@ -505,6 +536,7 @@ public final class GetDatabasesDatabase {
         public GetDatabasesDatabase build() {
             final var _resultValue = new GetDatabasesDatabase();
             _resultValue.allowLists = allowLists;
+            _resultValue.availableRestoreTimes = availableRestoreTimes;
             _resultValue.clusterSize = clusterSize;
             _resultValue.created = created;
             _resultValue.encrypted = encrypted;

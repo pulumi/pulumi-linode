@@ -122,14 +122,14 @@ public class ReservedIp extends com.pulumi.resources.CustomResource {
         return this.address;
     }
     /**
-     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      * 
      */
     @Export(name="assignedEntities", refs={List.class,ReservedIpAssignedEntity.class}, tree="[0,1]")
     private Output<List<ReservedIpAssignedEntity>> assignedEntities;
 
     /**
-     * @return (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+     * @return (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
      * 
      */
     public Output<List<ReservedIpAssignedEntity>> assignedEntities() {
@@ -276,14 +276,14 @@ public class ReservedIp extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     @Export(name="vpcNat11s", refs={List.class,ReservedIpVpcNat11.class}, tree="[0,1]")
     private Output<List<ReservedIpVpcNat11>> vpcNat11s;
 
     /**
-     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+     * @return (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
      * 
      */
     public Output<List<ReservedIpVpcNat11>> vpcNat11s() {

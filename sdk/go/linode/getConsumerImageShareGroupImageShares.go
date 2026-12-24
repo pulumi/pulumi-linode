@@ -75,7 +75,7 @@ func GetConsumerImageShareGroupImageShares(ctx *pulumi.Context, args *GetConsume
 // A collection of arguments for invoking getConsumerImageShareGroupImageShares.
 type GetConsumerImageShareGroupImageSharesArgs struct {
 	Filters []GetConsumerImageShareGroupImageSharesFilter `pulumi:"filters"`
-	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
 	ImageShares []GetConsumerImageShareGroupImageSharesImageShare `pulumi:"imageShares"`
 	Order       *string                                           `pulumi:"order"`
 	OrderBy     *string                                           `pulumi:"orderBy"`
@@ -90,7 +90,7 @@ type GetConsumerImageShareGroupImageSharesResult struct {
 	Filters []GetConsumerImageShareGroupImageSharesFilter `pulumi:"filters"`
 	// The unique ID assigned to this Image Share.
 	Id string `pulumi:"id"`
-	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
 	ImageShares []GetConsumerImageShareGroupImageSharesImageShare `pulumi:"imageShares"`
 	Order       *string                                           `pulumi:"order"`
 	OrderBy     *string                                           `pulumi:"orderBy"`
@@ -105,7 +105,7 @@ func GetConsumerImageShareGroupImageSharesOutput(ctx *pulumi.Context, args GetCo
 // A collection of arguments for invoking getConsumerImageShareGroupImageShares.
 type GetConsumerImageShareGroupImageSharesOutputArgs struct {
 	Filters GetConsumerImageShareGroupImageSharesFilterArrayInput `pulumi:"filters"`
-	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+	// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
 	ImageShares GetConsumerImageShareGroupImageSharesImageShareArrayInput `pulumi:"imageShares"`
 	Order       pulumi.StringPtrInput                                     `pulumi:"order"`
 	OrderBy     pulumi.StringPtrInput                                     `pulumi:"orderBy"`
@@ -145,7 +145,7 @@ func (o GetConsumerImageShareGroupImageSharesResultOutput) Id() pulumi.StringOut
 	return o.ApplyT(func(v GetConsumerImageShareGroupImageSharesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+// (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
 func (o GetConsumerImageShareGroupImageSharesResultOutput) ImageShares() GetConsumerImageShareGroupImageSharesImageShareArrayOutput {
 	return o.ApplyT(func(v GetConsumerImageShareGroupImageSharesResult) []GetConsumerImageShareGroupImageSharesImageShare {
 		return v.ImageShares

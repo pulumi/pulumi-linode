@@ -14,7 +14,7 @@ namespace Pulumi.Linode.Outputs
     public sealed class GetInterfaceVpcIpv4RangeResult
     {
         /// <summary>
-        /// The VPC IPv4 range.
+        /// The IPv6 network range in CIDR notation.
         /// </summary>
         public readonly string Range;
 

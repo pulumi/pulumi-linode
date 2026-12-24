@@ -78,7 +78,7 @@ class _ReservedIpState:
         Input properties used for looking up and filtering ReservedIp resources.
 
         :param pulumi.Input[_builtins.str] address: The reserved IPv4 address.
-        :param pulumi.Input[Sequence[pulumi.Input['ReservedIpAssignedEntityArgs']]] assigned_entities: (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        :param pulumi.Input[Sequence[pulumi.Input['ReservedIpAssignedEntityArgs']]] assigned_entities: (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         :param pulumi.Input[_builtins.str] gateway: The default gateway for this address.
         :param pulumi.Input[_builtins.int] linode_id: The ID of the Linode this address is currently assigned to, if any.
         :param pulumi.Input[_builtins.int] prefix: The number of bits set in the subnet mask.
@@ -89,7 +89,7 @@ class _ReservedIpState:
         :param pulumi.Input[_builtins.str] subnet_mask: The mask that separates host bits from network bits for this address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of tags to assign to this reserved IP address.
         :param pulumi.Input[_builtins.str] type: The type of the assigned entity (e.g. `linode`).
-        :param pulumi.Input[Sequence[pulumi.Input['ReservedIpVpcNat11Args']]] vpc_nat11s: (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        :param pulumi.Input[Sequence[pulumi.Input['ReservedIpVpcNat11Args']]] vpc_nat11s: (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -134,7 +134,7 @@ class _ReservedIpState:
     @pulumi.getter(name="assignedEntities")
     def assigned_entities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReservedIpAssignedEntityArgs']]]]:
         """
-        (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         """
         return pulumi.get(self, "assigned_entities")
 
@@ -266,7 +266,7 @@ class _ReservedIpState:
     @pulumi.getter(name="vpcNat11s")
     def vpc_nat11s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReservedIpVpcNat11Args']]]]:
         """
-        (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         """
         return pulumi.get(self, "vpc_nat11s")
 
@@ -449,7 +449,7 @@ class ReservedIp(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] address: The reserved IPv4 address.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReservedIpAssignedEntityArgs', 'ReservedIpAssignedEntityArgsDict', 'outputs.ReservedIpAssignedEntity']]]] assigned_entities: (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReservedIpAssignedEntityArgs', 'ReservedIpAssignedEntityArgsDict', 'outputs.ReservedIpAssignedEntity']]]] assigned_entities: (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         :param pulumi.Input[_builtins.str] gateway: The default gateway for this address.
         :param pulumi.Input[_builtins.int] linode_id: The ID of the Linode this address is currently assigned to, if any.
         :param pulumi.Input[_builtins.int] prefix: The number of bits set in the subnet mask.
@@ -460,7 +460,7 @@ class ReservedIp(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] subnet_mask: The mask that separates host bits from network bits for this address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A set of tags to assign to this reserved IP address.
         :param pulumi.Input[_builtins.str] type: The type of the assigned entity (e.g. `linode`).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReservedIpVpcNat11Args', 'ReservedIpVpcNat11ArgsDict', 'outputs.ReservedIpVpcNat11']]]] vpc_nat11s: (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReservedIpVpcNat11Args', 'ReservedIpVpcNat11ArgsDict', 'outputs.ReservedIpVpcNat11']]]] vpc_nat11s: (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -525,7 +525,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="assignedEntities")
     def assigned_entities(self) -> pulumi.Output[Sequence['outputs.ReservedIpAssignedEntity']]:
         """
-        (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity.0.id`). Contains:
+        (Read-Only Object List) The entity this reserved IP address is currently assigned to, if any. Referenced with an index (e.g. `assigned_entity[0].id`). Contains:
         """
         return pulumi.get(self, "assigned_entities")
 
@@ -613,7 +613,7 @@ class ReservedIp(pulumi.CustomResource):
     @pulumi.getter(name="vpcNat11s")
     def vpc_nat11s(self) -> pulumi.Output[Sequence['outputs.ReservedIpVpcNat11']]:
         """
-        (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1.0.address`).
+        (Read-Only Object List) Contains information about the NAT 1:1 mapping of a public IP address to a VPC subnet. Referenced with an index (e.g. `vpc_nat_1_1[0].address`).
         """
         return pulumi.get(self, "vpc_nat11s")
 

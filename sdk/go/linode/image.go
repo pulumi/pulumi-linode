@@ -199,7 +199,7 @@ type Image struct {
 	Region pulumi.StringPtrOutput `pulumi:"region"`
 	// A list of regions that customer wants to replicate this image in. At least one valid region is required and only core regions allowed. Existing images in the regions not passed will be removed. See Replicate an Image [here](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) for more details.
 	ReplicaRegions pulumi.StringArrayOutput `pulumi:"replicaRegions"`
-	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
 	Replications ImageReplicationArrayOutput `pulumi:"replications"`
 	// The minimum size this Image needs to deploy. Size is in MB.
 	Size pulumi.IntOutput `pulumi:"size"`
@@ -291,7 +291,7 @@ type imageState struct {
 	Region *string `pulumi:"region"`
 	// A list of regions that customer wants to replicate this image in. At least one valid region is required and only core regions allowed. Existing images in the regions not passed will be removed. See Replicate an Image [here](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) for more details.
 	ReplicaRegions []string `pulumi:"replicaRegions"`
-	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
 	Replications []ImageReplication `pulumi:"replications"`
 	// The minimum size this Image needs to deploy. Size is in MB.
 	Size *int `pulumi:"size"`
@@ -351,7 +351,7 @@ type ImageState struct {
 	Region pulumi.StringPtrInput
 	// A list of regions that customer wants to replicate this image in. At least one valid region is required and only core regions allowed. Existing images in the regions not passed will be removed. See Replicate an Image [here](https://techdocs.akamai.com/linode-api/reference/post-replicate-image) for more details.
 	ReplicaRegions pulumi.StringArrayInput
-	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+	// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
 	Replications ImageReplicationArrayInput
 	// The minimum size this Image needs to deploy. Size is in MB.
 	Size pulumi.IntPtrInput
@@ -623,7 +623,7 @@ func (o ImageOutput) ReplicaRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringArrayOutput { return v.ReplicaRegions }).(pulumi.StringArrayOutput)
 }
 
-// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications.0.region`).
+// (Read-Only Object List) A list of image replications region and corresponding status. Referenced with an index (e.g. `replications[0].region`).
 func (o ImageOutput) Replications() ImageReplicationArrayOutput {
 	return o.ApplyT(func(v *Image) ImageReplicationArrayOutput { return v.Replications }).(ImageReplicationArrayOutput)
 }

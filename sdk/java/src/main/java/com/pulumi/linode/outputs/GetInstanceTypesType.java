@@ -21,7 +21,7 @@ public final class GetInstanceTypesType {
      */
     private Integer acceleratedDevices;
     /**
-     * @return (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons.0.backups`).
+     * @return (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons[0].backups`).
      * 
      */
     private List<GetInstanceTypesTypeAddon> addons;
@@ -56,12 +56,12 @@ public final class GetInstanceTypesType {
      */
     private Integer networkOut;
     /**
-     * @return (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price.0.hourly`).
+     * @return (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      * 
      */
     private List<GetInstanceTypesTypePrice> prices;
     /**
-     * @return (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * @return (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      * 
      */
     private List<GetInstanceTypesTypeRegionPrice> regionPrices;
@@ -85,7 +85,7 @@ public final class GetInstanceTypesType {
         return this.acceleratedDevices;
     }
     /**
-     * @return (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons.0.backups`).
+     * @return (Read-Only Object List) Add-on information for this Linode Type. Referenced with an index (e.g. `addons[0].backups`).
      * 
      */
     public List<GetInstanceTypesTypeAddon> addons() {
@@ -134,14 +134,14 @@ public final class GetInstanceTypesType {
         return this.networkOut;
     }
     /**
-     * @return (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price.0.hourly`).
+     * @return (Read-Only Object List) The base cost for this Linode Type. Referenced with an index (e.g. `price[0].hourly`).
      * 
      */
     public List<GetInstanceTypesTypePrice> prices() {
         return this.prices;
     }
     /**
-     * @return (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices.0.id`).
+     * @return (Read-Only Object List) Region-specific pricing for this Linode Type. Referenced with an index (e.g. `region_prices[0].id`).
      * 
      */
     public List<GetInstanceTypesTypeRegionPrice> regionPrices() {

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInterfaceRdmaVpc {
     /**
-     * @return The IPv4 configuration for the RDMA VPC interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     private GetInterfaceRdmaVpcIpv4 ipv4;
@@ -29,7 +29,7 @@ public final class GetInterfaceRdmaVpc {
 
     private GetInterfaceRdmaVpc() {}
     /**
-     * @return The IPv4 configuration for the RDMA VPC interface.
+     * @return (Nested Attribute) IPv4 configuration for the RDMA VPC interface.
      * 
      */
     public GetInterfaceRdmaVpcIpv4 ipv4() {

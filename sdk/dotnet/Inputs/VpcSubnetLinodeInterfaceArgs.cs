@@ -25,7 +25,7 @@ namespace Pulumi.Linode.Inputs
         public Input<int> ConfigId { get; set; } = null!;
 
         /// <summary>
-        /// ID of a NodeBalancer assigned to the VPC Subnet.
+        /// The ID of the assigned NAT Gateway.
         /// </summary>
         [Input("id", required: true)]
         public Input<int> Id { get; set; } = null!;

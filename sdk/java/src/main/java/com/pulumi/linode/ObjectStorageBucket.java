@@ -302,7 +302,7 @@ public class ObjectStorageBucket extends com.pulumi.resources.CustomResource {
      * 
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      * 
-     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      * 
      */
     @Export(name="versioning", refs={Boolean.class}, tree="[0]")
@@ -313,7 +313,7 @@ public class ObjectStorageBucket extends com.pulumi.resources.CustomResource {
      * 
      * * `lifecycleRule` - (Optional, Block List) Lifecycle rules to be applied to the bucket. (Requires `accessKey` and `secretKey`)
      * 
-     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert.0.certificate`).
+     * * `cert` - (Optional, Block) The bucket&#39;s TLS/SSL certificate. Referenced with an index (e.g. `cert[0].certificate`).
      * 
      */
     public Output<Boolean> versioning() {

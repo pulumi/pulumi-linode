@@ -20,12 +20,12 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts.0.cpu`).
+     * @return (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts[0].cpu`).
      * 
      */
     private List<GetInstancesInstanceAlert> alerts;
     /**
-     * @return (Read-Only Object List) Information about the Linode&#39;s backup status. Referenced with an index (e.g. `backups.0.enabled`).
+     * @return (Read-Only Object List) Information about the Linode&#39;s backup status. Referenced with an index (e.g. `backups[0].enabled`).
      * 
      */
     private List<GetInstancesInstanceBackup> backups;
@@ -40,7 +40,7 @@ public final class GetInstancesInstance {
      */
     private List<String> capabilities;
     /**
-     * @return (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config.0.label`).
+     * @return (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config[0].label`).
      * 
      */
     private List<GetInstancesInstanceConfig> configs;
@@ -50,7 +50,7 @@ public final class GetInstancesInstance {
      */
     private String diskEncryption;
     /**
-     * @return (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk.0.label`).
+     * @return (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk[0].label`).
      * 
      */
     private List<GetInstancesInstanceDisk> disks;
@@ -115,7 +115,7 @@ public final class GetInstancesInstance {
      */
     private String maintenancePolicy;
     /**
-     * @return (Read-Only Object List) Information about the Linode&#39;s Placement Groups. Referenced with an index (e.g. `placement_group.0.id`).
+     * @return (Read-Only Object List) Information about the Linode&#39;s Placement Groups. Referenced with an index (e.g. `placement_group[0].id`).
      * 
      */
     private List<GetInstancesInstancePlacementGroup> placementGroups;
@@ -130,7 +130,7 @@ public final class GetInstancesInstance {
      */
     private String region;
     /**
-     * @return (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+     * @return (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
      * 
      */
     private List<GetInstancesInstanceSpec> specs;
@@ -162,14 +162,14 @@ public final class GetInstancesInstance {
 
     private GetInstancesInstance() {}
     /**
-     * @return (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts.0.cpu`).
+     * @return (Read-Only Object List) The alert thresholds for this Linode. Referenced with an index (e.g. `alerts[0].cpu`).
      * 
      */
     public List<GetInstancesInstanceAlert> alerts() {
         return this.alerts;
     }
     /**
-     * @return (Read-Only Object List) Information about the Linode&#39;s backup status. Referenced with an index (e.g. `backups.0.enabled`).
+     * @return (Read-Only Object List) Information about the Linode&#39;s backup status. Referenced with an index (e.g. `backups[0].enabled`).
      * 
      */
     public List<GetInstancesInstanceBackup> backups() {
@@ -190,7 +190,7 @@ public final class GetInstancesInstance {
         return this.capabilities;
     }
     /**
-     * @return (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config.0.label`).
+     * @return (Read-Only Object List) A list of configs associated with the Linode. Referenced with an index (e.g. `config[0].label`).
      * 
      */
     public List<GetInstancesInstanceConfig> configs() {
@@ -204,7 +204,7 @@ public final class GetInstancesInstance {
         return this.diskEncryption;
     }
     /**
-     * @return (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk.0.label`).
+     * @return (Read-Only Object List) A list of disks associated with the Linode. Referenced with an index (e.g. `disk[0].label`).
      * 
      */
     public List<GetInstancesInstanceDisk> disks() {
@@ -295,7 +295,7 @@ public final class GetInstancesInstance {
         return this.maintenancePolicy;
     }
     /**
-     * @return (Read-Only Object List) Information about the Linode&#39;s Placement Groups. Referenced with an index (e.g. `placement_group.0.id`).
+     * @return (Read-Only Object List) Information about the Linode&#39;s Placement Groups. Referenced with an index (e.g. `placement_group[0].id`).
      * 
      */
     public List<GetInstancesInstancePlacementGroup> placementGroups() {
@@ -316,7 +316,7 @@ public final class GetInstancesInstance {
         return this.region;
     }
     /**
-     * @return (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs.0.disk`).
+     * @return (Read-Only Object List) Information about the resources available to this Linode. Referenced with an index (e.g. `specs[0].disk`).
      * 
      */
     public List<GetInstancesInstanceSpec> specs() {

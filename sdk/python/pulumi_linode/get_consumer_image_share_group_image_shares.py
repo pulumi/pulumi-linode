@@ -65,7 +65,7 @@ class GetConsumerImageShareGroupImageSharesResult:
     @pulumi.getter(name="imageShares")
     def image_shares(self) -> Optional[Sequence['outputs.GetConsumerImageShareGroupImageSharesImageShareResult']]:
         """
-        (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+        (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
         """
         return pulumi.get(self, "image_shares")
 
@@ -135,7 +135,7 @@ def get_consumer_image_share_group_image_shares(filters: Optional[Sequence[Union
     * `label`
 
 
-    :param Sequence[Union['GetConsumerImageShareGroupImageSharesImageShareArgs', 'GetConsumerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetConsumerImageShareGroupImageSharesImageShareResult']] image_shares: (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+    :param Sequence[Union['GetConsumerImageShareGroupImageSharesImageShareArgs', 'GetConsumerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetConsumerImageShareGroupImageSharesImageShareResult']] image_shares: (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
     :param _builtins.str token_uuid: The UUID of the Token that has been accepted into the Image Share Group to list shared Images from.
            
            * `filter` - (Optional, Block Set) A set of filters used to select Image Share Groups that meet certain requirements.
@@ -192,7 +192,7 @@ def get_consumer_image_share_group_image_shares_output(filters: pulumi.Input[Opt
     * `label`
 
 
-    :param Sequence[Union['GetConsumerImageShareGroupImageSharesImageShareArgs', 'GetConsumerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetConsumerImageShareGroupImageSharesImageShareResult']] image_shares: (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares.0.id`).
+    :param Sequence[Union['GetConsumerImageShareGroupImageSharesImageShareArgs', 'GetConsumerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetConsumerImageShareGroupImageSharesImageShareResult']] image_shares: (Block List) The returned list of image shares. Referenced by index (e.g. `image_shares[0].id`).
     :param _builtins.str token_uuid: The UUID of the Token that has been accepted into the Image Share Group to list shared Images from.
            
            * `filter` - (Optional, Block Set) A set of filters used to select Image Share Groups that meet certain requirements.

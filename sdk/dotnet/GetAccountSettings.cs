@@ -117,6 +117,10 @@ namespace Pulumi.Linode
         /// A string describing the status of this account’s Object Storage service enrollment.
         /// </summary>
         public readonly string ObjectStorage;
+        /// <summary>
+        /// Whether two-factor authentication is required by default for account users.
+        /// </summary>
+        public readonly bool TfaEnforced;
 
         [OutputConstructor]
         private GetAccountSettingsResult(
@@ -134,7 +138,9 @@ namespace Pulumi.Linode
 
             bool networkHelper,
 
-            string objectStorage)
+            string objectStorage,
+
+            bool tfaEnforced)
         {
             BackupsEnabled = backupsEnabled;
             Id = id;
@@ -144,6 +150,7 @@ namespace Pulumi.Linode
             Managed = managed;
             NetworkHelper = networkHelper;
             ObjectStorage = objectStorage;
+            TfaEnforced = tfaEnforced;
         }
     }
 }
