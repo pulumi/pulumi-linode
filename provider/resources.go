@@ -159,6 +159,11 @@ func Provider() tfbridge.ProviderInfo {
 					"id": {Type: "string"},
 				},
 			},
+			"linode_natgateway": {
+				Fields: map[string]*tfbridge.SchemaInfo{
+					"id": {Type: "string"},
+				},
+			},
 			"linode_domain": {
 				Fields: map[string]*tfbridge.SchemaInfo{
 					"domain": {CSharpName: "DomainName"},
