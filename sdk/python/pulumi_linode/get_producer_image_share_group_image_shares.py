@@ -158,10 +158,10 @@ def get_producer_image_share_group_image_shares(filters: Optional[Sequence[Union
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'),
         sharegroup_id=pulumi.get(__ret__, 'sharegroup_id'))
-def get_producer_image_share_group_image_shares_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProducerImageShareGroupImageSharesFilterArgs', 'GetProducerImageShareGroupImageSharesFilterArgsDict', 'outputs.GetProducerImageShareGroupImageSharesFilterResult']]]]] = None,
-                                                       image_shares: pulumi.Input[Optional[Optional[Sequence[Union['GetProducerImageShareGroupImageSharesImageShareArgs', 'GetProducerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetProducerImageShareGroupImageSharesImageShareResult']]]]] = None,
-                                                       order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_producer_image_share_group_image_shares_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProducerImageShareGroupImageSharesFilterArgs', 'GetProducerImageShareGroupImageSharesFilterArgsDict', 'outputs.GetProducerImageShareGroupImageSharesFilterResult']]]]] = None,
+                                                       image_shares: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProducerImageShareGroupImageSharesImageShareArgs', 'GetProducerImageShareGroupImageSharesImageShareArgsDict', 'outputs.GetProducerImageShareGroupImageSharesImageShareResult']]]]] = None,
+                                                       order: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                                        sharegroup_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProducerImageShareGroupImageSharesResult]:
     """

@@ -129,9 +129,10 @@ def get_images(filters: Optional[Sequence[Union['GetImagesFilterArgs', 'GetImage
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_images = linode.get_images()
-    pulumi.export("imageIds", [__item.id for __item in all_images.images])
+    pulumi.export("imageIds", [__item.id for __item in typing.cast(typing.Iterable, all_images.images)])
     ```
 
     ## Filterable Fields
@@ -178,10 +179,10 @@ def get_images(filters: Optional[Sequence[Union['GetImagesFilterArgs', 'GetImage
         latest=pulumi.get(__ret__, 'latest'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_images_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetImagesFilterArgs', 'GetImagesFilterArgsDict', 'outputs.GetImagesFilterResult']]]]] = None,
-                      latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_images_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetImagesFilterArgs', 'GetImagesFilterArgsDict', 'outputs.GetImagesFilterResult']]]]] = None,
+                      latest: pulumi.Input[Optional[_builtins.bool]] = None,
+                      order: pulumi.Input[Optional[_builtins.str]] = None,
+                      order_by: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImagesResult]:
     """
     Provides information about Linode images that match a set of filters.
@@ -208,9 +209,10 @@ def get_images_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['Ge
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_images = linode.get_images()
-    pulumi.export("imageIds", [__item.id for __item in all_images.images])
+    pulumi.export("imageIds", [__item.id for __item in typing.cast(typing.Iterable, all_images.images)])
     ```
 
     ## Filterable Fields

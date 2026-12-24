@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getReservedIpTypes({});
- * export const typeIds = all.then(all => all.types.map(__item => __item.id));
+ * export const typeIds = all.then(all => all.types!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -88,7 +88,7 @@ export interface GetReservedIpTypesResult {
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getReservedIpTypes({});
- * export const typeIds = all.then(all => all.types.map(__item => __item.id));
+ * export const typeIds = all.then(all => all.types!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";

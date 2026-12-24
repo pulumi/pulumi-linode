@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getDatabaseEngines({});
- * export const engineIds = all.then(all => all.engines.map(__item => __item.id));
+ * export const engineIds = all.then(all => all.engines!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  *         values: ["mysql"],
  *     }],
  * });
- * export const engineIds = mysql.then(mysql => mysql.engines.map(__item => __item.id));
+ * export const engineIds = mysql.then(mysql => mysql.engines!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -110,7 +110,7 @@ export interface GetDatabaseEnginesResult {
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getDatabaseEngines({});
- * export const engineIds = all.then(all => all.engines.map(__item => __item.id));
+ * export const engineIds = all.then(all => all.engines!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -122,7 +122,7 @@ export interface GetDatabaseEnginesResult {
  *         values: ["mysql"],
  *     }],
  * });
- * export const engineIds = mysql.then(mysql => mysql.engines.map(__item => __item.id));
+ * export const engineIds = mysql.then(mysql => mysql.engines!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";

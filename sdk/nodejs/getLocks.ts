@@ -31,7 +31,7 @@ import * as utilities from "./utilities";
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getLocks({});
- * export const allLockIds = all.then(all => all.locks.map(__item => __item.id));
+ * export const allLockIds = all.then(all => all.locks!.map(__item => __item.id));
  * ```
  *
  * ## Filterable Fields
@@ -106,7 +106,7 @@ export interface GetLocksResult {
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getLocks({});
- * export const allLockIds = all.then(all => all.locks.map(__item => __item.id));
+ * export const allLockIds = all.then(all => all.locks!.map(__item => __item.id));
  * ```
  *
  * ## Filterable Fields

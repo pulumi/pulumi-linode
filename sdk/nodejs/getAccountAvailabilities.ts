@@ -26,7 +26,7 @@ import * as utilities from "./utilities";
  *         }],
  *     });
  *     return {
- *         "regions-without-linodes": filtered_availabilities.availabilities.map(__item => __item.region),
+ *         "regions-without-linodes": filtered_availabilities.availabilities!.map(__item => __item.region),
  *     };
  * }
  * ```
@@ -85,7 +85,7 @@ export interface GetAccountAvailabilitiesResult {
  *         }],
  *     });
  *     return {
- *         "regions-without-linodes": filtered_availabilities.availabilities.map(__item => __item.region),
+ *         "regions-without-linodes": filtered_availabilities.availabilities!.map(__item => __item.region),
  *     };
  * }
  * ```

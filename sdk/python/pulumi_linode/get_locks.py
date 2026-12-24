@@ -115,9 +115,10 @@ def get_locks(filters: Optional[Sequence[Union['GetLocksFilterArgs', 'GetLocksFi
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_locks()
-    pulumi.export("allLockIds", [__item.id for __item in all.locks])
+    pulumi.export("allLockIds", [__item.id for __item in typing.cast(typing.Iterable, all.locks)])
     ```
 
     ## Filterable Fields
@@ -143,9 +144,9 @@ def get_locks(filters: Optional[Sequence[Union['GetLocksFilterArgs', 'GetLocksFi
         locks=pulumi.get(__ret__, 'locks'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_locks_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLocksFilterArgs', 'GetLocksFilterArgsDict', 'outputs.GetLocksFilterResult']]]]] = None,
-                     order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_locks_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLocksFilterArgs', 'GetLocksFilterArgsDict', 'outputs.GetLocksFilterResult']]]]] = None,
+                     order: pulumi.Input[Optional[_builtins.str]] = None,
+                     order_by: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLocksResult]:
     """
     > **Important** Only unrestricted users can view locks. Restricted users cannot access lock information even if they have permissions for the resources.
@@ -168,9 +169,10 @@ def get_locks_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['Get
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_locks()
-    pulumi.export("allLockIds", [__item.id for __item in all.locks])
+    pulumi.export("allLockIds", [__item.id for __item in typing.cast(typing.Iterable, all.locks)])
     ```
 
     ## Filterable Fields

@@ -135,9 +135,9 @@ def get_monitor_logs_destinations(filters: Optional[Sequence[Union['GetMonitorLo
         id=pulumi.get(__ret__, 'id'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_monitor_logs_destinations_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitorLogsDestinationsFilterArgs', 'GetMonitorLogsDestinationsFilterArgsDict', 'outputs.GetMonitorLogsDestinationsFilterResult']]]]] = None,
-                                         order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_monitor_logs_destinations_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitorLogsDestinationsFilterArgs', 'GetMonitorLogsDestinationsFilterArgsDict', 'outputs.GetMonitorLogsDestinationsFilterResult']]]]] = None,
+                                         order: pulumi.Input[Optional[_builtins.str]] = None,
+                                         order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitorLogsDestinationsResult]:
     """
     Provides a list of Linode Monitor Logs Destinations.

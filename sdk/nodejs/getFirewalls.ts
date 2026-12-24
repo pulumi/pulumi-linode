@@ -35,7 +35,7 @@ import * as utilities from "./utilities";
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getFirewalls({});
- * export const firewallIds = all.then(all => all.firewalls.map(__item => __item.id));
+ * export const firewallIds = all.then(all => all.firewalls!.map(__item => __item.id));
  * ```
  *
  * ## Firewall Rule
@@ -144,7 +144,7 @@ export interface GetFirewallsResult {
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getFirewalls({});
- * export const firewallIds = all.then(all => all.firewalls.map(__item => __item.id));
+ * export const firewallIds = all.then(all => all.firewalls!.map(__item => __item.id));
  * ```
  *
  * ## Firewall Rule

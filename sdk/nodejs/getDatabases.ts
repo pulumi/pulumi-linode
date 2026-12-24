@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getDatabases({});
- * export const databaseIds = all.then(all => all.databases.map(__item => __item.id));
+ * export const databaseIds = all.then(all => all.databases!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -29,7 +29,7 @@ import * as utilities from "./utilities";
  *         values: ["mysql"],
  *     }],
  * });
- * export const databaseIds = mysql.then(mysql => mysql.databases.map(__item => __item.id));
+ * export const databaseIds = mysql.then(mysql => mysql.databases!.map(__item => __item.id));
  * ```
  *
  * ## privateNetwork
@@ -94,7 +94,7 @@ export interface GetDatabasesResult {
  * import * as linode from "@pulumi/linode";
  *
  * const all = linode.getDatabases({});
- * export const databaseIds = all.then(all => all.databases.map(__item => __item.id));
+ * export const databaseIds = all.then(all => all.databases!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -106,7 +106,7 @@ export interface GetDatabasesResult {
  *         values: ["mysql"],
  *     }],
  * });
- * export const databaseIds = mysql.then(mysql => mysql.databases.map(__item => __item.id));
+ * export const databaseIds = mysql.then(mysql => mysql.databases!.map(__item => __item.id));
  * ```
  *
  * ## privateNetwork

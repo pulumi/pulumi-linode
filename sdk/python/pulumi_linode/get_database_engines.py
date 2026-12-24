@@ -113,19 +113,21 @@ def get_database_engines(filters: Optional[Sequence[Union['GetDatabaseEnginesFil
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_database_engines()
-    pulumi.export("engineIds", [__item.id for __item in all.engines])
+    pulumi.export("engineIds", [__item.id for __item in typing.cast(typing.Iterable, all.engines)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     mysql = linode.get_database_engines(filters=[{
         "name": "engine",
         "values": ["mysql"],
     }])
-    pulumi.export("engineIds", [__item.id for __item in mysql.engines])
+    pulumi.export("engineIds", [__item.id for __item in typing.cast(typing.Iterable, mysql.engines)])
     ```
     ```python
     import pulumi
@@ -165,10 +167,10 @@ def get_database_engines(filters: Optional[Sequence[Union['GetDatabaseEnginesFil
         latest=pulumi.get(__ret__, 'latest'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_database_engines_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseEnginesFilterArgs', 'GetDatabaseEnginesFilterArgsDict', 'outputs.GetDatabaseEnginesFilterResult']]]]] = None,
-                                latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_database_engines_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseEnginesFilterArgs', 'GetDatabaseEnginesFilterArgsDict', 'outputs.GetDatabaseEnginesFilterResult']]]]] = None,
+                                latest: pulumi.Input[Optional[_builtins.bool]] = None,
+                                order: pulumi.Input[Optional[_builtins.str]] = None,
+                                order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseEnginesResult]:
     """
     Provides information about Linode Managed Database engines that match a set of filters.
@@ -179,19 +181,21 @@ def get_database_engines_output(filters: pulumi.Input[Optional[Optional[Sequence
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_database_engines()
-    pulumi.export("engineIds", [__item.id for __item in all.engines])
+    pulumi.export("engineIds", [__item.id for __item in typing.cast(typing.Iterable, all.engines)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     mysql = linode.get_database_engines(filters=[{
         "name": "engine",
         "values": ["mysql"],
     }])
-    pulumi.export("engineIds", [__item.id for __item in mysql.engines])
+    pulumi.export("engineIds", [__item.id for __item in typing.cast(typing.Iterable, mysql.engines)])
     ```
     ```python
     import pulumi

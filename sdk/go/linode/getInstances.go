@@ -70,7 +70,7 @@ import (
 // if err != nil {
 // return err
 // }
-// ctx.Export("instanceIds", pulumi.IntArray(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:3,11-40)))
+// ctx.Export("instanceIds", pulumi.Array(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:3,11-40)))
 // return nil
 // })
 // }

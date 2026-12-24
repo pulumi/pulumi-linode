@@ -224,7 +224,7 @@ def get_instance_type(id: Optional[_builtins.str] = None,
         transfer=pulumi.get(__ret__, 'transfer'),
         vcpus=pulumi.get(__ret__, 'vcpus'))
 def get_instance_type_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                             label: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             label: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceTypeResult]:
     """
     Provides information about a Linode instance type

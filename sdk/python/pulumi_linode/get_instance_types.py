@@ -103,19 +103,21 @@ def get_instance_types(filters: Optional[Sequence[Union['GetInstanceTypesFilterA
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     specific_types = linode.get_instance_types(filters=[{
         "name": "vcpus",
         "values": ["2"],
     }])
-    pulumi.export("typeIds", [__item.id for __item in specific_types.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, specific_types.types)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_types = linode.get_instance_types()
-    pulumi.export("typeIds", [__item.id for __item in all_types.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, all_types.types)])
     ```
 
     ## Filterable Fields
@@ -153,9 +155,9 @@ def get_instance_types(filters: Optional[Sequence[Union['GetInstanceTypesFilterA
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'),
         types=pulumi.get(__ret__, 'types'))
-def get_instance_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstanceTypesFilterArgs', 'GetInstanceTypesFilterArgsDict', 'outputs.GetInstanceTypesFilterResult']]]]] = None,
-                              order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instance_types_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstanceTypesFilterArgs', 'GetInstanceTypesFilterArgsDict', 'outputs.GetInstanceTypesFilterResult']]]]] = None,
+                              order: pulumi.Input[Optional[_builtins.str]] = None,
+                              order_by: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceTypesResult]:
     """
     Provides information about Linode Instance types that match a set of filters.
@@ -166,19 +168,21 @@ def get_instance_types_output(filters: pulumi.Input[Optional[Optional[Sequence[U
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     specific_types = linode.get_instance_types(filters=[{
         "name": "vcpus",
         "values": ["2"],
     }])
-    pulumi.export("typeIds", [__item.id for __item in specific_types.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, specific_types.types)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_types = linode.get_instance_types()
-    pulumi.export("typeIds", [__item.id for __item in all_types.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, all_types.types)])
     ```
 
     ## Filterable Fields

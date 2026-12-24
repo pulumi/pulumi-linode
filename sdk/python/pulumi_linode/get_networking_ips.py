@@ -154,9 +154,9 @@ def get_networking_ips(filters: Optional[Sequence[Union['GetNetworkingIpsFilterA
         ip_addresses=pulumi.get(__ret__, 'ip_addresses'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_networking_ips_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkingIpsFilterArgs', 'GetNetworkingIpsFilterArgsDict', 'outputs.GetNetworkingIpsFilterResult']]]]] = None,
-                              order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_networking_ips_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkingIpsFilterArgs', 'GetNetworkingIpsFilterArgsDict', 'outputs.GetNetworkingIpsFilterResult']]]]] = None,
+                              order: pulumi.Input[Optional[_builtins.str]] = None,
+                              order_by: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkingIpsResult]:
     """
     Provides information about all IP addresses associated with the current Linode account, including both assigned and unassigned reserved IP addresses.

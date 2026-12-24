@@ -103,9 +103,10 @@ def get_reserved_ip_types(filters: Optional[Sequence[Union['GetReservedIpTypesFi
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_reserved_ip_types()
-    pulumi.export("typeIds", [__item.id for __item in all.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, all.types)])
     ```
     ```python
     import pulumi
@@ -139,9 +140,9 @@ def get_reserved_ip_types(filters: Optional[Sequence[Union['GetReservedIpTypesFi
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'),
         types=pulumi.get(__ret__, 'types'))
-def get_reserved_ip_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetReservedIpTypesFilterArgs', 'GetReservedIpTypesFilterArgsDict', 'outputs.GetReservedIpTypesFilterResult']]]]] = None,
-                                 order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_reserved_ip_types_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReservedIpTypesFilterArgs', 'GetReservedIpTypesFilterArgsDict', 'outputs.GetReservedIpTypesFilterResult']]]]] = None,
+                                 order: pulumi.Input[Optional[_builtins.str]] = None,
+                                 order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedIpTypesResult]:
     """
     Provides information about Linode Reserved IP types that match a set of filters.
@@ -152,9 +153,10 @@ def get_reserved_ip_types_output(filters: pulumi.Input[Optional[Optional[Sequenc
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_reserved_ip_types()
-    pulumi.export("typeIds", [__item.id for __item in all.types])
+    pulumi.export("typeIds", [__item.id for __item in typing.cast(typing.Iterable, all.types)])
     ```
     ```python
     import pulumi

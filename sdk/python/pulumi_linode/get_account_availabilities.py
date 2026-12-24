@@ -82,12 +82,13 @@ def get_account_availabilities(filters: Optional[Sequence[Union['GetAccountAvail
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     filtered_availabilities = linode.get_account_availabilities(filters=[{
         "name": "unavailable",
         "values": ["Linodes"],
     }])
-    pulumi.export("regions-without-linodes", [__item.region for __item in filtered_availabilities.availabilities])
+    pulumi.export("regions-without-linodes", [__item.region for __item in typing.cast(typing.Iterable, filtered_availabilities.availabilities)])
     ```
 
     ## Filterable Fields
@@ -107,7 +108,7 @@ def get_account_availabilities(filters: Optional[Sequence[Union['GetAccountAvail
         availabilities=pulumi.get(__ret__, 'availabilities'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_account_availabilities_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAccountAvailabilitiesFilterArgs', 'GetAccountAvailabilitiesFilterArgsDict', 'outputs.GetAccountAvailabilitiesFilterResult']]]]] = None,
+def get_account_availabilities_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAccountAvailabilitiesFilterArgs', 'GetAccountAvailabilitiesFilterArgsDict', 'outputs.GetAccountAvailabilitiesFilterResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountAvailabilitiesResult]:
     """
     Provides information about services availabilities for the current Linode account.
@@ -120,12 +121,13 @@ def get_account_availabilities_output(filters: pulumi.Input[Optional[Optional[Se
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     filtered_availabilities = linode.get_account_availabilities(filters=[{
         "name": "unavailable",
         "values": ["Linodes"],
     }])
-    pulumi.export("regions-without-linodes", [__item.region for __item in filtered_availabilities.availabilities])
+    pulumi.export("regions-without-linodes", [__item.region for __item in typing.cast(typing.Iterable, filtered_availabilities.availabilities)])
     ```
 
     ## Filterable Fields

@@ -158,7 +158,7 @@ def get_linode_object_storage_bucket(label: Optional[_builtins.str] = None,
         s3_endpoint=pulumi.get(__ret__, 's3_endpoint'),
         size=pulumi.get(__ret__, 'size'))
 def get_linode_object_storage_bucket_output(label: pulumi.Input[Optional[_builtins.str]] = None,
-                                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            region: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLinodeObjectStorageBucketResult]:
     """
     Provides information about a Linode Object Storage Bucket

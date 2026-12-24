@@ -311,17 +311,17 @@ def get_user(database_grants: Optional[Sequence[Union['GetUserDatabaseGrantArgs'
         verified_phone_number=pulumi.get(__ret__, 'verified_phone_number'),
         volume_grants=pulumi.get(__ret__, 'volume_grants'),
         vpc_grants=pulumi.get(__ret__, 'vpc_grants'))
-def get_user_output(database_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserDatabaseGrantArgs', 'GetUserDatabaseGrantArgsDict', 'outputs.GetUserDatabaseGrantResult']]]]] = None,
-                    domain_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserDomainGrantArgs', 'GetUserDomainGrantArgsDict', 'outputs.GetUserDomainGrantResult']]]]] = None,
-                    firewall_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserFirewallGrantArgs', 'GetUserFirewallGrantArgsDict', 'outputs.GetUserFirewallGrantResult']]]]] = None,
-                    image_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserImageGrantArgs', 'GetUserImageGrantArgsDict', 'outputs.GetUserImageGrantResult']]]]] = None,
-                    linode_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserLinodeGrantArgs', 'GetUserLinodeGrantArgsDict', 'outputs.GetUserLinodeGrantResult']]]]] = None,
-                    longview_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserLongviewGrantArgs', 'GetUserLongviewGrantArgsDict', 'outputs.GetUserLongviewGrantResult']]]]] = None,
-                    nodebalancer_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserNodebalancerGrantArgs', 'GetUserNodebalancerGrantArgsDict', 'outputs.GetUserNodebalancerGrantResult']]]]] = None,
-                    stackscript_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserStackscriptGrantArgs', 'GetUserStackscriptGrantArgsDict', 'outputs.GetUserStackscriptGrantResult']]]]] = None,
+def get_user_output(database_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserDatabaseGrantArgs', 'GetUserDatabaseGrantArgsDict', 'outputs.GetUserDatabaseGrantResult']]]]] = None,
+                    domain_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserDomainGrantArgs', 'GetUserDomainGrantArgsDict', 'outputs.GetUserDomainGrantResult']]]]] = None,
+                    firewall_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserFirewallGrantArgs', 'GetUserFirewallGrantArgsDict', 'outputs.GetUserFirewallGrantResult']]]]] = None,
+                    image_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserImageGrantArgs', 'GetUserImageGrantArgsDict', 'outputs.GetUserImageGrantResult']]]]] = None,
+                    linode_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserLinodeGrantArgs', 'GetUserLinodeGrantArgsDict', 'outputs.GetUserLinodeGrantResult']]]]] = None,
+                    longview_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserLongviewGrantArgs', 'GetUserLongviewGrantArgsDict', 'outputs.GetUserLongviewGrantResult']]]]] = None,
+                    nodebalancer_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserNodebalancerGrantArgs', 'GetUserNodebalancerGrantArgsDict', 'outputs.GetUserNodebalancerGrantResult']]]]] = None,
+                    stackscript_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserStackscriptGrantArgs', 'GetUserStackscriptGrantArgsDict', 'outputs.GetUserStackscriptGrantResult']]]]] = None,
                     username: pulumi.Input[Optional[_builtins.str]] = None,
-                    volume_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserVolumeGrantArgs', 'GetUserVolumeGrantArgsDict', 'outputs.GetUserVolumeGrantResult']]]]] = None,
-                    vpc_grants: pulumi.Input[Optional[Optional[Sequence[Union['GetUserVpcGrantArgs', 'GetUserVpcGrantArgsDict', 'outputs.GetUserVpcGrantResult']]]]] = None,
+                    volume_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserVolumeGrantArgs', 'GetUserVolumeGrantArgsDict', 'outputs.GetUserVolumeGrantResult']]]]] = None,
+                    vpc_grants: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserVpcGrantArgs', 'GetUserVpcGrantArgsDict', 'outputs.GetUserVpcGrantResult']]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
     Provides information about a Linode user
