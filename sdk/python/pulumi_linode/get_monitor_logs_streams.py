@@ -141,9 +141,9 @@ def get_monitor_logs_streams(filters: Optional[Sequence[Union['GetMonitorLogsStr
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'),
         streams=pulumi.get(__ret__, 'streams'))
-def get_monitor_logs_streams_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitorLogsStreamsFilterArgs', 'GetMonitorLogsStreamsFilterArgsDict', 'outputs.GetMonitorLogsStreamsFilterResult']]]]] = None,
-                                    order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_monitor_logs_streams_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitorLogsStreamsFilterArgs', 'GetMonitorLogsStreamsFilterArgsDict', 'outputs.GetMonitorLogsStreamsFilterResult']]]]] = None,
+                                    order: pulumi.Input[Optional[_builtins.str]] = None,
+                                    order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitorLogsStreamsResult]:
     """
     Provides a list of Linode Monitor Logs Streams.

@@ -22,14 +22,14 @@ import * as utilities from "./utilities";
  *         values: ["LKE Standard Availability"],
  *     }],
  * });
- * export const typeId = specific_label.then(specific_label => specific_label.types.map(__item => __item.id));
+ * export const typeId = specific_label.then(specific_label => specific_label.types!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as linode from "@pulumi/linode";
  *
  * const all_types = linode.getLkeTypes({});
- * export const typeId = all_types.then(all_types => all_types.types.map(__item => __item.id));
+ * export const typeId = all_types.then(all_types => all_types.types!.map(__item => __item.id));
  * ```
  *
  * ## Filterable Fields
@@ -95,14 +95,14 @@ export interface GetLkeTypesResult {
  *         values: ["LKE Standard Availability"],
  *     }],
  * });
- * export const typeId = specific_label.then(specific_label => specific_label.types.map(__item => __item.id));
+ * export const typeId = specific_label.then(specific_label => specific_label.types!.map(__item => __item.id));
  * ```
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as linode from "@pulumi/linode";
  *
  * const all_types = linode.getLkeTypes({});
- * export const typeId = all_types.then(all_types => all_types.types.map(__item => __item.id));
+ * export const typeId = all_types.then(all_types => all_types.types!.map(__item => __item.id));
  * ```
  *
  * ## Filterable Fields

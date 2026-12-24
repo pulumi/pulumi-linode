@@ -103,19 +103,21 @@ def get_databases(filters: Optional[Sequence[Union['GetDatabasesFilterArgs', 'Ge
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_databases()
-    pulumi.export("databaseIds", [__item.id for __item in all.databases])
+    pulumi.export("databaseIds", [__item.id for __item in typing.cast(typing.Iterable, all.databases)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     mysql = linode.get_databases(filters=[{
         "name": "engine",
         "values": ["mysql"],
     }])
-    pulumi.export("databaseIds", [__item.id for __item in mysql.databases])
+    pulumi.export("databaseIds", [__item.id for __item in typing.cast(typing.Iterable, mysql.databases)])
     ```
 
     ## private_network
@@ -145,9 +147,9 @@ def get_databases(filters: Optional[Sequence[Union['GetDatabasesFilterArgs', 'Ge
         id=pulumi.get(__ret__, 'id'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_databases_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabasesFilterArgs', 'GetDatabasesFilterArgsDict', 'outputs.GetDatabasesFilterResult']]]]] = None,
-                         order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_databases_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabasesFilterArgs', 'GetDatabasesFilterArgsDict', 'outputs.GetDatabasesFilterResult']]]]] = None,
+                         order: pulumi.Input[Optional[_builtins.str]] = None,
+                         order_by: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesResult]:
     """
     Provides information about Linode Managed Databases that match a set of filters.
@@ -158,19 +160,21 @@ def get_databases_output(filters: pulumi.Input[Optional[Optional[Sequence[Union[
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_databases()
-    pulumi.export("databaseIds", [__item.id for __item in all.databases])
+    pulumi.export("databaseIds", [__item.id for __item in typing.cast(typing.Iterable, all.databases)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     mysql = linode.get_databases(filters=[{
         "name": "engine",
         "values": ["mysql"],
     }])
-    pulumi.export("databaseIds", [__item.id for __item in mysql.databases])
+    pulumi.export("databaseIds", [__item.id for __item in typing.cast(typing.Iterable, mysql.databases)])
     ```
 
     ## private_network

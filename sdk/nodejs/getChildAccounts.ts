@@ -37,8 +37,8 @@ import * as utilities from "./utilities";
  *         },
  *     ],
  * });
- * export const allAccounts = all.then(all => all.childAccounts.map(__item => __item.euuid));
- * export const filteredAccounts = filtered.then(filtered => filtered.childAccounts.map(__item => __item.euuid));
+ * export const allAccounts = all.then(all => all.childAccounts!.map(__item => __item.euuid));
+ * export const filteredAccounts = filtered.then(filtered => filtered.childAccounts!.map(__item => __item.euuid));
  * ```
  *
  * ## Filterable Fields
@@ -128,8 +128,8 @@ export interface GetChildAccountsResult {
  *         },
  *     ],
  * });
- * export const allAccounts = all.then(all => all.childAccounts.map(__item => __item.euuid));
- * export const filteredAccounts = filtered.then(filtered => filtered.childAccounts.map(__item => __item.euuid));
+ * export const allAccounts = all.then(all => all.childAccounts!.map(__item => __item.euuid));
+ * export const filteredAccounts = filtered.then(filtered => filtered.childAccounts!.map(__item => __item.euuid));
  * ```
  *
  * ## Filterable Fields

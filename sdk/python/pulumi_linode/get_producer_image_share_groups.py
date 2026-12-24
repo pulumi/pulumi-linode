@@ -141,10 +141,10 @@ def get_producer_image_share_groups(filters: Optional[Sequence[Union['GetProduce
         image_share_groups=pulumi.get(__ret__, 'image_share_groups'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_producer_image_share_groups_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProducerImageShareGroupsFilterArgs', 'GetProducerImageShareGroupsFilterArgsDict', 'outputs.GetProducerImageShareGroupsFilterResult']]]]] = None,
-                                           image_share_groups: pulumi.Input[Optional[Optional[Sequence[Union['GetProducerImageShareGroupsImageShareGroupArgs', 'GetProducerImageShareGroupsImageShareGroupArgsDict', 'outputs.GetProducerImageShareGroupsImageShareGroupResult']]]]] = None,
-                                           order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_producer_image_share_groups_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProducerImageShareGroupsFilterArgs', 'GetProducerImageShareGroupsFilterArgsDict', 'outputs.GetProducerImageShareGroupsFilterResult']]]]] = None,
+                                           image_share_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProducerImageShareGroupsImageShareGroupArgs', 'GetProducerImageShareGroupsImageShareGroupArgsDict', 'outputs.GetProducerImageShareGroupsImageShareGroupResult']]]]] = None,
+                                           order: pulumi.Input[Optional[_builtins.str]] = None,
+                                           order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProducerImageShareGroupsResult]:
     """
     Provides information about a list of Image Share Groups that match a set of filters.

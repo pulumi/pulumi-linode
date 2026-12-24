@@ -84,6 +84,7 @@ def get_child_accounts(filters: Optional[Sequence[Union['GetChildAccountsFilterA
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_child_accounts()
     filtered = linode.get_child_accounts(filters=[
@@ -100,8 +101,8 @@ def get_child_accounts(filters: Optional[Sequence[Union['GetChildAccountsFilterA
             "values": ["Smith"],
         },
     ])
-    pulumi.export("allAccounts", [__item.euuid for __item in all.child_accounts])
-    pulumi.export("filteredAccounts", [__item.euuid for __item in filtered.child_accounts])
+    pulumi.export("allAccounts", [__item.euuid for __item in typing.cast(typing.Iterable, all.child_accounts)])
+    pulumi.export("filteredAccounts", [__item.euuid for __item in typing.cast(typing.Iterable, filtered.child_accounts)])
     ```
 
     ## Filterable Fields
@@ -143,7 +144,7 @@ def get_child_accounts(filters: Optional[Sequence[Union['GetChildAccountsFilterA
         child_accounts=pulumi.get(__ret__, 'child_accounts'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_child_accounts_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetChildAccountsFilterArgs', 'GetChildAccountsFilterArgsDict', 'outputs.GetChildAccountsFilterResult']]]]] = None,
+def get_child_accounts_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetChildAccountsFilterArgs', 'GetChildAccountsFilterArgsDict', 'outputs.GetChildAccountsFilterResult']]]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetChildAccountsResult]:
     """
     Provides information about Linode Child Accounts that match a set of filters.
@@ -158,6 +159,7 @@ def get_child_accounts_output(filters: pulumi.Input[Optional[Optional[Sequence[U
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_child_accounts()
     filtered = linode.get_child_accounts(filters=[
@@ -174,8 +176,8 @@ def get_child_accounts_output(filters: pulumi.Input[Optional[Optional[Sequence[U
             "values": ["Smith"],
         },
     ])
-    pulumi.export("allAccounts", [__item.euuid for __item in all.child_accounts])
-    pulumi.export("filteredAccounts", [__item.euuid for __item in filtered.child_accounts])
+    pulumi.export("allAccounts", [__item.euuid for __item in typing.cast(typing.Iterable, all.child_accounts)])
+    pulumi.export("filteredAccounts", [__item.euuid for __item in typing.cast(typing.Iterable, filtered.child_accounts)])
     ```
 
     ## Filterable Fields

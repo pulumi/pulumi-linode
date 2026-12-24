@@ -103,19 +103,21 @@ def get_lke_types(filters: Optional[Sequence[Union['GetLkeTypesFilterArgs', 'Get
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     specific_label = linode.get_lke_types(filters=[{
         "name": "label",
         "values": ["LKE Standard Availability"],
     }])
-    pulumi.export("typeId", [__item.id for __item in specific_label.types])
+    pulumi.export("typeId", [__item.id for __item in typing.cast(typing.Iterable, specific_label.types)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_types = linode.get_lke_types()
-    pulumi.export("typeId", [__item.id for __item in all_types.types])
+    pulumi.export("typeId", [__item.id for __item in typing.cast(typing.Iterable, all_types.types)])
     ```
 
     ## Filterable Fields
@@ -141,9 +143,9 @@ def get_lke_types(filters: Optional[Sequence[Union['GetLkeTypesFilterArgs', 'Get
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'),
         types=pulumi.get(__ret__, 'types'))
-def get_lke_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLkeTypesFilterArgs', 'GetLkeTypesFilterArgsDict', 'outputs.GetLkeTypesFilterResult']]]]] = None,
-                         order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_lke_types_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLkeTypesFilterArgs', 'GetLkeTypesFilterArgsDict', 'outputs.GetLkeTypesFilterResult']]]]] = None,
+                         order: pulumi.Input[Optional[_builtins.str]] = None,
+                         order_by: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLkeTypesResult]:
     """
     Provides information about Linode LKE types that match a set of filters.
@@ -154,19 +156,21 @@ def get_lke_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union[
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     specific_label = linode.get_lke_types(filters=[{
         "name": "label",
         "values": ["LKE Standard Availability"],
     }])
-    pulumi.export("typeId", [__item.id for __item in specific_label.types])
+    pulumi.export("typeId", [__item.id for __item in typing.cast(typing.Iterable, specific_label.types)])
     ```
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all_types = linode.get_lke_types()
-    pulumi.export("typeId", [__item.id for __item in all_types.types])
+    pulumi.export("typeId", [__item.id for __item in typing.cast(typing.Iterable, all_types.types)])
     ```
 
     ## Filterable Fields

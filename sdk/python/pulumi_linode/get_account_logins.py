@@ -85,6 +85,7 @@ def get_account_logins(filters: Optional[Sequence[Union['GetAccountLoginsFilterA
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     filtered_account_logins = linode.get_account_logins(filters=[
         {
@@ -96,7 +97,7 @@ def get_account_logins(filters: Optional[Sequence[Union['GetAccountLoginsFilterA
             "values": ["myUsername"],
         },
     ])
-    pulumi.export("loginIds", [__item.id for __item in filtered_account_logins.logins])
+    pulumi.export("loginIds", [__item.id for __item in typing.cast(typing.Iterable, filtered_account_logins.logins)])
     ```
 
     ## Filterable Fields
@@ -116,7 +117,7 @@ def get_account_logins(filters: Optional[Sequence[Union['GetAccountLoginsFilterA
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         logins=pulumi.get(__ret__, 'logins'))
-def get_account_logins_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAccountLoginsFilterArgs', 'GetAccountLoginsFilterArgsDict', 'outputs.GetAccountLoginsFilterResult']]]]] = None,
+def get_account_logins_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAccountLoginsFilterArgs', 'GetAccountLoginsFilterArgsDict', 'outputs.GetAccountLoginsFilterResult']]]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountLoginsResult]:
     """
     Provides information about Linode account logins that match a set of filters.
@@ -129,6 +130,7 @@ def get_account_logins_output(filters: pulumi.Input[Optional[Optional[Sequence[U
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     filtered_account_logins = linode.get_account_logins(filters=[
         {
@@ -140,7 +142,7 @@ def get_account_logins_output(filters: pulumi.Input[Optional[Optional[Sequence[U
             "values": ["myUsername"],
         },
     ])
-    pulumi.export("loginIds", [__item.id for __item in filtered_account_logins.logins])
+    pulumi.export("loginIds", [__item.id for __item in typing.cast(typing.Iterable, filtered_account_logins.logins)])
     ```
 
     ## Filterable Fields

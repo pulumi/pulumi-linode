@@ -119,9 +119,10 @@ def get_firewalls(filters: Optional[Sequence[Union['GetFirewallsFilterArgs', 'Ge
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_firewalls()
-    pulumi.export("firewallIds", [__item.id for __item in all.firewalls])
+    pulumi.export("firewallIds", [__item.id for __item in typing.cast(typing.Iterable, all.firewalls)])
     ```
 
     ## Firewall Rule
@@ -177,9 +178,9 @@ def get_firewalls(filters: Optional[Sequence[Union['GetFirewallsFilterArgs', 'Ge
         id=pulumi.get(__ret__, 'id'),
         order=pulumi.get(__ret__, 'order'),
         order_by=pulumi.get(__ret__, 'order_by'))
-def get_firewalls_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFirewallsFilterArgs', 'GetFirewallsFilterArgsDict', 'outputs.GetFirewallsFilterResult']]]]] = None,
-                         order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_firewalls_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFirewallsFilterArgs', 'GetFirewallsFilterArgsDict', 'outputs.GetFirewallsFilterResult']]]]] = None,
+                         order: pulumi.Input[Optional[_builtins.str]] = None,
+                         order_by: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFirewallsResult]:
     """
     Provides information about Linode Cloud Firewalls that match a set of filters.
@@ -206,9 +207,10 @@ def get_firewalls_output(filters: pulumi.Input[Optional[Optional[Sequence[Union[
     ```python
     import pulumi
     import pulumi_linode as linode
+    import typing
 
     all = linode.get_firewalls()
-    pulumi.export("firewallIds", [__item.id for __item in all.firewalls])
+    pulumi.export("firewallIds", [__item.id for __item in typing.cast(typing.Iterable, all.firewalls)])
     ```
 
     ## Firewall Rule

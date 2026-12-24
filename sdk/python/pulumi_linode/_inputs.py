@@ -16625,15 +16625,15 @@ class VpcSubnetNodebalancerIpv6RangeArgs:
 
 
 class GetAccountAvailabilitiesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -16641,13 +16641,13 @@ class GetAccountAvailabilitiesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountAvailabilitiesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -16656,51 +16656,51 @@ class GetAccountAvailabilitiesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetAccountLoginsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -16708,13 +16708,13 @@ class GetAccountLoginsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAccountLoginsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -16723,51 +16723,51 @@ class GetAccountLoginsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetChildAccountsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -16775,13 +16775,13 @@ class GetChildAccountsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetChildAccountsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -16790,51 +16790,51 @@ class GetChildAccountsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetConsumerImageShareGroupImageSharesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -16842,13 +16842,13 @@ class GetConsumerImageShareGroupImageSharesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetConsumerImageShareGroupImageSharesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -16857,91 +16857,91 @@ class GetConsumerImageShareGroupImageSharesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetConsumerImageShareGroupImageSharesImageShareArgsDict(TypedDict):
-    capabilities: Sequence[_builtins.str]
+    capabilities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The capabilities of the Image represented by the Image Share.
     """
-    created: _builtins.str
+    created: pulumi.Input[_builtins.str]
     """
     When this Image Share was created.
     """
-    deprecated: _builtins.bool
+    deprecated: pulumi.Input[_builtins.bool]
     """
     Whether this Image is deprecated.
     """
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     A description of the Image Share.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The unique ID assigned to this Image Share.
     """
-    image_sharing: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingArgsDict'
+    image_sharing: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingArgsDict']
     """
     (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
     """
-    is_public: _builtins.bool
+    is_public: pulumi.Input[_builtins.bool]
     """
     True if the Image is public.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The label of the Image Share.
     """
-    size: _builtins.int
+    size: pulumi.Input[_builtins.int]
     """
     The minimum size this Image needs to deploy. Size is in MB. example: 2500
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     The current status of this image. (`creating`, `pending_upload`, `available`)
     """
-    tags: Sequence[_builtins.str]
+    tags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of customized tags.
     """
-    total_size: _builtins.int
+    total_size: pulumi.Input[_builtins.int]
     """
     The total size of the image in all available regions.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
     """
@@ -16949,33 +16949,33 @@ class GetConsumerImageShareGroupImageSharesImageShareArgsDict(TypedDict):
 @pulumi.input_type
 class GetConsumerImageShareGroupImageSharesImageShareArgs:
     def __init__(__self__, *,
-                 capabilities: Sequence[_builtins.str],
-                 created: _builtins.str,
-                 deprecated: _builtins.bool,
-                 description: _builtins.str,
-                 id: _builtins.str,
-                 image_sharing: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs',
-                 is_public: _builtins.bool,
-                 label: _builtins.str,
-                 size: _builtins.int,
-                 status: _builtins.str,
-                 tags: Sequence[_builtins.str],
-                 total_size: _builtins.int,
-                 type: _builtins.str):
+                 capabilities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 created: pulumi.Input[_builtins.str],
+                 deprecated: pulumi.Input[_builtins.bool],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 image_sharing: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs'],
+                 is_public: pulumi.Input[_builtins.bool],
+                 label: pulumi.Input[_builtins.str],
+                 size: pulumi.Input[_builtins.int],
+                 status: pulumi.Input[_builtins.str],
+                 tags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 total_size: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param Sequence[_builtins.str] capabilities: The capabilities of the Image represented by the Image Share.
-        :param _builtins.str created: When this Image Share was created.
-        :param _builtins.bool deprecated: Whether this Image is deprecated.
-        :param _builtins.str description: A description of the Image Share.
-        :param _builtins.str id: The unique ID assigned to this Image Share.
-        :param 'GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs' image_sharing: (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
-        :param _builtins.bool is_public: True if the Image is public.
-        :param _builtins.str label: The label of the Image Share.
-        :param _builtins.int size: The minimum size this Image needs to deploy. Size is in MB. example: 2500
-        :param _builtins.str status: The current status of this image. (`creating`, `pending_upload`, `available`)
-        :param Sequence[_builtins.str] tags: A list of customized tags.
-        :param _builtins.int total_size: The total size of the image in all available regions.
-        :param _builtins.str type: How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The capabilities of the Image represented by the Image Share.
+        :param pulumi.Input[_builtins.str] created: When this Image Share was created.
+        :param pulumi.Input[_builtins.bool] deprecated: Whether this Image is deprecated.
+        :param pulumi.Input[_builtins.str] description: A description of the Image Share.
+        :param pulumi.Input[_builtins.str] id: The unique ID assigned to this Image Share.
+        :param pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs'] image_sharing: (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
+        :param pulumi.Input[_builtins.bool] is_public: True if the Image is public.
+        :param pulumi.Input[_builtins.str] label: The label of the Image Share.
+        :param pulumi.Input[_builtins.int] size: The minimum size this Image needs to deploy. Size is in MB. example: 2500
+        :param pulumi.Input[_builtins.str] status: The current status of this image. (`creating`, `pending_upload`, `available`)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of customized tags.
+        :param pulumi.Input[_builtins.int] total_size: The total size of the image in all available regions.
+        :param pulumi.Input[_builtins.str] type: How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
         """
         pulumi.set(__self__, "capabilities", capabilities)
         pulumi.set(__self__, "created", created)
@@ -16993,167 +16993,167 @@ class GetConsumerImageShareGroupImageSharesImageShareArgs:
 
     @_builtins.property
     @pulumi.getter
-    def capabilities(self) -> Sequence[_builtins.str]:
+    def capabilities(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The capabilities of the Image represented by the Image Share.
         """
         return pulumi.get(self, "capabilities")
 
     @capabilities.setter
-    def capabilities(self, value: Sequence[_builtins.str]):
+    def capabilities(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "capabilities", value)
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> _builtins.str:
+    def created(self) -> pulumi.Input[_builtins.str]:
         """
         When this Image Share was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: _builtins.str):
+    def created(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter
-    def deprecated(self) -> _builtins.bool:
+    def deprecated(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether this Image is deprecated.
         """
         return pulumi.get(self, "deprecated")
 
     @deprecated.setter
-    def deprecated(self, value: _builtins.bool):
+    def deprecated(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "deprecated", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         A description of the Image Share.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The unique ID assigned to this Image Share.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="imageSharing")
-    def image_sharing(self) -> 'GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs':
+    def image_sharing(self) -> pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs']:
         """
         (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
         """
         return pulumi.get(self, "image_sharing")
 
     @image_sharing.setter
-    def image_sharing(self, value: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs'):
+    def image_sharing(self, value: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs']):
         pulumi.set(self, "image_sharing", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> _builtins.bool:
+    def is_public(self) -> pulumi.Input[_builtins.bool]:
         """
         True if the Image is public.
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: _builtins.bool):
+    def is_public(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The label of the Image Share.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def size(self) -> _builtins.int:
+    def size(self) -> pulumi.Input[_builtins.int]:
         """
         The minimum size this Image needs to deploy. Size is in MB. example: 2500
         """
         return pulumi.get(self, "size")
 
     @size.setter
-    def size(self, value: _builtins.int):
+    def size(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "size", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         The current status of this image. (`creating`, `pending_upload`, `available`)
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Sequence[_builtins.str]:
+    def tags(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of customized tags.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Sequence[_builtins.str]):
+    def tags(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="totalSize")
-    def total_size(self) -> _builtins.int:
+    def total_size(self) -> pulumi.Input[_builtins.int]:
         """
         The total size of the image in all available regions.
         """
         return pulumi.get(self, "total_size")
 
     @total_size.setter
-    def total_size(self, value: _builtins.int):
+    def total_size(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "total_size", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingArgsDict(TypedDict):
-    shared_by: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict'
+    shared_by: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict']
     """
     (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `shared_by.sharegroup_id`).
     """
-    shared_with: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict'
+    shared_with: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict']
     """
     (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `shared_with.sharegroup_count`).
     """
@@ -17161,54 +17161,54 @@ class GetConsumerImageShareGroupImageSharesImageShareImageSharingArgsDict(TypedD
 @pulumi.input_type
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingArgs:
     def __init__(__self__, *,
-                 shared_by: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs',
-                 shared_with: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'):
+                 shared_by: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'],
+                 shared_with: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']):
         """
-        :param 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs' shared_by: (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `shared_by.sharegroup_id`).
-        :param 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs' shared_with: (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `shared_with.sharegroup_count`).
+        :param pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'] shared_by: (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `shared_by.sharegroup_id`).
+        :param pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'] shared_with: (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `shared_with.sharegroup_count`).
         """
         pulumi.set(__self__, "shared_by", shared_by)
         pulumi.set(__self__, "shared_with", shared_with)
 
     @_builtins.property
     @pulumi.getter(name="sharedBy")
-    def shared_by(self) -> 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs':
+    def shared_by(self) -> pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs']:
         """
         (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `shared_by.sharegroup_id`).
         """
         return pulumi.get(self, "shared_by")
 
     @shared_by.setter
-    def shared_by(self, value: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'):
+    def shared_by(self, value: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs']):
         pulumi.set(self, "shared_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sharedWith")
-    def shared_with(self) -> 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs':
+    def shared_with(self) -> pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']:
         """
         (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `shared_with.sharegroup_count`).
         """
         return pulumi.get(self, "shared_with")
 
     @shared_with.setter
-    def shared_with(self, value: 'GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'):
+    def shared_with(self, value: pulumi.Input['GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']):
         pulumi.set(self, "shared_with", value)
 
 
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict(TypedDict):
-    sharegroup_id: _builtins.int
+    sharegroup_id: pulumi.Input[_builtins.int]
     """
     The sharegroup_id from the im_ImageShare row.
     """
-    sharegroup_label: _builtins.str
+    sharegroup_label: pulumi.Input[_builtins.str]
     """
     The label from the associated im_ImageShareGroup row.
     """
-    sharegroup_uuid: _builtins.str
+    sharegroup_uuid: pulumi.Input[_builtins.str]
     """
     The sharegroup_uuid from the im_ImageShare row.
     """
-    source_image_id: _builtins.str
+    source_image_id: pulumi.Input[_builtins.str]
     """
     The image id of the base image (will only be shown to producers, will be null for consumers).
     """
@@ -17216,15 +17216,15 @@ class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDic
 @pulumi.input_type
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs:
     def __init__(__self__, *,
-                 sharegroup_id: _builtins.int,
-                 sharegroup_label: _builtins.str,
-                 sharegroup_uuid: _builtins.str,
-                 source_image_id: _builtins.str):
+                 sharegroup_id: pulumi.Input[_builtins.int],
+                 sharegroup_label: pulumi.Input[_builtins.str],
+                 sharegroup_uuid: pulumi.Input[_builtins.str],
+                 source_image_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int sharegroup_id: The sharegroup_id from the im_ImageShare row.
-        :param _builtins.str sharegroup_label: The label from the associated im_ImageShareGroup row.
-        :param _builtins.str sharegroup_uuid: The sharegroup_uuid from the im_ImageShare row.
-        :param _builtins.str source_image_id: The image id of the base image (will only be shown to producers, will be null for consumers).
+        :param pulumi.Input[_builtins.int] sharegroup_id: The sharegroup_id from the im_ImageShare row.
+        :param pulumi.Input[_builtins.str] sharegroup_label: The label from the associated im_ImageShareGroup row.
+        :param pulumi.Input[_builtins.str] sharegroup_uuid: The sharegroup_uuid from the im_ImageShare row.
+        :param pulumi.Input[_builtins.str] source_image_id: The image id of the base image (will only be shown to producers, will be null for consumers).
         """
         pulumi.set(__self__, "sharegroup_id", sharegroup_id)
         pulumi.set(__self__, "sharegroup_label", sharegroup_label)
@@ -17233,59 +17233,59 @@ class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedByArgs:
 
     @_builtins.property
     @pulumi.getter(name="sharegroupId")
-    def sharegroup_id(self) -> _builtins.int:
+    def sharegroup_id(self) -> pulumi.Input[_builtins.int]:
         """
         The sharegroup_id from the im_ImageShare row.
         """
         return pulumi.get(self, "sharegroup_id")
 
     @sharegroup_id.setter
-    def sharegroup_id(self, value: _builtins.int):
+    def sharegroup_id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "sharegroup_id", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupLabel")
-    def sharegroup_label(self) -> _builtins.str:
+    def sharegroup_label(self) -> pulumi.Input[_builtins.str]:
         """
         The label from the associated im_ImageShareGroup row.
         """
         return pulumi.get(self, "sharegroup_label")
 
     @sharegroup_label.setter
-    def sharegroup_label(self, value: _builtins.str):
+    def sharegroup_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_label", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupUuid")
-    def sharegroup_uuid(self) -> _builtins.str:
+    def sharegroup_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The sharegroup_uuid from the im_ImageShare row.
         """
         return pulumi.get(self, "sharegroup_uuid")
 
     @sharegroup_uuid.setter
-    def sharegroup_uuid(self, value: _builtins.str):
+    def sharegroup_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceImageId")
-    def source_image_id(self) -> _builtins.str:
+    def source_image_id(self) -> pulumi.Input[_builtins.str]:
         """
         The image id of the base image (will only be shown to producers, will be null for consumers).
         """
         return pulumi.get(self, "source_image_id")
 
     @source_image_id.setter
-    def source_image_id(self, value: _builtins.str):
+    def source_image_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "source_image_id", value)
 
 
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict(TypedDict):
-    sharegroup_count: _builtins.int
+    sharegroup_count: pulumi.Input[_builtins.int]
     """
     The number of sharegroups the private image is present in.
     """
-    sharegroup_list_url: _builtins.str
+    sharegroup_list_url: pulumi.Input[_builtins.str]
     """
     The GET api url to view the sharegroups in which the image is shared.
     """
@@ -17293,50 +17293,50 @@ class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsD
 @pulumi.input_type
 class GetConsumerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs:
     def __init__(__self__, *,
-                 sharegroup_count: _builtins.int,
-                 sharegroup_list_url: _builtins.str):
+                 sharegroup_count: pulumi.Input[_builtins.int],
+                 sharegroup_list_url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int sharegroup_count: The number of sharegroups the private image is present in.
-        :param _builtins.str sharegroup_list_url: The GET api url to view the sharegroups in which the image is shared.
+        :param pulumi.Input[_builtins.int] sharegroup_count: The number of sharegroups the private image is present in.
+        :param pulumi.Input[_builtins.str] sharegroup_list_url: The GET api url to view the sharegroups in which the image is shared.
         """
         pulumi.set(__self__, "sharegroup_count", sharegroup_count)
         pulumi.set(__self__, "sharegroup_list_url", sharegroup_list_url)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupCount")
-    def sharegroup_count(self) -> _builtins.int:
+    def sharegroup_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of sharegroups the private image is present in.
         """
         return pulumi.get(self, "sharegroup_count")
 
     @sharegroup_count.setter
-    def sharegroup_count(self, value: _builtins.int):
+    def sharegroup_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "sharegroup_count", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupListUrl")
-    def sharegroup_list_url(self) -> _builtins.str:
+    def sharegroup_list_url(self) -> pulumi.Input[_builtins.str]:
         """
         The GET api url to view the sharegroups in which the image is shared.
         """
         return pulumi.get(self, "sharegroup_list_url")
 
     @sharegroup_list_url.setter
-    def sharegroup_list_url(self, value: _builtins.str):
+    def sharegroup_list_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_list_url", value)
 
 
 class GetConsumerImageShareGroupTokensFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17344,13 +17344,13 @@ class GetConsumerImageShareGroupTokensFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetConsumerImageShareGroupTokensFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17359,75 +17359,75 @@ class GetConsumerImageShareGroupTokensFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetConsumerImageShareGroupTokensTokenArgsDict(TypedDict):
-    created: _builtins.str
+    created: pulumi.Input[_builtins.str]
     """
     When the token was created.
     """
-    expiry: _builtins.str
+    expiry: pulumi.Input[_builtins.str]
     """
     When the token will expire.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     A label for the token.
     """
-    sharegroup_label: _builtins.str
+    sharegroup_label: pulumi.Input[_builtins.str]
     """
     The label of the Image Share Group that the token is for.
     """
-    sharegroup_uuid: _builtins.str
+    sharegroup_uuid: pulumi.Input[_builtins.str]
     """
     The UUID of the Image Share Group that the token is for.
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     The status of the token.
     """
-    token_uuid: _builtins.str
+    token_uuid: pulumi.Input[_builtins.str]
     """
     The UUID of the token.
     """
-    updated: _builtins.str
+    updated: pulumi.Input[_builtins.str]
     """
     When the token was last updated.
     """
-    valid_for_sharegroup_uuid: _builtins.str
+    valid_for_sharegroup_uuid: pulumi.Input[_builtins.str]
     """
     The UUID of the Image Share Group for which to create a token.
     """
@@ -17435,25 +17435,25 @@ class GetConsumerImageShareGroupTokensTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetConsumerImageShareGroupTokensTokenArgs:
     def __init__(__self__, *,
-                 created: _builtins.str,
-                 expiry: _builtins.str,
-                 label: _builtins.str,
-                 sharegroup_label: _builtins.str,
-                 sharegroup_uuid: _builtins.str,
-                 status: _builtins.str,
-                 token_uuid: _builtins.str,
-                 updated: _builtins.str,
-                 valid_for_sharegroup_uuid: _builtins.str):
+                 created: pulumi.Input[_builtins.str],
+                 expiry: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[_builtins.str],
+                 sharegroup_label: pulumi.Input[_builtins.str],
+                 sharegroup_uuid: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 token_uuid: pulumi.Input[_builtins.str],
+                 updated: pulumi.Input[_builtins.str],
+                 valid_for_sharegroup_uuid: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str created: When the token was created.
-        :param _builtins.str expiry: When the token will expire.
-        :param _builtins.str label: A label for the token.
-        :param _builtins.str sharegroup_label: The label of the Image Share Group that the token is for.
-        :param _builtins.str sharegroup_uuid: The UUID of the Image Share Group that the token is for.
-        :param _builtins.str status: The status of the token.
-        :param _builtins.str token_uuid: The UUID of the token.
-        :param _builtins.str updated: When the token was last updated.
-        :param _builtins.str valid_for_sharegroup_uuid: The UUID of the Image Share Group for which to create a token.
+        :param pulumi.Input[_builtins.str] created: When the token was created.
+        :param pulumi.Input[_builtins.str] expiry: When the token will expire.
+        :param pulumi.Input[_builtins.str] label: A label for the token.
+        :param pulumi.Input[_builtins.str] sharegroup_label: The label of the Image Share Group that the token is for.
+        :param pulumi.Input[_builtins.str] sharegroup_uuid: The UUID of the Image Share Group that the token is for.
+        :param pulumi.Input[_builtins.str] status: The status of the token.
+        :param pulumi.Input[_builtins.str] token_uuid: The UUID of the token.
+        :param pulumi.Input[_builtins.str] updated: When the token was last updated.
+        :param pulumi.Input[_builtins.str] valid_for_sharegroup_uuid: The UUID of the Image Share Group for which to create a token.
         """
         pulumi.set(__self__, "created", created)
         pulumi.set(__self__, "expiry", expiry)
@@ -17467,123 +17467,123 @@ class GetConsumerImageShareGroupTokensTokenArgs:
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> _builtins.str:
+    def created(self) -> pulumi.Input[_builtins.str]:
         """
         When the token was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: _builtins.str):
+    def created(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter
-    def expiry(self) -> _builtins.str:
+    def expiry(self) -> pulumi.Input[_builtins.str]:
         """
         When the token will expire.
         """
         return pulumi.get(self, "expiry")
 
     @expiry.setter
-    def expiry(self, value: _builtins.str):
+    def expiry(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         A label for the token.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupLabel")
-    def sharegroup_label(self) -> _builtins.str:
+    def sharegroup_label(self) -> pulumi.Input[_builtins.str]:
         """
         The label of the Image Share Group that the token is for.
         """
         return pulumi.get(self, "sharegroup_label")
 
     @sharegroup_label.setter
-    def sharegroup_label(self, value: _builtins.str):
+    def sharegroup_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_label", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupUuid")
-    def sharegroup_uuid(self) -> _builtins.str:
+    def sharegroup_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of the Image Share Group that the token is for.
         """
         return pulumi.get(self, "sharegroup_uuid")
 
     @sharegroup_uuid.setter
-    def sharegroup_uuid(self, value: _builtins.str):
+    def sharegroup_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         The status of the token.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenUuid")
-    def token_uuid(self) -> _builtins.str:
+    def token_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of the token.
         """
         return pulumi.get(self, "token_uuid")
 
     @token_uuid.setter
-    def token_uuid(self, value: _builtins.str):
+    def token_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "token_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def updated(self) -> _builtins.str:
+    def updated(self) -> pulumi.Input[_builtins.str]:
         """
         When the token was last updated.
         """
         return pulumi.get(self, "updated")
 
     @updated.setter
-    def updated(self, value: _builtins.str):
+    def updated(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated", value)
 
     @_builtins.property
     @pulumi.getter(name="validForSharegroupUuid")
-    def valid_for_sharegroup_uuid(self) -> _builtins.str:
+    def valid_for_sharegroup_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of the Image Share Group for which to create a token.
         """
         return pulumi.get(self, "valid_for_sharegroup_uuid")
 
     @valid_for_sharegroup_uuid.setter
-    def valid_for_sharegroup_uuid(self, value: _builtins.str):
+    def valid_for_sharegroup_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "valid_for_sharegroup_uuid", value)
 
 
 class GetDatabaseEnginesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17591,13 +17591,13 @@ class GetDatabaseEnginesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDatabaseEnginesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17606,55 +17606,55 @@ class GetDatabaseEnginesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDatabasePostgresqlV2UpdatesArgsDict(TypedDict):
-    day_of_week: _builtins.int
+    day_of_week: pulumi.Input[_builtins.int]
     """
     The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
     """
-    duration: _builtins.int
+    duration: pulumi.Input[_builtins.int]
     """
     The maximum maintenance window time in hours. Currently can only be 4.
     """
-    frequency: _builtins.str
+    frequency: pulumi.Input[_builtins.str]
     """
     How frequently maintenance occurs. Currently can only be weekly.
     """
-    hour_of_day: _builtins.int
+    hour_of_day: pulumi.Input[_builtins.int]
     """
     How frequently maintenance occurs. Currently can only be weekly.
     """
@@ -17662,15 +17662,15 @@ class GetDatabasePostgresqlV2UpdatesArgsDict(TypedDict):
 @pulumi.input_type
 class GetDatabasePostgresqlV2UpdatesArgs:
     def __init__(__self__, *,
-                 day_of_week: _builtins.int,
-                 duration: _builtins.int,
-                 frequency: _builtins.str,
-                 hour_of_day: _builtins.int):
+                 day_of_week: pulumi.Input[_builtins.int],
+                 duration: pulumi.Input[_builtins.int],
+                 frequency: pulumi.Input[_builtins.str],
+                 hour_of_day: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.int day_of_week: The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
-        :param _builtins.int duration: The maximum maintenance window time in hours. Currently can only be 4.
-        :param _builtins.str frequency: How frequently maintenance occurs. Currently can only be weekly.
-        :param _builtins.int hour_of_day: How frequently maintenance occurs. Currently can only be weekly.
+        :param pulumi.Input[_builtins.int] day_of_week: The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
+        :param pulumi.Input[_builtins.int] duration: The maximum maintenance window time in hours. Currently can only be 4.
+        :param pulumi.Input[_builtins.str] frequency: How frequently maintenance occurs. Currently can only be weekly.
+        :param pulumi.Input[_builtins.int] hour_of_day: How frequently maintenance occurs. Currently can only be weekly.
         """
         pulumi.set(__self__, "day_of_week", day_of_week)
         pulumi.set(__self__, "duration", duration)
@@ -17679,63 +17679,63 @@ class GetDatabasePostgresqlV2UpdatesArgs:
 
     @_builtins.property
     @pulumi.getter(name="dayOfWeek")
-    def day_of_week(self) -> _builtins.int:
+    def day_of_week(self) -> pulumi.Input[_builtins.int]:
         """
         The numeric reference for the day of the week to perform maintenance. 1 is Monday, 2 is Tuesday, through to 7 which is Sunday.
         """
         return pulumi.get(self, "day_of_week")
 
     @day_of_week.setter
-    def day_of_week(self, value: _builtins.int):
+    def day_of_week(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "day_of_week", value)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> _builtins.int:
+    def duration(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum maintenance window time in hours. Currently can only be 4.
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: _builtins.int):
+    def duration(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> _builtins.str:
+    def frequency(self) -> pulumi.Input[_builtins.str]:
         """
         How frequently maintenance occurs. Currently can only be weekly.
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: _builtins.str):
+    def frequency(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter(name="hourOfDay")
-    def hour_of_day(self) -> _builtins.int:
+    def hour_of_day(self) -> pulumi.Input[_builtins.int]:
         """
         How frequently maintenance occurs. Currently can only be weekly.
         """
         return pulumi.get(self, "hour_of_day")
 
     @hour_of_day.setter
-    def hour_of_day(self, value: _builtins.int):
+    def hour_of_day(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "hour_of_day", value)
 
 
 class GetDatabasesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17743,13 +17743,13 @@ class GetDatabasesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDatabasesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17758,51 +17758,51 @@ class GetDatabasesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetDomainsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17810,13 +17810,13 @@ class GetDomainsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDomainsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17825,51 +17825,51 @@ class GetDomainsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetFirewallTemplatesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17877,13 +17877,13 @@ class GetFirewallTemplatesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallTemplatesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17892,51 +17892,51 @@ class GetFirewallTemplatesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetFirewallsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -17944,13 +17944,13 @@ class GetFirewallsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetFirewallsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -17959,51 +17959,51 @@ class GetFirewallsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetIamEntitiesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the attribute to filter on.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The value(s) to be used in the filter.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The type of comparison to use for this filter.
     """
@@ -18011,13 +18011,13 @@ class GetIamEntitiesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetIamEntitiesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the attribute to filter on.
-        :param Sequence[_builtins.str] values: The value(s) to be used in the filter.
-        :param _builtins.str match_by: The type of comparison to use for this filter.
+        :param pulumi.Input[_builtins.str] name: The name of the attribute to filter on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to be used in the filter.
+        :param pulumi.Input[_builtins.str] match_by: The type of comparison to use for this filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18026,51 +18026,51 @@ class GetIamEntitiesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the attribute to filter on.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The value(s) to be used in the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of comparison to use for this filter.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetImagesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18078,13 +18078,13 @@ class GetImagesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetImagesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18093,51 +18093,51 @@ class GetImagesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetInstanceTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18145,13 +18145,13 @@ class GetInstanceTypesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetInstanceTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18160,51 +18160,51 @@ class GetInstanceTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetInstancesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18212,13 +18212,13 @@ class GetInstancesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetInstancesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18227,51 +18227,51 @@ class GetInstancesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetIpv6RangesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18279,13 +18279,13 @@ class GetIpv6RangesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetIpv6RangesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18294,51 +18294,51 @@ class GetIpv6RangesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetKernelsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18346,13 +18346,13 @@ class GetKernelsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetKernelsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18361,51 +18361,51 @@ class GetKernelsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetLkeClustersFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18413,13 +18413,13 @@ class GetLkeClustersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetLkeClustersFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18428,51 +18428,51 @@ class GetLkeClustersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetLkeTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18480,13 +18480,13 @@ class GetLkeTypesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetLkeTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18495,51 +18495,51 @@ class GetLkeTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetLocksFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18547,13 +18547,13 @@ class GetLocksFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetLocksFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18562,51 +18562,51 @@ class GetLocksFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMaintenancePoliciesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18614,13 +18614,13 @@ class GetMaintenancePoliciesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMaintenancePoliciesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18629,51 +18629,51 @@ class GetMaintenancePoliciesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMonitorAlertChannelsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18681,13 +18681,13 @@ class GetMonitorAlertChannelsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMonitorAlertChannelsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18696,51 +18696,51 @@ class GetMonitorAlertChannelsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMonitorAlertDefinitionEntitiesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18748,13 +18748,13 @@ class GetMonitorAlertDefinitionEntitiesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMonitorAlertDefinitionEntitiesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18763,51 +18763,51 @@ class GetMonitorAlertDefinitionEntitiesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMonitorAlertDefinitionsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18815,13 +18815,13 @@ class GetMonitorAlertDefinitionsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMonitorAlertDefinitionsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18830,51 +18830,51 @@ class GetMonitorAlertDefinitionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMonitorLogsDestinationsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18882,13 +18882,13 @@ class GetMonitorLogsDestinationsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMonitorLogsDestinationsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18897,51 +18897,51 @@ class GetMonitorLogsDestinationsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetMonitorLogsStreamsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -18949,13 +18949,13 @@ class GetMonitorLogsStreamsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMonitorLogsStreamsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -18964,51 +18964,51 @@ class GetMonitorLogsStreamsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNbTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the attribute to filter on.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The value(s) to be used in the filter.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The type of comparison to use for this filter.
     """
@@ -19016,13 +19016,13 @@ class GetNbTypesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNbTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the attribute to filter on.
-        :param Sequence[_builtins.str] values: The value(s) to be used in the filter.
-        :param _builtins.str match_by: The type of comparison to use for this filter.
+        :param pulumi.Input[_builtins.str] name: The name of the attribute to filter on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The value(s) to be used in the filter.
+        :param pulumi.Input[_builtins.str] match_by: The type of comparison to use for this filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19031,51 +19031,51 @@ class GetNbTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the attribute to filter on.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The value(s) to be used in the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of comparison to use for this filter.
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNetworkTransferPricesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19083,13 +19083,13 @@ class GetNetworkTransferPricesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNetworkTransferPricesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19098,51 +19098,51 @@ class GetNetworkTransferPricesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNetworkingIpsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19150,13 +19150,13 @@ class GetNetworkingIpsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNetworkingIpsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19165,51 +19165,51 @@ class GetNetworkingIpsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNodebalancerConfigsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19217,13 +19217,13 @@ class GetNodebalancerConfigsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNodebalancerConfigsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19232,51 +19232,51 @@ class GetNodebalancerConfigsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNodebalancerVpcsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19284,13 +19284,13 @@ class GetNodebalancerVpcsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNodebalancerVpcsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19299,51 +19299,51 @@ class GetNodebalancerVpcsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetNodebalancersFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19351,13 +19351,13 @@ class GetNodebalancersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNodebalancersFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19366,51 +19366,51 @@ class GetNodebalancersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetObjectStorageEndpointsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19418,13 +19418,13 @@ class GetObjectStorageEndpointsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetObjectStorageEndpointsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19433,51 +19433,51 @@ class GetObjectStorageEndpointsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetObjectStorageGlobalQuotasFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19485,13 +19485,13 @@ class GetObjectStorageGlobalQuotasFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetObjectStorageGlobalQuotasFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19500,51 +19500,51 @@ class GetObjectStorageGlobalQuotasFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetObjectStorageQuotasFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19552,13 +19552,13 @@ class GetObjectStorageQuotasFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetObjectStorageQuotasFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19567,51 +19567,51 @@ class GetObjectStorageQuotasFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetPlacementGroupsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19619,13 +19619,13 @@ class GetPlacementGroupsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetPlacementGroupsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19634,51 +19634,51 @@ class GetPlacementGroupsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetProducerImageShareGroupImageSharesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -19686,13 +19686,13 @@ class GetProducerImageShareGroupImageSharesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupImageSharesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -19701,91 +19701,91 @@ class GetProducerImageShareGroupImageSharesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetProducerImageShareGroupImageSharesImageShareArgsDict(TypedDict):
-    capabilities: Sequence[_builtins.str]
+    capabilities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     The capabilities of the Image represented by the Image Share.
     """
-    created: _builtins.str
+    created: pulumi.Input[_builtins.str]
     """
     When this Image Share was created.
     """
-    deprecated: _builtins.bool
+    deprecated: pulumi.Input[_builtins.bool]
     """
     Whether this Image is deprecated.
     """
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     A description of the Image Share.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The unique ID assigned to this Image Share.
     """
-    image_sharing: 'GetProducerImageShareGroupImageSharesImageShareImageSharingArgsDict'
+    image_sharing: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingArgsDict']
     """
     (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
     """
-    is_public: _builtins.bool
+    is_public: pulumi.Input[_builtins.bool]
     """
     True if the Image is public.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The label of the Image Share.
     """
-    size: _builtins.int
+    size: pulumi.Input[_builtins.int]
     """
     The minimum size this Image needs to deploy. Size is in MB. example: 2500
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     The current status of this image. (`creating`, `pending_upload`, `available`)
     """
-    tags: Sequence[_builtins.str]
+    tags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of customized tags.
     """
-    total_size: _builtins.int
+    total_size: pulumi.Input[_builtins.int]
     """
     The total size of the image in all available regions.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
     """
@@ -19793,33 +19793,33 @@ class GetProducerImageShareGroupImageSharesImageShareArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupImageSharesImageShareArgs:
     def __init__(__self__, *,
-                 capabilities: Sequence[_builtins.str],
-                 created: _builtins.str,
-                 deprecated: _builtins.bool,
-                 description: _builtins.str,
-                 id: _builtins.str,
-                 image_sharing: 'GetProducerImageShareGroupImageSharesImageShareImageSharingArgs',
-                 is_public: _builtins.bool,
-                 label: _builtins.str,
-                 size: _builtins.int,
-                 status: _builtins.str,
-                 tags: Sequence[_builtins.str],
-                 total_size: _builtins.int,
-                 type: _builtins.str):
+                 capabilities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 created: pulumi.Input[_builtins.str],
+                 deprecated: pulumi.Input[_builtins.bool],
+                 description: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 image_sharing: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingArgs'],
+                 is_public: pulumi.Input[_builtins.bool],
+                 label: pulumi.Input[_builtins.str],
+                 size: pulumi.Input[_builtins.int],
+                 status: pulumi.Input[_builtins.str],
+                 tags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 total_size: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param Sequence[_builtins.str] capabilities: The capabilities of the Image represented by the Image Share.
-        :param _builtins.str created: When this Image Share was created.
-        :param _builtins.bool deprecated: Whether this Image is deprecated.
-        :param _builtins.str description: A description of the Image Share.
-        :param _builtins.str id: The unique ID assigned to this Image Share.
-        :param 'GetProducerImageShareGroupImageSharesImageShareImageSharingArgs' image_sharing: (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
-        :param _builtins.bool is_public: True if the Image is public.
-        :param _builtins.str label: The label of the Image Share.
-        :param _builtins.int size: The minimum size this Image needs to deploy. Size is in MB. example: 2500
-        :param _builtins.str status: The current status of this image. (`creating`, `pending_upload`, `available`)
-        :param Sequence[_builtins.str] tags: A list of customized tags.
-        :param _builtins.int total_size: The total size of the image in all available regions.
-        :param _builtins.str type: How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: The capabilities of the Image represented by the Image Share.
+        :param pulumi.Input[_builtins.str] created: When this Image Share was created.
+        :param pulumi.Input[_builtins.bool] deprecated: Whether this Image is deprecated.
+        :param pulumi.Input[_builtins.str] description: A description of the Image Share.
+        :param pulumi.Input[_builtins.str] id: The unique ID assigned to this Image Share.
+        :param pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingArgs'] image_sharing: (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
+        :param pulumi.Input[_builtins.bool] is_public: True if the Image is public.
+        :param pulumi.Input[_builtins.str] label: The label of the Image Share.
+        :param pulumi.Input[_builtins.int] size: The minimum size this Image needs to deploy. Size is in MB. example: 2500
+        :param pulumi.Input[_builtins.str] status: The current status of this image. (`creating`, `pending_upload`, `available`)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A list of customized tags.
+        :param pulumi.Input[_builtins.int] total_size: The total size of the image in all available regions.
+        :param pulumi.Input[_builtins.str] type: How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
         """
         pulumi.set(__self__, "capabilities", capabilities)
         pulumi.set(__self__, "created", created)
@@ -19837,167 +19837,167 @@ class GetProducerImageShareGroupImageSharesImageShareArgs:
 
     @_builtins.property
     @pulumi.getter
-    def capabilities(self) -> Sequence[_builtins.str]:
+    def capabilities(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         The capabilities of the Image represented by the Image Share.
         """
         return pulumi.get(self, "capabilities")
 
     @capabilities.setter
-    def capabilities(self, value: Sequence[_builtins.str]):
+    def capabilities(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "capabilities", value)
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> _builtins.str:
+    def created(self) -> pulumi.Input[_builtins.str]:
         """
         When this Image Share was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: _builtins.str):
+    def created(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter
-    def deprecated(self) -> _builtins.bool:
+    def deprecated(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether this Image is deprecated.
         """
         return pulumi.get(self, "deprecated")
 
     @deprecated.setter
-    def deprecated(self, value: _builtins.bool):
+    def deprecated(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "deprecated", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         A description of the Image Share.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The unique ID assigned to this Image Share.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="imageSharing")
-    def image_sharing(self) -> 'GetProducerImageShareGroupImageSharesImageShareImageSharingArgs':
+    def image_sharing(self) -> pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingArgs']:
         """
         (Nested Attribute) Details about image sharing, including who the image is shared with and by. Referenced directly (e.g. `image_sharing.shared_by`).
         """
         return pulumi.get(self, "image_sharing")
 
     @image_sharing.setter
-    def image_sharing(self, value: 'GetProducerImageShareGroupImageSharesImageShareImageSharingArgs'):
+    def image_sharing(self, value: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingArgs']):
         pulumi.set(self, "image_sharing", value)
 
     @_builtins.property
     @pulumi.getter(name="isPublic")
-    def is_public(self) -> _builtins.bool:
+    def is_public(self) -> pulumi.Input[_builtins.bool]:
         """
         True if the Image is public.
         """
         return pulumi.get(self, "is_public")
 
     @is_public.setter
-    def is_public(self, value: _builtins.bool):
+    def is_public(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_public", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The label of the Image Share.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def size(self) -> _builtins.int:
+    def size(self) -> pulumi.Input[_builtins.int]:
         """
         The minimum size this Image needs to deploy. Size is in MB. example: 2500
         """
         return pulumi.get(self, "size")
 
     @size.setter
-    def size(self, value: _builtins.int):
+    def size(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "size", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         The current status of this image. (`creating`, `pending_upload`, `available`)
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Sequence[_builtins.str]:
+    def tags(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of customized tags.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Sequence[_builtins.str]):
+    def tags(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="totalSize")
-    def total_size(self) -> _builtins.int:
+    def total_size(self) -> pulumi.Input[_builtins.int]:
         """
         The total size of the image in all available regions.
         """
         return pulumi.get(self, "total_size")
 
     @total_size.setter
-    def total_size(self, value: _builtins.int):
+    def total_size(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "total_size", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         How the Image was created. Manual Images can be created at any time. "Automatic" Images are created automatically from a deleted Linode. (`manual`, `automatic`)
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetProducerImageShareGroupImageSharesImageShareImageSharingArgsDict(TypedDict):
-    shared_by: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict'
+    shared_by: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict']
     """
     (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `image_sharing.shared_by.sharegroup_id`).
     """
-    shared_with: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict'
+    shared_with: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict']
     """
     (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `image_sharing.shared_with.sharegroup_count`).
     """
@@ -20005,56 +20005,56 @@ class GetProducerImageShareGroupImageSharesImageShareImageSharingArgsDict(TypedD
 @pulumi.input_type
 class GetProducerImageShareGroupImageSharesImageShareImageSharingArgs:
     def __init__(__self__, *,
-                 shared_by: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs',
-                 shared_with: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'):
+                 shared_by: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'],
+                 shared_with: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']):
         """
-        :param 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs' shared_by: (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `image_sharing.shared_by.sharegroup_id`).
-        :param 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs' shared_with: (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `image_sharing.shared_with.sharegroup_count`).
+        :param pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'] shared_by: (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `image_sharing.shared_by.sharegroup_id`).
+        :param pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'] shared_with: (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `image_sharing.shared_with.sharegroup_count`).
         """
         pulumi.set(__self__, "shared_by", shared_by)
         pulumi.set(__self__, "shared_with", shared_with)
 
     @_builtins.property
     @pulumi.getter(name="sharedBy")
-    def shared_by(self) -> 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs':
+    def shared_by(self) -> pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs']:
         """
         (Nested Attribute) Details about who the image is shared by. Referenced directly (e.g. `image_sharing.shared_by.sharegroup_id`).
         """
         return pulumi.get(self, "shared_by")
 
     @shared_by.setter
-    def shared_by(self, value: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs'):
+    def shared_by(self, value: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs']):
         pulumi.set(self, "shared_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sharedWith")
-    def shared_with(self) -> 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs':
+    def shared_with(self) -> pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']:
         """
         (Nested Attribute) Details about who the image is shared with. Referenced directly (e.g. `image_sharing.shared_with.sharegroup_count`).
         """
         return pulumi.get(self, "shared_with")
 
     @shared_with.setter
-    def shared_with(self, value: 'GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs'):
+    def shared_with(self, value: pulumi.Input['GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs']):
         pulumi.set(self, "shared_with", value)
 
 
 class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDict(TypedDict):
-    sharegroup_id: _builtins.int
+    sharegroup_id: pulumi.Input[_builtins.int]
     """
     The ID of the Image Share Group to list shared Images from.
 
     * `filter` - (Optional, Block Set) A set of filters used to select Image Share Groups that meet certain requirements.
     """
-    sharegroup_label: _builtins.str
+    sharegroup_label: pulumi.Input[_builtins.str]
     """
     The label from the associated im_ImageShareGroup row.
     """
-    sharegroup_uuid: _builtins.str
+    sharegroup_uuid: pulumi.Input[_builtins.str]
     """
     The sharegroup_uuid from the im_ImageShare row.
     """
-    source_image_id: _builtins.str
+    source_image_id: pulumi.Input[_builtins.str]
     """
     The image id of the base image (will only be shown to producers, will be null for consumers).
     """
@@ -20062,17 +20062,17 @@ class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgsDic
 @pulumi.input_type
 class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs:
     def __init__(__self__, *,
-                 sharegroup_id: _builtins.int,
-                 sharegroup_label: _builtins.str,
-                 sharegroup_uuid: _builtins.str,
-                 source_image_id: _builtins.str):
+                 sharegroup_id: pulumi.Input[_builtins.int],
+                 sharegroup_label: pulumi.Input[_builtins.str],
+                 sharegroup_uuid: pulumi.Input[_builtins.str],
+                 source_image_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int sharegroup_id: The ID of the Image Share Group to list shared Images from.
+        :param pulumi.Input[_builtins.int] sharegroup_id: The ID of the Image Share Group to list shared Images from.
                
                * `filter` - (Optional, Block Set) A set of filters used to select Image Share Groups that meet certain requirements.
-        :param _builtins.str sharegroup_label: The label from the associated im_ImageShareGroup row.
-        :param _builtins.str sharegroup_uuid: The sharegroup_uuid from the im_ImageShare row.
-        :param _builtins.str source_image_id: The image id of the base image (will only be shown to producers, will be null for consumers).
+        :param pulumi.Input[_builtins.str] sharegroup_label: The label from the associated im_ImageShareGroup row.
+        :param pulumi.Input[_builtins.str] sharegroup_uuid: The sharegroup_uuid from the im_ImageShare row.
+        :param pulumi.Input[_builtins.str] source_image_id: The image id of the base image (will only be shown to producers, will be null for consumers).
         """
         pulumi.set(__self__, "sharegroup_id", sharegroup_id)
         pulumi.set(__self__, "sharegroup_label", sharegroup_label)
@@ -20081,7 +20081,7 @@ class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs:
 
     @_builtins.property
     @pulumi.getter(name="sharegroupId")
-    def sharegroup_id(self) -> _builtins.int:
+    def sharegroup_id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of the Image Share Group to list shared Images from.
 
@@ -20090,52 +20090,52 @@ class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedByArgs:
         return pulumi.get(self, "sharegroup_id")
 
     @sharegroup_id.setter
-    def sharegroup_id(self, value: _builtins.int):
+    def sharegroup_id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "sharegroup_id", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupLabel")
-    def sharegroup_label(self) -> _builtins.str:
+    def sharegroup_label(self) -> pulumi.Input[_builtins.str]:
         """
         The label from the associated im_ImageShareGroup row.
         """
         return pulumi.get(self, "sharegroup_label")
 
     @sharegroup_label.setter
-    def sharegroup_label(self, value: _builtins.str):
+    def sharegroup_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_label", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupUuid")
-    def sharegroup_uuid(self) -> _builtins.str:
+    def sharegroup_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The sharegroup_uuid from the im_ImageShare row.
         """
         return pulumi.get(self, "sharegroup_uuid")
 
     @sharegroup_uuid.setter
-    def sharegroup_uuid(self, value: _builtins.str):
+    def sharegroup_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_uuid", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceImageId")
-    def source_image_id(self) -> _builtins.str:
+    def source_image_id(self) -> pulumi.Input[_builtins.str]:
         """
         The image id of the base image (will only be shown to producers, will be null for consumers).
         """
         return pulumi.get(self, "source_image_id")
 
     @source_image_id.setter
-    def source_image_id(self, value: _builtins.str):
+    def source_image_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "source_image_id", value)
 
 
 class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsDict(TypedDict):
-    sharegroup_count: _builtins.int
+    sharegroup_count: pulumi.Input[_builtins.int]
     """
     The number of sharegroups the private image is present in.
     """
-    sharegroup_list_url: _builtins.str
+    sharegroup_list_url: pulumi.Input[_builtins.str]
     """
     The GET api url to view the sharegroups in which the image is shared.
     """
@@ -20143,50 +20143,50 @@ class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgsD
 @pulumi.input_type
 class GetProducerImageShareGroupImageSharesImageShareImageSharingSharedWithArgs:
     def __init__(__self__, *,
-                 sharegroup_count: _builtins.int,
-                 sharegroup_list_url: _builtins.str):
+                 sharegroup_count: pulumi.Input[_builtins.int],
+                 sharegroup_list_url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int sharegroup_count: The number of sharegroups the private image is present in.
-        :param _builtins.str sharegroup_list_url: The GET api url to view the sharegroups in which the image is shared.
+        :param pulumi.Input[_builtins.int] sharegroup_count: The number of sharegroups the private image is present in.
+        :param pulumi.Input[_builtins.str] sharegroup_list_url: The GET api url to view the sharegroups in which the image is shared.
         """
         pulumi.set(__self__, "sharegroup_count", sharegroup_count)
         pulumi.set(__self__, "sharegroup_list_url", sharegroup_list_url)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupCount")
-    def sharegroup_count(self) -> _builtins.int:
+    def sharegroup_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of sharegroups the private image is present in.
         """
         return pulumi.get(self, "sharegroup_count")
 
     @sharegroup_count.setter
-    def sharegroup_count(self, value: _builtins.int):
+    def sharegroup_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "sharegroup_count", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupListUrl")
-    def sharegroup_list_url(self) -> _builtins.str:
+    def sharegroup_list_url(self) -> pulumi.Input[_builtins.str]:
         """
         The GET api url to view the sharegroups in which the image is shared.
         """
         return pulumi.get(self, "sharegroup_list_url")
 
     @sharegroup_list_url.setter
-    def sharegroup_list_url(self, value: _builtins.str):
+    def sharegroup_list_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sharegroup_list_url", value)
 
 
 class GetProducerImageShareGroupMembersFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20194,13 +20194,13 @@ class GetProducerImageShareGroupMembersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupMembersFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20209,67 +20209,67 @@ class GetProducerImageShareGroupMembersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetProducerImageShareGroupMembersMemberArgsDict(TypedDict):
-    created: _builtins.str
+    created: pulumi.Input[_builtins.str]
     """
     When the member was created.
     """
-    expiry: _builtins.str
+    expiry: pulumi.Input[_builtins.str]
     """
     When the member will expire.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The label of the member.
     """
-    sharegroup_id: _builtins.int
+    sharegroup_id: pulumi.Input[_builtins.int]
     """
     The ID of the Image Share Group for which to list members.
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     The status of the member.
     """
-    token_uuid: _builtins.str
+    token_uuid: pulumi.Input[_builtins.str]
     """
     The UUID of member's token.
     """
-    updated: _builtins.str
+    updated: pulumi.Input[_builtins.str]
     """
     When the member was last updated.
     """
@@ -20277,21 +20277,21 @@ class GetProducerImageShareGroupMembersMemberArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupMembersMemberArgs:
     def __init__(__self__, *,
-                 created: _builtins.str,
-                 expiry: _builtins.str,
-                 label: _builtins.str,
-                 sharegroup_id: _builtins.int,
-                 status: _builtins.str,
-                 token_uuid: _builtins.str,
-                 updated: _builtins.str):
+                 created: pulumi.Input[_builtins.str],
+                 expiry: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[_builtins.str],
+                 sharegroup_id: pulumi.Input[_builtins.int],
+                 status: pulumi.Input[_builtins.str],
+                 token_uuid: pulumi.Input[_builtins.str],
+                 updated: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str created: When the member was created.
-        :param _builtins.str expiry: When the member will expire.
-        :param _builtins.str label: The label of the member.
-        :param _builtins.int sharegroup_id: The ID of the Image Share Group for which to list members.
-        :param _builtins.str status: The status of the member.
-        :param _builtins.str token_uuid: The UUID of member's token.
-        :param _builtins.str updated: When the member was last updated.
+        :param pulumi.Input[_builtins.str] created: When the member was created.
+        :param pulumi.Input[_builtins.str] expiry: When the member will expire.
+        :param pulumi.Input[_builtins.str] label: The label of the member.
+        :param pulumi.Input[_builtins.int] sharegroup_id: The ID of the Image Share Group for which to list members.
+        :param pulumi.Input[_builtins.str] status: The status of the member.
+        :param pulumi.Input[_builtins.str] token_uuid: The UUID of member's token.
+        :param pulumi.Input[_builtins.str] updated: When the member was last updated.
         """
         pulumi.set(__self__, "created", created)
         pulumi.set(__self__, "expiry", expiry)
@@ -20303,99 +20303,99 @@ class GetProducerImageShareGroupMembersMemberArgs:
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> _builtins.str:
+    def created(self) -> pulumi.Input[_builtins.str]:
         """
         When the member was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: _builtins.str):
+    def created(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter
-    def expiry(self) -> _builtins.str:
+    def expiry(self) -> pulumi.Input[_builtins.str]:
         """
         When the member will expire.
         """
         return pulumi.get(self, "expiry")
 
     @expiry.setter
-    def expiry(self, value: _builtins.str):
+    def expiry(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The label of the member.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter(name="sharegroupId")
-    def sharegroup_id(self) -> _builtins.int:
+    def sharegroup_id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of the Image Share Group for which to list members.
         """
         return pulumi.get(self, "sharegroup_id")
 
     @sharegroup_id.setter
-    def sharegroup_id(self, value: _builtins.int):
+    def sharegroup_id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "sharegroup_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         The status of the member.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenUuid")
-    def token_uuid(self) -> _builtins.str:
+    def token_uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of member's token.
         """
         return pulumi.get(self, "token_uuid")
 
     @token_uuid.setter
-    def token_uuid(self, value: _builtins.str):
+    def token_uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "token_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def updated(self) -> _builtins.str:
+    def updated(self) -> pulumi.Input[_builtins.str]:
         """
         When the member was last updated.
         """
         return pulumi.get(self, "updated")
 
     @updated.setter
-    def updated(self, value: _builtins.str):
+    def updated(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated", value)
 
 
 class GetProducerImageShareGroupsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20403,13 +20403,13 @@ class GetProducerImageShareGroupsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20418,79 +20418,79 @@ class GetProducerImageShareGroupsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetProducerImageShareGroupsImageShareGroupArgsDict(TypedDict):
-    created: _builtins.str
+    created: pulumi.Input[_builtins.str]
     """
     The date and time the Image Share Group was created.
     """
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     The description of the Image Share Group.
     """
-    expiry: _builtins.str
+    expiry: pulumi.Input[_builtins.str]
     """
     The date and time the Image Share Group will expire.
     """
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of the Image Share Group.
     """
-    images_count: _builtins.int
+    images_count: pulumi.Input[_builtins.int]
     """
     The number of images in the Image Share Group.
     """
-    is_suspended: _builtins.bool
+    is_suspended: pulumi.Input[_builtins.bool]
     """
     Whether the Image Share Group is suspended.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The label of the Image Share Group.
     """
-    members_count: _builtins.int
+    members_count: pulumi.Input[_builtins.int]
     """
     The number of members in the Image Share Group.
     """
-    updated: _builtins.str
+    updated: pulumi.Input[_builtins.str]
     """
     The date and time the Image Share Group was last updated.
     """
-    uuid: _builtins.str
+    uuid: pulumi.Input[_builtins.str]
     """
     The UUID of the Image Share Group.
     """
@@ -20498,27 +20498,27 @@ class GetProducerImageShareGroupsImageShareGroupArgsDict(TypedDict):
 @pulumi.input_type
 class GetProducerImageShareGroupsImageShareGroupArgs:
     def __init__(__self__, *,
-                 created: _builtins.str,
-                 description: _builtins.str,
-                 expiry: _builtins.str,
-                 id: _builtins.int,
-                 images_count: _builtins.int,
-                 is_suspended: _builtins.bool,
-                 label: _builtins.str,
-                 members_count: _builtins.int,
-                 updated: _builtins.str,
-                 uuid: _builtins.str):
+                 created: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 expiry: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.int],
+                 images_count: pulumi.Input[_builtins.int],
+                 is_suspended: pulumi.Input[_builtins.bool],
+                 label: pulumi.Input[_builtins.str],
+                 members_count: pulumi.Input[_builtins.int],
+                 updated: pulumi.Input[_builtins.str],
+                 uuid: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str created: The date and time the Image Share Group was created.
-        :param _builtins.str description: The description of the Image Share Group.
-        :param _builtins.str expiry: The date and time the Image Share Group will expire.
-        :param _builtins.int id: The ID of the Image Share Group.
-        :param _builtins.int images_count: The number of images in the Image Share Group.
-        :param _builtins.bool is_suspended: Whether the Image Share Group is suspended.
-        :param _builtins.str label: The label of the Image Share Group.
-        :param _builtins.int members_count: The number of members in the Image Share Group.
-        :param _builtins.str updated: The date and time the Image Share Group was last updated.
-        :param _builtins.str uuid: The UUID of the Image Share Group.
+        :param pulumi.Input[_builtins.str] created: The date and time the Image Share Group was created.
+        :param pulumi.Input[_builtins.str] description: The description of the Image Share Group.
+        :param pulumi.Input[_builtins.str] expiry: The date and time the Image Share Group will expire.
+        :param pulumi.Input[_builtins.int] id: The ID of the Image Share Group.
+        :param pulumi.Input[_builtins.int] images_count: The number of images in the Image Share Group.
+        :param pulumi.Input[_builtins.bool] is_suspended: Whether the Image Share Group is suspended.
+        :param pulumi.Input[_builtins.str] label: The label of the Image Share Group.
+        :param pulumi.Input[_builtins.int] members_count: The number of members in the Image Share Group.
+        :param pulumi.Input[_builtins.str] updated: The date and time the Image Share Group was last updated.
+        :param pulumi.Input[_builtins.str] uuid: The UUID of the Image Share Group.
         """
         pulumi.set(__self__, "created", created)
         pulumi.set(__self__, "description", description)
@@ -20533,135 +20533,135 @@ class GetProducerImageShareGroupsImageShareGroupArgs:
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> _builtins.str:
+    def created(self) -> pulumi.Input[_builtins.str]:
         """
         The date and time the Image Share Group was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: _builtins.str):
+    def created(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         The description of the Image Share Group.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def expiry(self) -> _builtins.str:
+    def expiry(self) -> pulumi.Input[_builtins.str]:
         """
         The date and time the Image Share Group will expire.
         """
         return pulumi.get(self, "expiry")
 
     @expiry.setter
-    def expiry(self, value: _builtins.str):
+    def expiry(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of the Image Share Group.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="imagesCount")
-    def images_count(self) -> _builtins.int:
+    def images_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of images in the Image Share Group.
         """
         return pulumi.get(self, "images_count")
 
     @images_count.setter
-    def images_count(self, value: _builtins.int):
+    def images_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "images_count", value)
 
     @_builtins.property
     @pulumi.getter(name="isSuspended")
-    def is_suspended(self) -> _builtins.bool:
+    def is_suspended(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the Image Share Group is suspended.
         """
         return pulumi.get(self, "is_suspended")
 
     @is_suspended.setter
-    def is_suspended(self, value: _builtins.bool):
+    def is_suspended(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_suspended", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The label of the Image Share Group.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter(name="membersCount")
-    def members_count(self) -> _builtins.int:
+    def members_count(self) -> pulumi.Input[_builtins.int]:
         """
         The number of members in the Image Share Group.
         """
         return pulumi.get(self, "members_count")
 
     @members_count.setter
-    def members_count(self, value: _builtins.int):
+    def members_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "members_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def updated(self) -> _builtins.str:
+    def updated(self) -> pulumi.Input[_builtins.str]:
         """
         The date and time the Image Share Group was last updated.
         """
         return pulumi.get(self, "updated")
 
     @updated.setter
-    def updated(self, value: _builtins.str):
+    def updated(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> _builtins.str:
+    def uuid(self) -> pulumi.Input[_builtins.str]:
         """
         The UUID of the Image Share Group.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: _builtins.str):
+    def uuid(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uuid", value)
 
 
 class GetRegionsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20669,13 +20669,13 @@ class GetRegionsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRegionsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20684,51 +20684,51 @@ class GetRegionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetReservedIpTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20736,13 +20736,13 @@ class GetReservedIpTypesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetReservedIpTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20751,51 +20751,51 @@ class GetReservedIpTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetSshkeysFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20803,13 +20803,13 @@ class GetSshkeysFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetSshkeysFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20818,51 +20818,51 @@ class GetSshkeysFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetStackScriptsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -20870,13 +20870,13 @@ class GetStackScriptsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetStackScriptsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -20885,51 +20885,51 @@ class GetStackScriptsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetUserDatabaseGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -20937,13 +20937,13 @@ class GetUserDatabaseGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserDatabaseGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -20951,51 +20951,51 @@ class GetUserDatabaseGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserDomainGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21003,13 +21003,13 @@ class GetUserDomainGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserDomainGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21017,51 +21017,51 @@ class GetUserDomainGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserFirewallGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21069,13 +21069,13 @@ class GetUserFirewallGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserFirewallGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21083,51 +21083,51 @@ class GetUserFirewallGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserImageGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21135,13 +21135,13 @@ class GetUserImageGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserImageGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21149,51 +21149,51 @@ class GetUserImageGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserLinodeGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21201,13 +21201,13 @@ class GetUserLinodeGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserLinodeGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21215,51 +21215,51 @@ class GetUserLinodeGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserLongviewGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21267,13 +21267,13 @@ class GetUserLongviewGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserLongviewGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21281,51 +21281,51 @@ class GetUserLongviewGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserNodebalancerGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21333,13 +21333,13 @@ class GetUserNodebalancerGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserNodebalancerGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21347,51 +21347,51 @@ class GetUserNodebalancerGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserStackscriptGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21399,13 +21399,13 @@ class GetUserStackscriptGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserStackscriptGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21413,51 +21413,51 @@ class GetUserStackscriptGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserVolumeGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21465,13 +21465,13 @@ class GetUserVolumeGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserVolumeGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21479,51 +21479,51 @@ class GetUserVolumeGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUserVpcGrantArgsDict(TypedDict):
-    id: _builtins.int
+    id: pulumi.Input[_builtins.int]
     """
     The ID of entity this grant applies to.
     """
-    label: _builtins.str
+    label: pulumi.Input[_builtins.str]
     """
     The current label of the entity this grant applies to, for display purposes.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
     """
@@ -21531,13 +21531,13 @@ class GetUserVpcGrantArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserVpcGrantArgs:
     def __init__(__self__, *,
-                 id: _builtins.int,
-                 label: _builtins.str,
-                 permissions: _builtins.str):
+                 id: pulumi.Input[_builtins.int],
+                 label: pulumi.Input[_builtins.str],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int id: The ID of entity this grant applies to.
-        :param _builtins.str label: The current label of the entity this grant applies to, for display purposes.
-        :param _builtins.str permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
+        :param pulumi.Input[_builtins.int] id: The ID of entity this grant applies to.
+        :param pulumi.Input[_builtins.str] label: The current label of the entity this grant applies to, for display purposes.
+        :param pulumi.Input[_builtins.str] permissions: The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -21545,51 +21545,51 @@ class GetUserVpcGrantArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.int:
+    def id(self) -> pulumi.Input[_builtins.int]:
         """
         The ID of entity this grant applies to.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.int):
+    def id(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         """
         The current label of the entity this grant applies to, for display purposes.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         The level of access this User has to this entity. If null, this User has no access. (`read_only`, `read_write`)
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetUsersFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21597,13 +21597,13 @@ class GetUsersFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetUsersFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21612,51 +21612,51 @@ class GetUsersFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVlansFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21664,13 +21664,13 @@ class GetVlansFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVlansFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21679,51 +21679,51 @@ class GetVlansFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVolumeTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21731,13 +21731,13 @@ class GetVolumeTypesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVolumeTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21746,51 +21746,51 @@ class GetVolumeTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVolumesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21798,13 +21798,13 @@ class GetVolumesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVolumesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21813,51 +21813,51 @@ class GetVolumesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVpcIpsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21865,13 +21865,13 @@ class GetVpcIpsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpcIpsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21880,51 +21880,51 @@ class GetVpcIpsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVpcSubnetsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21932,13 +21932,13 @@ class GetVpcSubnetsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpcSubnetsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -21947,51 +21947,51 @@ class GetVpcSubnetsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
 class GetVpcsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     A list of values for the filter to allow. These values should all be in string form.
     """
-    match_by: NotRequired[_builtins.str]
+    match_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
     """
@@ -21999,13 +21999,13 @@ class GetVpcsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpcsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 match_by: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 match_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
-        :param Sequence[_builtins.str] values: A list of values for the filter to allow. These values should all be in string form.
-        :param _builtins.str match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
+        :param pulumi.Input[_builtins.str] name: The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: A list of values for the filter to allow. These values should all be in string form.
+        :param pulumi.Input[_builtins.str] match_by: The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -22014,38 +22014,38 @@ class GetVpcsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the field to filter by. See the Filterable Fields section for a complete list of filterable fields.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         A list of values for the filter to allow. These values should all be in string form.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter(name="matchBy")
-    def match_by(self) -> Optional[_builtins.str]:
+    def match_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method to match the field by. (`exact`, `regex`, `substring`; default `exact`)
         """
         return pulumi.get(self, "match_by")
 
     @match_by.setter
-    def match_by(self, value: Optional[_builtins.str]):
+    def match_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_by", value)
 
 
